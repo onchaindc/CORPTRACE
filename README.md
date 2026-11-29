@@ -12,6 +12,12 @@ when the source has nothing.
 | `nightshift-cve` | 914002 | CVE_LOOKUP_CVSS | [NVD API 2.0](https://services.nvd.nist.gov) | The intent is served badly: 26 registered miners, only 12 ever scored, best canonical score 0.75 (stale epoch), the NVD-based ones sit at 0.17 with broken mappings — while it carries ~14k real requests. A correct, shaped NVD mapping is the edge. |
 | `nightshift-stock` | 914003 | STOCK_PRICE_US_EQUITY | [Yahoo Finance chart API](https://query1.finance.yahoo.com) | 29 miners, best score 0.795 from a stale epoch via an Akamai-fragile upstream. Yahoo is keyless, reliable, and the most common ground-truth source for "current price". |
 
+**Status (registered 29 Nov 2026):** all three miners are live in the public
+catalog (`active`, $0.01 floor). First scored epoch: `nightshift-fx` scored
+**1.0 on all three intents** in epoch 77 (FX_NOW_SEK rank 2, FX_NOW_EUR rank 9,
+FX_NOW_CAD rank 13). `nightshift-cve` and `nightshift-stock` are active and
+await their first spot-check cycle.
+
 Intent selection is data-driven: the live devnode catalog (136 intents,
 2,204 miners) was mined for per-intent demand, score histories and incumbent
 upstreams before a single line was written.

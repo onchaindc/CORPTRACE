@@ -1,5 +1,9 @@
 # Registration runbook — Telegraph Miner Track (Season II)
 
+> **DONE 29 Nov 2026:** all three miners registered and `active` in the catalog
+> (anjoman Reg #6226–#6228). nightshift-fx scored 1.0 on all three intents in
+> epoch 77. This runbook is retained as the record of the exact steps used.
+
 Season II closes **1 Dec, 23:59 UTC**. Everything below is the exact
 click-path; total time ~10 minutes for all three miners. Registration is
 on-chain and effectively uneditable later (changes go through `updateMiner`,

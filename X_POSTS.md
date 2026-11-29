@@ -17,7 +17,7 @@ We registered 3 deterministic miners for @Telegraphprotoc:
 ▪ nightshift-cve — CVSS scores straight from NVD. 26 miners on this intent, best honest score: 0.75. We're going for rank 1
 ▪ nightshift-stock — US equity quotes from Yahoo Finance
 
-Every answer sourced, cached, and honest "not found" when there's nothing. Same deployment powers our Track 3 app. YAMLs + verify tooling: github.com/onchaindc/NIGHTSHIFT/tree/main/miner
+Every answer sourced, cached, and honest "not found" when there's nothing. Same deployment powers our Track 3 app. YAMLs + verify tooling: github.com/onchaindc/CORPTRACE
 
 ---
 
