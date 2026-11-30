@@ -5,9 +5,10 @@ slug: nightshift-crypto
 protocol: generic
 name: Nightshift Crypto Quotes (USD)
 description: >
-  Current USD prices for crypto assets, read live from Yahoo Finance's public
-  chart API at question time (SYMBOL-USD pairs, traded continuously, weekends
-  included). Answers "what is the current price of BTC in US dollars?" style
+  Current USD prices for crypto assets, read live at question time from Yahoo
+  Finance's public chart API (SYMBOL-USD pairs, traded continuously, weekends
+  included), with Coinbase's spot API and Binance.US's ticker as keyless
+  fallback sources when Yahoo throttles. Answers "what is the current price of BTC in US dollars?" style
   questions with the exact numeric USD price at price_usd — the same value
   mirrored under usd_price, price, current_price and last_price. Unknown
   asset names are answered honestly as "not identified" — never a guessed

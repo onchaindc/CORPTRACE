@@ -23,13 +23,15 @@ endpoints:
     method: GET
     description: >
       Current US equity quote: last traded price in USD, exchange name,
-      previous close and change, read live from Yahoo Finance. For
+      previous close and change, read live from Yahoo Finance with a Stooq
+      consolidated-quote fallback when Yahoo throttles. For
       STOCK_PRICE_US_EQUITY questions send query set to the full question
       verbatim (for example "What is the current share price of Apple?") or
-      symbol set to the ticker. The answer number is at price (aliases
-      regular_market_price, last_price and current_price carry the same
-      value); available is true only for a real quote, and verdict
-      distinguishes quoted from symbol_not_identified.
+      symbol set to the ticker. The answer number is at price_usd — the
+      intent's scored field — and the same value is mirrored at price (aliases
+      regular_market_price, last_price and current_price carry it too);
+      available is true only for a real quote, and verdict distinguishes
+      quoted from symbol_not_identified.
     intents: [STOCK_PRICE_US_EQUITY]
     params:
       query:
@@ -71,9 +73,12 @@ output_schema:
     symbol:
       type: [string, "null"]
       description: The resolved ticker symbol.
+    price_usd:
+      type: [number, "null"]
+      description: Last traded price in USD — the intent's scored field.
     price:
       type: [number, "null"]
-      description: Last traded price in the quote currency (USD for US listings).
+      description: Same value as price_usd.
     regular_market_price:
       type: [number, "null"]
       description: Same value as price.

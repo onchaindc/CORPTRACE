@@ -6,7 +6,9 @@ protocol: generic
 name: Nightshift CVE Intelligence
 description: >
   CVSS severity for any CVE identifier, read live from the NVD API 2.0 at
-  question time and returned as a shaped, sourced answer: base score, severity
+  question time (with a retry, the CIRCL CVE mirror as a fallback when NVD
+  throttles, and edge caching because published CVSS records are stable) and
+  returned as a shaped, sourced answer: base score, severity
   rating, CVSS vector, publication date and the English description, with the
   CVSS v2 score as a secondary fact. Unknown or reserved ids are answered
   honestly as "not found in NVD" — never guessed. The endpoint takes the
