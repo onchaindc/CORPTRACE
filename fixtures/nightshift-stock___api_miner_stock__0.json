@@ -1,23 +1,24 @@
 {
  "url": "https://nightshift-telegraph.vercel.app/api/miner/stock?query=What+is+the+current+share+price+of+Apple+%28AAPL%29%3F&symbol=AAPL&ticker=AAPL",
  "status": 200,
- "at": "2026-11-29T01:15:31Z",
+ "at": "2026-11-30T05:35:48Z",
  "response": {
-  "available": false,
+  "available": true,
   "symbol": "AAPL",
-  "price": null,
-  "regular_market_price": null,
-  "last_price": null,
-  "current_price": null,
-  "currency": null,
-  "exchange": null,
+  "price_usd": 358.54,
+  "price": 358.54,
+  "regular_market_price": 358.54,
+  "last_price": 358.54,
+  "current_price": 358.54,
+  "currency": "USD",
+  "exchange": "Nasdaq consolidated tape",
   "previous_close": null,
   "change": null,
-  "market_time": null,
-  "source": "Yahoo Finance chart API (query1.finance.yahoo.com)",
-  "retrieved_at": "2026-11-29T01:15:31.082Z",
-  "verdict": "upstream_error",
-  "confidence": 0,
-  "reason": "The Yahoo Finance read failed (Yahoo HTTP 429); no answer is guessed from a failed read."
+  "market_time": "Nov 27, 2026",
+  "source": "Nasdaq public quote API (api.nasdaq.com)",
+  "retrieved_at": "2026-11-30T05:35:48.149Z",
+  "verdict": "quoted",
+  "confidence": 0.93,
+  "reason": "AAPL last price $358.54 USD read live from Nasdaq's public quote API (Yahoo unavailable)."
  }
 }
