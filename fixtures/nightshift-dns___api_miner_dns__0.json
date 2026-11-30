@@ -1,0 +1,91 @@
+{
+ "url": "https://nightshift-telegraph.vercel.app/api/miner/dns?query=What+are+the+DNS+records+for+gmail.com%3F&domain=gmail.com",
+ "status": 200,
+ "at": "2026-11-30T06:38:45Z",
+ "response": {
+  "available": true,
+  "domain": "gmail.com",
+  "a": [
+   "192.178.155.19",
+   "192.178.155.83",
+   "192.178.155.18",
+   "192.178.155.17"
+  ],
+  "aaaa": [
+   "2607:f8b0:4004:c07::12",
+   "2607:f8b0:4004:c07::53",
+   "2607:f8b0:4004:c07::13",
+   "2607:f8b0:4004:c07::11"
+  ],
+  "mx": [
+   {
+    "priority": 40,
+    "exchange": "alt4.gmail-smtp-in.l.google.com"
+   },
+   {
+    "priority": 10,
+    "exchange": "alt1.gmail-smtp-in.l.google.com"
+   },
+   {
+    "priority": 20,
+    "exchange": "alt2.gmail-smtp-in.l.google.com"
+   },
+   {
+    "priority": 5,
+    "exchange": "gmail-smtp-in.l.google.com"
+   },
+   {
+    "priority": 30,
+    "exchange": "alt3.gmail-smtp-in.l.google.com"
+   }
+  ],
+  "ns": [
+   "ns3.google.com",
+   "ns1.google.com",
+   "ns2.google.com",
+   "ns4.google.com"
+  ],
+  "txt": [
+   "v=spf1 redirect=_spf.google.com",
+   "globalsign-smime-dv=CDYX+XFHUw2wml6/Gb8+59BsH31KzUr6c1l2BPvqKX8=",
+   "_n365txknyxaxmmyyn7czzugzuiap479",
+   "yahoo-verification-key=dKYwfVbaxatmcXiXy6LDAxMRirqpOq5tj98iJv9qWVk=",
+   "yahoo-verification-key=+eZwIPSgRxkAUzDtqT8Qhk+j4A1JF6V/wtGoyGTkELY="
+  ],
+  "cname": null,
+  "ttl_seconds": 300,
+  "record_types": [
+   "A",
+   "AAAA",
+   "MX",
+   "NS",
+   "TXT"
+  ],
+  "ips": [
+   "192.178.155.19",
+   "192.178.155.83",
+   "192.178.155.18",
+   "192.178.155.17",
+   "2607:f8b0:4004:c07::12",
+   "2607:f8b0:4004:c07::53",
+   "2607:f8b0:4004:c07::13",
+   "2607:f8b0:4004:c07::11"
+  ],
+  "resolved_ips": [
+   "192.178.155.19",
+   "192.178.155.83",
+   "192.178.155.18",
+   "192.178.155.17",
+   "2607:f8b0:4004:c07::12",
+   "2607:f8b0:4004:c07::53",
+   "2607:f8b0:4004:c07::13",
+   "2607:f8b0:4004:c07::11"
+  ],
+  "source": "system recursive resolvers via node:dns (A/AAAA/MX/NS/TXT/CNAME, read live)",
+  "retrieved_at": "2026-11-30T06:38:45.858Z",
+  "answer": "gmail.com resolves with A 192.178.155.19, 192.178.155.83, 192.178.155.18, 192.178.155.17; AAAA 2607:f8b0:4004:c07::12, 2607:f8b0:4004:c07::53, 2607:f8b0:4004:c07::13, 2607:f8b0:4004:c07::11; MX 40 alt4.gmail-smtp-in.l.google.com, 10 alt1.gmail-smtp-in.l.google.com, 20 alt2.gmail-smtp-in.l.google.com, 5 gmail-smtp-in.l.google.com, 30 alt3.gmail-smtp-in.l.google.com; NS ns3.google.com, ns1.google.com, ns2.google.com, ns4.google.com; TXT \"v=spf1 redirect=_spf.google.com\" (+4 more).",
+  "verdict": "ok",
+  "confidence": 0.97,
+  "reason": "Resolved live: A/AAAA/MX/NS/TXT records present for gmail.com."
+ }
+}

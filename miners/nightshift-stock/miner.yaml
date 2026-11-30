@@ -1,68 +1,70 @@
-version: "1"
+version: '1'
 kind: miner
 id: 914003
 slug: nightshift-stock
 protocol: generic
 name: Nightshift US Equity Quotes
-description: >
-  Current share prices for US-listed equities, read live from Yahoo Finance's
-  public chart API at question time: last price in USD, listing venue,
-  previous close and the day's change. Tickers come from the question itself
-  ($AAPL, ALL-CAPS tickers, or well-known company names like Apple, Microsoft
-  or Tesla mapped to their ticker). Unknown names are answered honestly as
-  "not identified" — never a guessed quote.
-base_url: https://nightshift-telegraph.vercel.app
+description: 'Current share prices for US-listed equities, read live from Yahoo Finance''s public chart
+  API at question time: last price in USD, listing venue, previous close and the day''s change. Tickers
+  come from the question itself ($AAPL, ALL-CAPS tickers, or well-known company names like Apple, Microsoft
+  or Tesla mapped to their ticker). Unknown names are answered honestly as "not identified" — never a
+  guessed quote.
 
+  '
+base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
-  repository: https://github.com/onchaindc/telegraph-miners
-
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-stock
 endpoints:
-  - path: /api/miner/stock
-    external_path: /api/miner/stock
-    method: GET
-    description: >
-      Current US equity quote: last traded price in USD, exchange name,
-      previous close and change, read live from Yahoo Finance with a Stooq
-      consolidated-quote fallback when Yahoo throttles. For
-      STOCK_PRICE_US_EQUITY questions send query set to the full question
-      verbatim (for example "What is the current share price of Apple?") or
-      symbol set to the ticker. The answer number is at price_usd — the
-      intent's scored field — and the same value is mirrored at price (aliases
-      regular_market_price, last_price and current_price carry it too);
-      available is true only for a real quote, and verdict distinguishes
-      quoted from symbol_not_identified.
-    intents: [STOCK_PRICE_US_EQUITY]
-    params:
-      query:
-        required:
-          - name: query
-            type: string
-            intents: ["*"]
-            description: >
-              The full question in plain language, kept verbatim, for example
-              "What is the current share price of Apple (AAPL)?".
-        optional:
-          - name: symbol
-            type: string
-            intents: ["*"]
-            description: US-listed ticker, e.g. AAPL, MSFT, TSLA.
-          - name: ticker
-            type: string
-            intents: ["*"]
-            description: US-listed ticker, e.g. AAPL, MSFT, TSLA.
+- path: /api/miner/stock
+  external_path: /api/miner/stock
+  method: GET
+  description: 'Current US equity quote: last traded price in USD, exchange name, previous close and change,
+    read live from Yahoo Finance with a Stooq consolidated-quote fallback when Yahoo throttles. For STOCK_PRICE_US_EQUITY
+    questions send query set to the full question verbatim (for example "What is the current share price
+    of Apple?") or symbol set to the ticker. The answer number is at price_usd — the intent''s scored
+    field — and the same value is mirrored at price (aliases regular_market_price, last_price and current_price
+    carry it too); available is true only for a real quote, and verdict distinguishes quoted from symbol_not_identified.
 
+    '
+  intents:
+  - STOCK_PRICE_US_EQUITY
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim, for example "What is the current
+          share price of Apple (AAPL)?".
+
+          '
+      optional:
+      - name: symbol
+        type: string
+        intents:
+        - '*'
+        description: US-listed ticker, e.g. AAPL, MSFT, TSLA.
+      - name: ticker
+        type: string
+        intents:
+        - '*'
+        description: US-listed ticker, e.g. AAPL, MSFT, TSLA.
 semantics:
   signal_mapping:
     confidence_field: confidence
     label_field: verdict
     reason_field: reason
   supported_intents:
-    - STOCK_PRICE_US_EQUITY
-
+  - STOCK_PRICE_US_EQUITY
 output_schema:
   type: object
-  required: [verdict, confidence, reason, source]
+  required:
+  - verdict
+  - confidence
+  - reason
+  - source
   properties:
     available:
       type: boolean
@@ -71,37 +73,59 @@ output_schema:
       type: string
       description: quoted | symbol_not_identified | not_found_on_yahoo | upstream_error.
     symbol:
-      type: [string, "null"]
+      type:
+      - string
+      - 'null'
       description: The resolved ticker symbol.
     price_usd:
-      type: [number, "null"]
+      type:
+      - number
+      - 'null'
       description: Last traded price in USD — the intent's scored field.
     price:
-      type: [number, "null"]
+      type:
+      - number
+      - 'null'
       description: Same value as price_usd.
     regular_market_price:
-      type: [number, "null"]
+      type:
+      - number
+      - 'null'
       description: Same value as price.
     last_price:
-      type: [number, "null"]
+      type:
+      - number
+      - 'null'
       description: Same value as price.
     current_price:
-      type: [number, "null"]
+      type:
+      - number
+      - 'null'
       description: Same value as price.
     currency:
-      type: [string, "null"]
+      type:
+      - string
+      - 'null'
       description: Quote currency, USD for US listings.
     exchange:
-      type: [string, "null"]
+      type:
+      - string
+      - 'null'
       description: Listing venue, e.g. NasdaqGS.
     previous_close:
-      type: [number, "null"]
+      type:
+      - number
+      - 'null'
       description: Previous session close.
     change:
-      type: [number, "null"]
+      type:
+      - number
+      - 'null'
       description: price minus previous_close.
     market_time:
-      type: [string, "null"]
+      type:
+      - string
+      - 'null'
       description: ISO timestamp of the quote.
     source:
       type: string
@@ -115,8 +139,22 @@ output_schema:
     reason:
       type: string
       description: One-line reason the answer is what it is.
-
 rate_limit_per_sec: 10
 cache_ttl_sec: 15
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+input_schema:
+  type: object
+  required:
+  - query
+  properties:
+    query:
+      type: string
+      description: The full question in plain language, kept verbatim, for example "What is the current
+        share price of Apple (AAPL)?".
+    symbol:
+      type: string
+      description: US-listed ticker, e.g. AAPL, MSFT, TSLA.
+    ticker:
+      type: string
+      description: US-listed ticker, e.g. AAPL, MSFT, TSLA.

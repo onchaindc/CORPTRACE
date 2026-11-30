@@ -1,7 +1,7 @@
 {
  "url": "https://nightshift-telegraph.vercel.app/api/miner/stock?query=What+is+the+current+share+price+of+Apple+%28AAPL%29%3F&symbol=AAPL&ticker=AAPL",
  "status": 200,
- "at": "2026-11-30T05:35:48Z",
+ "at": "2026-11-30T06:38:36Z",
  "response": {
   "available": true,
   "symbol": "AAPL",
@@ -16,7 +16,8 @@
   "change": null,
   "market_time": "Nov 27, 2026",
   "source": "Nasdaq public quote API (api.nasdaq.com)",
-  "retrieved_at": "2026-11-30T05:35:48.149Z",
+  "retrieved_at": "2026-11-30T06:38:36.600Z",
+  "answer": "AAPL is trading at $358.54 USD.",
   "verdict": "quoted",
   "confidence": 0.93,
   "reason": "AAPL last price $358.54 USD read live from Nasdaq's public quote API (Yahoo unavailable)."

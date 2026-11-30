@@ -1,121 +1,157 @@
-version: "1"
+version: '1'
 kind: miner
 id: 914005
 slug: nightshift-fx-convert
 protocol: generic
-name: Nightshift FX Conversion (ECB)
-description: >
-  Currency conversions at the ECB-referenced mid-market rate, read live from
-  the Frankfurter service at question time. Answers "How much is 100 US
-  dollars in EUR right now?" style questions with the exact converted amount
-  at converted_amount — the same value mirrored under result, value and
-  converted_value, with the per-unit rate carried at rate. The pair and
-  amount are recovered from the verbatim question (names like "US dollars",
-  "euro", "British pounds", "Japanese yen" and bare ISO codes both work);
-  unsupported currency codes are answered honestly as unsupported, never
-  guessed.
+name: Nightshift FX Convert (Frankfurter ECB)
+description: 'Amount-preserving currency conversion (CURRENCY_EXCHANGE_CONVERT) from the ECB-referenced
+  Frankfurter service, read live at question time: "convert 100 USD to EUR" returns the exact converted
+  amount in the scored field converted_amount (mirrored under result and converted_value), plus the mid-market
+  rate used and the inverse rate. Unsupported currencies or malformed amounts are answered honestly as
+  not convertible, never guessed.'
 base_url: https://nightshift-telegraph.vercel.app
-
 docs:
   website: https://nightshift-telegraph.vercel.app
-  repository: https://github.com/onchaindc/CORPTRACE
-
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-fx-convert
 endpoints:
-  - path: /api/miner/fxconvert
-    external_path: /api/miner/fxconvert
-    method: GET
-    description: >
-      Convert an amount from one ECB-referenced currency to another. For
-      CURRENCY_EXCHANGE_CONVERT questions send query set to the full question
-      verbatim (for example "How much is 100 US dollars in EUR right now?") or
-      from_currency/to_currency/amount set directly. The answer number is at
-      converted_amount (aliases result, value and converted_value carry the
-      same value); available is true only for a real conversion, and verdict
-      distinguishes converted from pair_not_identified and
-      unsupported_currency_pair.
-    intents: [CURRENCY_EXCHANGE_CONVERT]
-    params:
-      query:
-        required:
-          - name: query
-            type: string
-            intents: ["*"]
-            description: >
-              The full question in plain language, kept verbatim, for example
-              "How much is 100 US dollars in EUR right now?".
-        optional:
-          - name: from_currency
-            type: string
-            intents: ["*"]
-            description: ISO 4217 code of the currency being converted FROM, e.g. USD.
-          - name: to_currency
-            type: string
-            intents: ["*"]
-            description: ISO 4217 code of the currency being converted TO, e.g. EUR.
-          - name: amount
-            type: number
-            intents: ["*"]
-            description: Amount to convert; defaults to the question's amount or 1.
-
+- path: /api/miner/fxconvert
+  external_path: /api/miner/fxconvert
+  method: GET
+  description: 'CURRENCY_EXCHANGE_CONVERT: convert an amount between two fiat currencies, for example
+    "Convert 100 USD to EUR". The converted number is at converted_amount (result/converted_value carry
+    the same value); rate holds the mid-market rate used (quote per base) and inverse_rate its reciprocal;
+    available is true only when the conversion succeeded; verdict distinguishes converted, unsupported_currency,
+    no_pairs_identified and upstream_error.'
+  intents:
+  - CURRENCY_EXCHANGE_CONVERT
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. CURRENCY_EXCHANGE_CONVERT: convert
+          an amount between two fiat currencies, for example "Convert 100 USD to EUR". The converted number
+          is at converted_amount (result/converted_value carry the same value); rate holds the mid-market
+          rate used (quote per base) and inverse_rate its reciprocal; available is true only when the
+          conversion succeeded; verdict distinguishes converted, unsupported_currency, no_pairs_identified
+          and upstream_error.'
+      optional:
+      - name: base
+        type: string
+        intents:
+        - '*'
+        description: Base currency code, for example "USD".
+      - name: symbols
+        type: string
+        intents:
+        - '*'
+        description: Quote currency code, for example "EUR".
+input_schema:
+  type: object
+  required:
+  - query
+  properties:
+    query:
+      type: string
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
+        it needs from it.
+    base:
+      type: string
+      description: Base currency code, for example "USD".
+    symbols:
+      type: string
+      description: Quote currency code, for example "EUR".
 semantics:
   signal_mapping:
     confidence_field: confidence
     label_field: verdict
     reason_field: reason
   supported_intents:
-    - CURRENCY_EXCHANGE_CONVERT
-
+  - CURRENCY_EXCHANGE_CONVERT
 output_schema:
   type: object
-  required: [verdict, confidence, reason, source]
+  required:
+  - verdict
+  - confidence
+  - reason
+  - source
   properties:
     available:
-      type: boolean
-      description: True only when a real conversion was read.
+      description: True only when a conversion was computed.
+      type:
+      - boolean
+      - 'null'
     verdict:
-      type: string
-      description: converted | pair_not_identified | unsupported_currency_pair | upstream_error.
-    from_currency:
-      type: [string, "null"]
-      description: Base currency code (echoed by the upstream).
-    to_currency:
-      type: [string, "null"]
+      description: converted | unsupported_currency | no_pairs_identified | upstream_error
+      type:
+      - string
+      - 'null'
+    base:
+      description: Base currency code.
+      type:
+      - string
+      - 'null'
+    quote:
       description: Quote currency code.
+      type:
+      - string
+      - 'null'
     amount:
-      type: [number, "null"]
-      description: The amount that was converted.
+      description: The input amount.
+      type:
+      - number
+      - 'null'
     converted_amount:
-      type: [number, "null"]
-      description: Amount of to_currency that amount of from_currency converts to — the intent's scored field.
+      description: 'SCORED FIELD: amount expressed in the quote currency.'
+      type:
+      - number
+      - 'null'
     result:
-      type: [number, "null"]
       description: Same value as converted_amount.
-    value:
-      type: [number, "null"]
-      description: Same value as converted_amount.
+      type:
+      - number
+      - 'null'
     converted_value:
-      type: [number, "null"]
       description: Same value as converted_amount.
+      type:
+      - number
+      - 'null'
     rate:
-      type: [number, "null"]
-      description: Per-unit rate (converted_amount divided by amount).
-    rate_date:
-      type: [string, "null"]
+      description: Mid-market rate used (quote units per 1 base).
+      type:
+      - number
+      - 'null'
+    inverse_rate:
+      description: Base units per 1 quote.
+      type:
+      - number
+      - 'null'
+    date:
       description: ECB reference date of the rate, ISO YYYY-MM-DD.
-    source:
-      type: string
-      description: Always names the upstream (Frankfurter, ECB reference rates).
-    retrieved_at:
-      type: string
-      description: ISO timestamp of the upstream read.
-    confidence:
-      type: number
-      description: 0-1 signal confidence per the signal mapping.
-    reason:
-      type: string
-      description: One-line reason the answer is what it is.
-
-rate_limit_per_sec: 5
+      type:
+      - string
+      - 'null'
+    answer:
+      description: One-sentence natural-language answer.
+      type:
+      - string
+      - 'null'
+limitations:
+- code: MAX_PARAM_VALUE
+  message: The verbatim question; over 300 characters is rejected.
+  param: query
+  property: length
+  operator: lte
+  value_num: 300
+- code: RATE_LIMIT
+  message: Keep under the stated requests per second per client; the resolver caches at the edge.
+  property: rate
+  operator: lte
+  value_num: 8
+  window_seconds: 1
 cache_ttl_sec: 300
+rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30

@@ -1,7 +1,7 @@
 {
- "url": "https://nightshift-telegraph.vercel.app/api/miner/crypto?query=What&symbol=AAPL",
+ "url": "https://nightshift-telegraph.vercel.app/api/miner/crypto?query=What+is+the+current+price+of+Bitcoin+in+USD%3F&symbol=AAPL",
  "status": 200,
- "at": "2026-11-30T05:35:41Z",
+ "at": "2026-11-30T06:38:41Z",
  "response": {
   "available": false,
   "symbol": "AAPL",
@@ -14,7 +14,8 @@
   "currency": null,
   "market_time": null,
   "source": "Yahoo Finance chart API (query1/query2.finance.yahoo.com, <SYM>-USD)",
-  "retrieved_at": "2026-11-30T05:35:41.306Z",
+  "retrieved_at": "2026-11-30T06:38:41.051Z",
+  "answer": null,
   "verdict": "upstream_error",
   "confidence": 0,
   "reason": "All price reads failed (Yahoo: Yahoo HTTP 429; Coinbase spot price API: Coinbase HTTP 404; Binance.US ticker API: Binance.US HTTP 400); no answer is guessed from a failed read."

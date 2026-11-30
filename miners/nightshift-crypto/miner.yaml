@@ -1,113 +1,142 @@
-version: "1"
+version: '1'
 kind: miner
 id: 914004
 slug: nightshift-crypto
 protocol: generic
-name: Nightshift Crypto Quotes (USD)
-description: >
-  Current USD prices for crypto assets, read live at question time from Yahoo
-  Finance's public chart API (SYMBOL-USD pairs, traded continuously, weekends
-  included), with Coinbase's spot API and Binance.US's ticker as keyless
-  fallback sources when Yahoo throttles. Answers "what is the current price of BTC in US dollars?" style
-  questions with the exact numeric USD price at price_usd — the same value
-  mirrored under usd_price, price, current_price and last_price. Unknown
-  asset names are answered honestly as "not identified" — never a guessed
-  price. The endpoint takes the question verbatim and recovers the asset
-  symbol from it.
+name: Nightshift Crypto Price (Yahoo + Coinbase + Binance.US)
+description: Spot USD price for any crypto asset, read live at question time from Yahoo Finance's keyless
+  chart API, with Coinbase spot and Binance.US ticker as fallbacks. The scored field is price_usd, mirrored
+  under usd_price, price, current_price and last_price. The asset is recovered from the question verbatim
+  (symbol, $TICKER or well-known name); unknown names are answered as symbol_not_identified, never a guessed
+  price.
 base_url: https://nightshift-telegraph.vercel.app
-
 docs:
   website: https://nightshift-telegraph.vercel.app
-  repository: https://github.com/onchaindc/telegraph-miners
-
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-crypto
 endpoints:
-  - path: /api/miner/crypto
-    external_path: /api/miner/crypto
-    method: GET
-    description: >
-      Current crypto asset price in US dollars, read live from the Yahoo
-      Finance chart API for the SYMBOL-USD pair. For CRYPTO_PRICE_USD
-      questions send query set to the full question verbatim (for example
-      "What is the current price of BTC in US dollars?") or symbol set to the
-      bare asset symbol (BTC, ETH, SOL, BNB, XRP). The answer number is at
-      price_usd (aliases usd_price, price, current_price and last_price carry
-      the same value); available is true only for a real read, and verdict
-      distinguishes quoted from symbol_not_identified.
-    intents: [CRYPTO_PRICE_USD]
-    params:
-      query:
-        required:
-          - name: query
-            type: string
-            intents: ["*"]
-            description: >
-              The full question in plain language, kept verbatim, for example
-              "What is the current price of BTC in US dollars?".
-        optional:
-          - name: symbol
-            type: string
-            intents: ["*"]
-            description: Crypto asset symbol such as BTC, ETH, SOL, BNB, XRP.
-
+- path: /api/miner/crypto
+  external_path: /api/miner/crypto
+  method: GET
+  description: 'CRYPTO_PRICE_USD: current USD price of a crypto asset, for example "What is the current
+    price of BTC in dollars?" or "ethereum price". The answer number is at price_usd (usd_price/price/current_price/last_price
+    carry the same value); available is true only when a live quote was read, and verdict distinguishes
+    quoted, symbol_not_identified, not_found_on_yahoo and upstream_error.'
+  intents:
+  - CRYPTO_PRICE_USD
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. CRYPTO_PRICE_USD: current USD
+          price of a crypto asset, for example "What is the current price of BTC in dollars?" or "ethereum
+          price". The answer number is at price_usd (usd_price/price/current_price/last_price carry the
+          same value); available is true only when a live quote was read, and verdict distinguishes quoted,
+          symbol_not_identified, not_found_on_yahoo and upstream_error.'
+      optional:
+      - name: symbol
+        type: string
+        intents:
+        - '*'
+        description: Bare asset ticker, for example "BTC".
+input_schema:
+  type: object
+  required:
+  - query
+  properties:
+    query:
+      type: string
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
+        it needs from it.
+    symbol:
+      type: string
+      description: Bare asset ticker, for example "BTC".
 semantics:
   signal_mapping:
     confidence_field: confidence
     label_field: verdict
     reason_field: reason
   supported_intents:
-    - CRYPTO_PRICE_USD
-
+  - CRYPTO_PRICE_USD
 output_schema:
   type: object
-  required: [verdict, confidence, reason, source]
+  required:
+  - verdict
+  - confidence
+  - reason
+  - source
   properties:
     available:
-      type: boolean
-      description: True only when a live USD price was read.
+      description: True only when a live quote was read.
+      type:
+      - boolean
+      - 'null'
     verdict:
-      type: string
-      description: quoted | symbol_not_identified | not_found_on_yahoo | upstream_error.
+      description: quoted | symbol_not_identified | not_found_on_yahoo | upstream_error
+      type:
+      - string
+      - 'null'
     symbol:
-      type: [string, "null"]
-      description: The resolved asset symbol.
-    pair:
-      type: [string, "null"]
-      description: The Yahoo Finance pair read, e.g. BTC-USD.
+      description: The resolved trading pair, e.g. BTC-USD.
+      type:
+      - string
+      - 'null'
     price_usd:
-      type: [number, "null"]
-      description: Current asset price in US dollars.
+      description: 'SCORED FIELD: current USD spot price.'
+      type:
+      - number
+      - 'null'
     usd_price:
-      type: [number, "null"]
       description: Same value as price_usd.
+      type:
+      - number
+      - 'null'
     price:
-      type: [number, "null"]
       description: Same value as price_usd.
+      type:
+      - number
+      - 'null'
     current_price:
-      type: [number, "null"]
       description: Same value as price_usd.
+      type:
+      - number
+      - 'null'
     last_price:
-      type: [number, "null"]
       description: Same value as price_usd.
+      type:
+      - number
+      - 'null'
     currency:
-      type: [string, "null"]
-      description: Quote currency, always USD.
+      description: Always USD when quoted.
+      type:
+      - string
+      - 'null'
     market_time:
-      type: [string, "null"]
-      description: ISO timestamp of the quote (crypto trades 24/7).
-    source:
-      type: string
-      description: Always names the upstream (Yahoo Finance chart API).
-    retrieved_at:
-      type: string
-      description: ISO timestamp of the upstream read.
-    confidence:
-      type: number
-      description: 0-1 signal confidence per the signal mapping.
-    reason:
-      type: string
-      description: One-line reason the answer is what it is.
-
-rate_limit_per_sec: 10
+      description: Quote time, ISO 8601, when the source reports it.
+      type:
+      - string
+      - 'null'
+    answer:
+      description: One-sentence natural-language answer.
+      type:
+      - string
+      - 'null'
+limitations:
+- code: MAX_PARAM_VALUE
+  message: The verbatim question; over 500 characters is rejected.
+  param: query
+  property: length
+  operator: lte
+  value_num: 500
+- code: RATE_LIMIT
+  message: Keep under the stated requests per second per client; the resolver caches at the edge.
+  property: rate
+  operator: lte
+  value_num: 8
+  window_seconds: 1
 cache_ttl_sec: 15
+rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
