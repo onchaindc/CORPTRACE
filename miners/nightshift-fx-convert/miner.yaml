@@ -1,0 +1,121 @@
+version: "1"
+kind: miner
+id: 914005
+slug: nightshift-fx-convert
+protocol: generic
+name: Nightshift FX Conversion (ECB)
+description: >
+  Currency conversions at the ECB-referenced mid-market rate, read live from
+  the Frankfurter service at question time. Answers "How much is 100 US
+  dollars in EUR right now?" style questions with the exact converted amount
+  at converted_amount — the same value mirrored under result, value and
+  converted_value, with the per-unit rate carried at rate. The pair and
+  amount are recovered from the verbatim question (names like "US dollars",
+  "euro", "British pounds", "Japanese yen" and bare ISO codes both work);
+  unsupported currency codes are answered honestly as unsupported, never
+  guessed.
+base_url: https://nightshift-telegraph.vercel.app
+
+docs:
+  website: https://nightshift-telegraph.vercel.app
+  repository: https://github.com/onchaindc/CORPTRACE
+
+endpoints:
+  - path: /api/miner/fxconvert
+    external_path: /api/miner/fxconvert
+    method: GET
+    description: >
+      Convert an amount from one ECB-referenced currency to another. For
+      CURRENCY_EXCHANGE_CONVERT questions send query set to the full question
+      verbatim (for example "How much is 100 US dollars in EUR right now?") or
+      from_currency/to_currency/amount set directly. The answer number is at
+      converted_amount (aliases result, value and converted_value carry the
+      same value); available is true only for a real conversion, and verdict
+      distinguishes converted from pair_not_identified and
+      unsupported_currency_pair.
+    intents: [CURRENCY_EXCHANGE_CONVERT]
+    params:
+      query:
+        required:
+          - name: query
+            type: string
+            intents: ["*"]
+            description: >
+              The full question in plain language, kept verbatim, for example
+              "How much is 100 US dollars in EUR right now?".
+        optional:
+          - name: from_currency
+            type: string
+            intents: ["*"]
+            description: ISO 4217 code of the currency being converted FROM, e.g. USD.
+          - name: to_currency
+            type: string
+            intents: ["*"]
+            description: ISO 4217 code of the currency being converted TO, e.g. EUR.
+          - name: amount
+            type: number
+            intents: ["*"]
+            description: Amount to convert; defaults to the question's amount or 1.
+
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: verdict
+    reason_field: reason
+  supported_intents:
+    - CURRENCY_EXCHANGE_CONVERT
+
+output_schema:
+  type: object
+  required: [verdict, confidence, reason, source]
+  properties:
+    available:
+      type: boolean
+      description: True only when a real conversion was read.
+    verdict:
+      type: string
+      description: converted | pair_not_identified | unsupported_currency_pair | upstream_error.
+    from_currency:
+      type: [string, "null"]
+      description: Base currency code (echoed by the upstream).
+    to_currency:
+      type: [string, "null"]
+      description: Quote currency code.
+    amount:
+      type: [number, "null"]
+      description: The amount that was converted.
+    converted_amount:
+      type: [number, "null"]
+      description: Amount of to_currency that amount of from_currency converts to — the intent's scored field.
+    result:
+      type: [number, "null"]
+      description: Same value as converted_amount.
+    value:
+      type: [number, "null"]
+      description: Same value as converted_amount.
+    converted_value:
+      type: [number, "null"]
+      description: Same value as converted_amount.
+    rate:
+      type: [number, "null"]
+      description: Per-unit rate (converted_amount divided by amount).
+    rate_date:
+      type: [string, "null"]
+      description: ECB reference date of the rate, ISO YYYY-MM-DD.
+    source:
+      type: string
+      description: Always names the upstream (Frankfurter, ECB reference rates).
+    retrieved_at:
+      type: string
+      description: ISO timestamp of the upstream read.
+    confidence:
+      type: number
+      description: 0-1 signal confidence per the signal mapping.
+    reason:
+      type: string
+      description: One-line reason the answer is what it is.
+
+rate_limit_per_sec: 5
+cache_ttl_sec: 300
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
