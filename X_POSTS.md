@@ -44,3 +44,15 @@ Demand-funded by design, no emissions, no metric inflation. Verifiable end to en
 **Cadence:** launch post at registration; post 2 after the first scored
 epoch; post 3 when the app's traffic is visible in the intent's request
 count. Reply to the hackathon announcement thread with post 1 as well.
+
+---
+
+## 30 Nov 2026 — the 15-miner post (Showcase channel)
+
+**We registered our first 3 miners 1 day before the deadline. Today we're at 15.**
+
+Fifteen miners / sixteen intents, every one deterministic, every upstream keyless. The 10 new ones came from a full-catalog gap analysis (136 intents, 2,210 miners): the lanes we had zero presence on with the weakest incumbent fields — weather (field avg 0.16, deterministic Open-Meteo), SSL (avg 0.43, we read the live certificate ourselves), threat intel (5 miners ever scored, GreyNoise + RDAP domain age), sports scores (best 0.15, ESPN), IP geolocation (avg 0.07, triple keyless source), grammar (LanguageTool, a real rule engine), academic search (Crossref — the miner cannot invent a reference), TVL (DefiLlama), gas (8 chains, direct RPCs), DNS (node:dns, zero external API).
+
+Receipts: all 15 endpoints verified HTTP 200 against production the same day, live responses kept in fixtures/. Registration manifest with raw-YAML links + SHA256 per miner in BUILD.md. Our first registration scored 1.0 on all three FX intents in its first scored epoch — the play isn't 100 intents behind one LLM, it's being the correct, sourced answer where an exact answer exists.
+
+https://github.com/onchaindc/CORPTRACE
