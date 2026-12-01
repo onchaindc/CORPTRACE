@@ -4,7 +4,7 @@ id: 914018
 slug: nightshift-validator
 protocol: generic
 name: Nightshift Beacon Validator Verify (chain state via Beacon API, keyless)
-description: Ethereum beacon validator verification answered from chain state itself — the standard Beacon API via PublicNode, read live and keyless. The scored fields are the chain-derived numbers: validator status, balance_eth, activation_epoch, active_since_days, exited and slashed. An identifier that does not exist on the chain is validator_not_found — the honest negative. Per-epoch attestation effectiveness requires a specialised indexer; where we cannot measure it we report null rather than a guess. Results cached five minutes for the public node's rate limits.
+description: 'Ethereum beacon validator verification answered from chain state itself — the standard Beacon API via PublicNode, read live and keyless. The scored fields are the chain-derived numbers: validator status, balance_eth, activation_epoch, active_since_days, exited and slashed. An identifier that does not exist on the chain is validator_not_found — the honest negative. Per-epoch attestation effectiveness requires a specialised indexer; where we cannot measure it we report null rather than a guess. Results cached five minutes for the public node''s rate limits.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app

@@ -4,7 +4,7 @@ id: 914017
 slug: nightshift-netmonitor
 protocol: generic
 name: Nightshift Network Service Monitor (timed DNS + HTTPS + certificate, root-cause hints)
-description: Service availability answered by running the probes ourselves — a timed DNS resolution, a real HTTPS request and a direct TLS handshake — so the scored fields are the measured numbers (http_status, latency_ms, dns_ms, tls_ms, cert_days_remaining) plus uptime_status, not a vendor dashboard. When a target is down or degraded, root_cause_hint names the failing layer the way an operator triages it: DNS resolution failure, expired/invalid certificate (clients refuse the chain before any HTTP response), origin returning 5xx, or a network-layer timeout after DNS resolved. A host that does not resolve is unresolvable — the honest negative.
+description: 'Service availability answered by running the probes ourselves — a timed DNS resolution, a real HTTPS request and a direct TLS handshake — so the scored fields are the measured numbers (http_status, latency_ms, dns_ms, tls_ms, cert_days_remaining) plus uptime_status, not a vendor dashboard. When a target is down or degraded, root_cause_hint names the failing layer the way an operator triages it: DNS resolution failure, expired/invalid certificate (clients refuse the chain before any HTTP response), origin returning 5xx, or a network-layer timeout after DNS resolved. A host that does not resolve is unresolvable — the honest negative.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
