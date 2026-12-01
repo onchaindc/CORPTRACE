@@ -1,0 +1,116 @@
+version: '1'
+kind: miner
+id: 914016
+slug: nightshift-research
+protocol: generic
+name: Nightshift Enterprise Research (Hunyuan, citations verified live)
+description: Enterprise research questions answered by Tencent Hunyuan running server-side, with every citation the model supplies verified live — each cited URL is fetched at answer time, and only HTTP-reachable responses count as verified. The scored fields are the answer text, the citation list with per-citation verification status, citation_count, verified_citation_count and coverage_ratio. A research answer whose citations cannot be fetched still says so (verification: unverified) instead of pretending the sources check out — and with no question there is query_not_identified, never a guessed essay.
+base_url: https://nightshift-telegraph.vercel.app
+docs:
+  website: https://nightshift-telegraph.vercel.app
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-research
+endpoints:
+- path: /api/miner/research
+  external_path: /api/miner/research
+  method: GET
+  description: 'RESEARCH_QUERY_GENERAL (also serves RESEARCH_SYNTHESIS_GENERAL): "What do independent sources say about X?" — a researched answer with [n]-numbered citations, each verified by fetching it live. citations[] carries url, domain, claim, verified and http_status; verification is verified | partly_verified | unverified; coverage_ratio is verified/total. verdict distinguishes ok, query_not_identified, model_unavailable and upstream_error.'
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  - RESEARCH_SYNTHESIS_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The research question in plain language, kept verbatim. RESEARCH_QUERY_GENERAL: a researched, citation-backed answer from Tencent Hunyuan with every cited URL fetched live; citations[] lists url/domain/claim/verified/http_status and coverage_ratio says how many check out. verdict distinguishes ok, query_not_identified, model_unavailable and upstream_error.'
+input_schema:
+  type: object
+  required:
+  - query
+  properties:
+    query:
+      type: string
+      description: The research question in plain language, kept verbatim.
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: verdict
+    reason_field: reason
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL
+  - RESEARCH_SYNTHESIS_GENERAL
+output_schema:
+  type: object
+  required:
+  - verdict
+  - confidence
+  - reason
+  - source
+  properties:
+    available:
+      description: True when an answer was produced.
+      type:
+      - boolean
+      - 'null'
+    verdict:
+      description: ok | query_not_identified | model_unavailable | upstream_error
+      type:
+      - string
+      - 'null'
+    question:
+      description: The verbatim question.
+      type:
+      - string
+      - 'null'
+    answer:
+      description: 'SCORED FIELD: the full researched answer with [n] citation markers.'
+      type:
+      - string
+      - 'null'
+    citations:
+      description: 'SCORED FIELD: cited sources with per-citation live verification (url, domain, claim, verified, http_status).'
+      type:
+      - array
+    citation_count:
+      description: 'SCORED FIELD: total citations returned.'
+      type:
+      - number
+      - 'null'
+    verified_citation_count:
+      description: 'SCORED FIELD: citations that were HTTP-reachable at answer time.'
+      type:
+      - number
+      - 'null'
+    coverage_ratio:
+      description: verified_citation_count / citation_count.
+      type:
+      - number
+      - 'null'
+    verification:
+      description: verified | partly_verified | unverified.
+      type:
+      - string
+      - 'null'
+    model:
+      description: Hunyuan model id that produced the answer.
+      type:
+      - string
+      - 'null'
+    confidence:
+      description: Scales with citation coverage — unverifiable answers stay below 0.5.
+      type:
+      - number
+      - 'null'
+limitations:
+- code: RATE_LIMIT
+  message: Keep under the stated requests per second per client; each answer runs a model call plus citation fetches.
+  property: rate
+  operator: lte
+  value_num: 2
+  window_seconds: 1
+cache_ttl_sec: 300
+rate_limit_per_sec: 2
+circuit_threshold: 5
+circuit_cooldown_seconds: 30

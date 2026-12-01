@@ -1,0 +1,150 @@
+version: '1'
+kind: miner
+id: 914017
+slug: nightshift-netmonitor
+protocol: generic
+name: Nightshift Network Service Monitor (timed DNS + HTTPS + certificate, root-cause hints)
+description: Service availability answered by running the probes ourselves — a timed DNS resolution, a real HTTPS request and a direct TLS handshake — so the scored fields are the measured numbers (http_status, latency_ms, dns_ms, tls_ms, cert_days_remaining) plus uptime_status, not a vendor dashboard. When a target is down or degraded, root_cause_hint names the failing layer the way an operator triages it: DNS resolution failure, expired/invalid certificate (clients refuse the chain before any HTTP response), origin returning 5xx, or a network-layer timeout after DNS resolved. A host that does not resolve is unresolvable — the honest negative.
+base_url: https://nightshift-telegraph.vercel.app
+docs:
+  website: https://nightshift-telegraph.vercel.app
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-netmonitor
+endpoints:
+- path: /api/miner/netmonitor
+  external_path: /api/miner/netmonitor
+  method: GET
+  description: 'SERVER_UPTIME_MONITOR_GENERAL: "Is api.example.com up right now?" — measured live from one vantage (single-region, stated in source). http_status/status_code and latency_ms/response_time_ms carry the probe result; dns_ms, tls_ms, cert_valid, cert_days_remaining carry the layer timings; uptime_status is up | degraded | down; root_cause_hint names the failing layer. verdict distinguishes ok, degraded, down, certificate_invalid, unresolvable, host_not_identified and upstream_error.'
+  intents:
+  - SERVER_UPTIME_MONITOR_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The question in plain language, kept verbatim. SERVER_UPTIME_MONITOR_GENERAL: the host is recovered from it (e.g. "Is api.example.com up right now?"). verdict distinguishes ok, degraded, down, certificate_invalid, unresolvable, host_not_identified and upstream_error.'
+      optional:
+      - name: url
+        type: string
+        intents:
+        - '*'
+        description: 'Hostname or URL to probe, for example "api.example.com".'
+input_schema:
+  type: object
+  required:
+  - query
+  properties:
+    query:
+      type: string
+      description: The question in plain language, kept verbatim; the probe recovers the host from it.
+    url:
+      type: string
+      description: Hostname or URL to probe, for example "api.example.com".
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: verdict
+    reason_field: reason
+  supported_intents:
+  - SERVER_UPTIME_MONITOR_GENERAL
+output_schema:
+  type: object
+  required:
+  - verdict
+  - confidence
+  - reason
+  - source
+  properties:
+    available:
+      description: True unless the target is down.
+      type:
+      - boolean
+      - 'null'
+    verdict:
+      description: ok | degraded | down | certificate_invalid | unresolvable | host_not_identified | upstream_error
+      type:
+      - string
+      - 'null'
+    host:
+      description: The probed hostname.
+      type:
+      - string
+      - 'null'
+    http_status:
+      description: 'SCORED FIELD: HTTP status of the live probe.'
+      type:
+      - number
+      - 'null'
+    status_code:
+      description: Same value as http_status.
+      type:
+      - number
+      - 'null'
+    latency_ms:
+      description: 'SCORED FIELD: end-to-end HTTPS request time.'
+      type:
+      - number
+      - 'null'
+    response_time_ms:
+      description: Same value as latency_ms.
+      type:
+      - number
+      - 'null'
+    dns_ms:
+      description: 'SCORED FIELD: DNS resolution time.'
+      type:
+      - number
+      - 'null'
+    tls_ms:
+      description: 'SCORED FIELD: TLS handshake time (certificate read).'
+      type:
+      - number
+      - 'null'
+    cert_valid:
+      description: Whether the live certificate chain verifies.
+      type:
+      - boolean
+      - 'null'
+    cert_days_remaining:
+      description: 'SCORED FIELD: days until certificate expiry (negative when expired).'
+      type:
+      - number
+      - 'null'
+    cert_not_after:
+      description: Certificate expiry timestamp.
+      type:
+      - string
+      - 'null'
+    uptime_status:
+      description: 'SCORED FIELD: up | degraded | down.'
+      type:
+      - string
+      - 'null'
+    root_cause_hint:
+      description: 'SCORED FIELD: operator-style triage of the failing layer when not up.'
+      type:
+      - string
+      - 'null'
+    answer:
+      description: One-sentence natural-language answer.
+      type:
+      - string
+      - 'null'
+limitations:
+- code: MAX_PARAM_VALUE
+  message: The verbatim question; over 300 characters is rejected.
+  param: query
+  property: length
+  operator: lte
+  value_num: 300
+- code: RATE_LIMIT
+  message: Keep under the stated requests per second per client; each check runs DNS, TLS and HTTP probes.
+  property: rate
+  operator: lte
+  value_num: 8
+  window_seconds: 1
+cache_ttl_sec: 45
+rate_limit_per_sec: 8
+circuit_threshold: 5
+circuit_cooldown_seconds: 30

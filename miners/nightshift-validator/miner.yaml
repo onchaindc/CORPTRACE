@@ -1,0 +1,135 @@
+version: '1'
+kind: miner
+id: 914018
+slug: nightshift-validator
+protocol: generic
+name: Nightshift Beacon Validator Verify (chain state via Beacon API, keyless)
+description: Ethereum beacon validator verification answered from chain state itself — the standard Beacon API via PublicNode, read live and keyless. The scored fields are the chain-derived numbers: validator status, balance_eth, activation_epoch, active_since_days, exited and slashed. An identifier that does not exist on the chain is validator_not_found — the honest negative. Per-epoch attestation effectiveness requires a specialised indexer; where we cannot measure it we report null rather than a guess. Results cached five minutes for the public node's rate limits.
+base_url: https://nightshift-telegraph.vercel.app
+docs:
+  website: https://nightshift-telegraph.vercel.app
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-validator
+endpoints:
+- path: /api/miner/validator
+  external_path: /api/miner/validator
+  method: GET
+  description: 'VALIDATOR_PERFORMANCE_VERIFY_GENERAL: "How is validator 12345 doing on the beacon chain?" — status (active_ongoing, exited, …), balance_eth, activation_epoch, active_since_days, exited and slashed read from live chain state. Accepts a validator index, BLS public key or eth1 withdrawal address. verdict distinguishes ok, validator_not_identified, validator_not_found and upstream_error.'
+  intents:
+  - VALIDATOR_PERFORMANCE_VERIFY_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The question in plain language, kept verbatim. VALIDATOR_PERFORMANCE_VERIFY_GENERAL: the validator index / pubkey / eth1 address is recovered from it (e.g. "How is validator 12345 doing?"). verdict distinguishes ok, validator_not_identified, validator_not_found and upstream_error.'
+      optional:
+      - name: index
+        type: string
+        intents:
+        - '*'
+        description: 'Validator index, BLS pubkey (0x + 96 hex) or eth1 withdrawal address (0x + 40 hex).'
+input_schema:
+  type: object
+  required:
+  - query
+  properties:
+    query:
+      type: string
+      description: The question in plain language, kept verbatim; the identifier is recovered from it.
+    index:
+      type: string
+      description: Validator index, BLS pubkey or eth1 withdrawal address.
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: verdict
+    reason_field: reason
+  supported_intents:
+  - VALIDATOR_PERFORMANCE_VERIFY_GENERAL
+output_schema:
+  type: object
+  required:
+  - verdict
+  - confidence
+  - reason
+  - source
+  properties:
+    available:
+      description: True when chain state was read.
+      type:
+      - boolean
+      - 'null'
+    verdict:
+      description: ok | validator_not_identified | validator_not_found | upstream_error
+      type:
+      - string
+      - 'null'
+    validator_index:
+      description: 'SCORED FIELD: the beacon chain validator index.'
+      type:
+      - number
+      - 'null'
+    status:
+      description: 'SCORED FIELD: chain status, e.g. active_ongoing, exited_slashed.'
+      type:
+      - string
+      - 'null'
+    pubkey:
+      description: The validator''s BLS public key.
+      type:
+      - string
+      - 'null'
+    balance_eth:
+      description: 'SCORED FIELD: current balance in ETH (from the chain''s Gwei value).'
+      type:
+      - number
+      - 'null'
+    effective_balance_eth:
+      description: Effective (staked) balance in ETH.
+      type:
+      - number
+      - 'null'
+    activation_epoch:
+      description: 'SCORED FIELD: activation epoch on the beacon chain.'
+      type:
+      - number
+      - 'null'
+    active_since_days:
+      description: 'SCORED FIELD: approximate days since activation.'
+      type:
+      - number
+      - 'null'
+    exited:
+      description: 'SCORED FIELD: whether the validator has exited (exit epoch set).'
+      type:
+      - boolean
+      - 'null'
+    slashed:
+      description: 'SCORED FIELD: whether the validator has been slashed.'
+      type:
+      - boolean
+      - 'null'
+    answer:
+      description: One-sentence natural-language answer.
+      type:
+      - string
+      - 'null'
+limitations:
+- code: MAX_PARAM_VALUE
+  message: The verbatim question; over 300 characters is rejected.
+  param: query
+  property: length
+  operator: lte
+  value_num: 300
+- code: RATE_LIMIT
+  message: Keep under the stated requests per second per client; answers are cached 5 minutes per identifier.
+  property: rate
+  operator: lte
+  value_num: 5
+  window_seconds: 1
+cache_ttl_sec: 300
+rate_limit_per_sec: 5
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
