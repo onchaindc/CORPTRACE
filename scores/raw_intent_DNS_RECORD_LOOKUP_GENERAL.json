@@ -1,0 +1,4477 @@
+{
+ "fetched_from": "https://devnode.telegraphprotocol.com/api/miners?intent=DNS_RECORD_LOOKUP_GENERAL",
+ "pool_size": 30,
+ "miners": [
+  {
+   "id": "6121",
+   "slug": "txlens",
+   "name": "TxLens",
+   "wallet_address": "0xb3fb14fecac09efbd0c74fc07d50d7ed1eef2b53",
+   "fee_address": "0x6f477610a93c5b255c29c489760045272bceda99",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://raw.githubusercontent.com/Sireadell/onchain-tx/5b0a5b46a93e614322ffdc1c0dcdb1abdd9c68b1/miner.yaml",
+   "registered_at": "2026-11-18T21:28:01Z",
+   "total_requests_served": 4870,
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T15:55:59Z",
+   "scores": [
+    {
+     "intent_id": "AI_TEXT_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9994,
+     "scored_at": "2026-12-02T15:13:16.379393Z"
+    },
+    {
+     "intent_id": "CODE_GENERATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.1796,
+     "scored_at": "2026-12-02T15:08:46.990795Z"
+    },
+    {
+     "intent_id": "CONTENT_VERIFICATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.5674,
+     "scored_at": "2026-12-02T15:28:34.221443Z"
+    },
+    {
+     "intent_id": "FARE_RULE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.6496,
+     "scored_at": "2026-12-02T14:37:59.312092Z"
+    },
+    {
+     "intent_id": "FLIGHT_AVAILABILITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9377,
+     "scored_at": "2026-12-02T15:13:56.484556Z"
+    },
+    {
+     "intent_id": "FRAUD_RISK_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.754,
+     "scored_at": "2026-12-02T15:25:23.267543Z"
+    },
+    {
+     "intent_id": "GAME_RESULT_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9818,
+     "scored_at": "2026-12-02T14:57:05.626059Z"
+    },
+    {
+     "intent_id": "LIVE_SHELF_PRICE_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.955,
+     "scored_at": "2026-12-02T15:35:23.3725Z"
+    },
+    {
+     "intent_id": "LLM_OUTPUT_EVALUATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9925,
+     "scored_at": "2026-12-02T15:42:33.794594Z"
+    },
+    {
+     "intent_id": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.7179,
+     "scored_at": "2026-12-02T15:12:30.22156Z"
+    },
+    {
+     "intent_id": "PRODUCT_AUTHENTICITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.997,
+     "scored_at": "2026-12-02T14:37:59.530949Z"
+    },
+    {
+     "intent_id": "RETURN_POLICY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.8347,
+     "scored_at": "2026-12-02T15:36:17.447908Z"
+    },
+    {
+     "intent_id": "TASK_COMPLETION_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.7455,
+     "scored_at": "2026-12-02T14:38:16.304795Z"
+    },
+    {
+     "intent_id": "TEXT_AUTHENTICITY_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.5507,
+     "scored_at": "2026-12-02T14:59:58.507576Z"
+    },
+    {
+     "intent_id": "TWITTER_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.6974,
+     "scored_at": "2026-12-02T14:53:42.740363Z"
+    },
+    {
+     "intent_id": "VESSEL_TELEMETRY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.995,
+     "scored_at": "2026-12-02T15:36:31.591872Z"
+    },
+    {
+     "intent_id": "WAREHOUSE_INVENTORY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.5215,
+     "scored_at": "2026-12-02T15:48:00.814488Z"
+    },
+    {
+     "intent_id": "WEB_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9578,
+     "scored_at": "2026-12-02T14:51:51.703697Z"
+    },
+    {
+     "intent_id": "ASSET_RESERVE_ATTESTATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.0917,
+     "scored_at": "2026-12-02T15:11:31.131992Z"
+    },
+    {
+     "intent_id": "DOCUMENT_AUTHENTICITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9965,
+     "scored_at": "2026-12-02T14:40:18.143791Z"
+    },
+    {
+     "intent_id": "EMAIL_SECURITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.8606,
+     "scored_at": "2026-12-02T15:05:12.281382Z"
+    },
+    {
+     "intent_id": "FINANCIAL_DATA_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1326,
+     "scored_at": "2026-12-02T14:47:38.03134Z"
+    },
+    {
+     "intent_id": "FRAUD_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1591,
+     "scored_at": "2026-12-02T14:56:27.797476Z"
+    },
+    {
+     "intent_id": "GRID_POWER_PRICE_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9989,
+     "scored_at": "2026-12-02T14:46:33.445949Z"
+    },
+    {
+     "intent_id": "IMAGE_CAPTIONING_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9667,
+     "scored_at": "2026-12-02T14:33:13.813358Z"
+    },
+    {
+     "intent_id": "INVOICE_LEDGER_RECONCILE_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9983,
+     "scored_at": "2026-12-02T15:22:41.384955Z"
+    },
+    {
+     "intent_id": "IP_GEOLOCATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.6028,
+     "scored_at": "2026-12-02T14:37:14.084262Z"
+    },
+    {
+     "intent_id": "MEDIA_AUTHENTICITY_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.855,
+     "scored_at": "2026-12-02T14:43:43.045686Z"
+    },
+    {
+     "intent_id": "ROUTE_ETA_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1615,
+     "scored_at": "2026-12-02T15:34:24.905292Z"
+    },
+    {
+     "intent_id": "SENTIMENT_ANALYSIS_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9929,
+     "scored_at": "2026-12-02T15:22:03.838427Z"
+    },
+    {
+     "intent_id": "SMART_CONTRACT_AUDIT_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9423,
+     "scored_at": "2026-12-02T15:33:55.900069Z"
+    },
+    {
+     "intent_id": "STORM_ALERT_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9366,
+     "scored_at": "2026-12-02T15:33:11.520039Z"
+    },
+    {
+     "intent_id": "TASK_EXECUTION_QUALITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9764,
+     "scored_at": "2026-12-02T14:50:00.936065Z"
+    },
+    {
+     "intent_id": "TEXT_CLASSIFICATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.986,
+     "scored_at": "2026-12-02T15:32:02.487496Z"
+    },
+    {
+     "intent_id": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9998,
+     "scored_at": "2026-12-02T15:19:09.611346Z"
+    },
+    {
+     "intent_id": "TRAVEL_TRANSIT_LOCK_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1352,
+     "scored_at": "2026-12-02T15:30:16.464434Z"
+    },
+    {
+     "intent_id": "URL_SCAN_VERDICT",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1039,
+     "scored_at": "2026-12-02T15:55:59.607048Z"
+    },
+    {
+     "intent_id": "COMMERCE_PURCHASE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1463,
+     "scored_at": "2026-12-02T14:39:20.979955Z"
+    },
+    {
+     "intent_id": "CRYPTO_YIELD_RATE_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.4152,
+     "scored_at": "2026-12-02T15:31:00.972443Z"
+    },
+    {
+     "intent_id": "CUSTOMER_TICKET_RESOLUTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.3099,
+     "scored_at": "2026-12-02T14:26:25.171948Z"
+    },
+    {
+     "intent_id": "DEEPFAKE_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.5319,
+     "scored_at": "2026-12-02T14:35:11.249857Z"
+    },
+    {
+     "intent_id": "LIVE_PORT_CONGESTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.087,
+     "scored_at": "2026-12-02T14:26:40.227473Z"
+    },
+    {
+     "intent_id": "MALWARE_DETECTION_HASH",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1347,
+     "scored_at": "2026-12-02T14:58:39.173048Z"
+    },
+    {
+     "intent_id": "ONCHAIN_METRIC_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.235,
+     "scored_at": "2026-12-02T15:50:23.86914Z"
+    },
+    {
+     "intent_id": "PACKAGE_STATUS_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1397,
+     "scored_at": "2026-12-02T14:48:09.672409Z"
+    },
+    {
+     "intent_id": "PURCHASE_ORDER_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1321,
+     "scored_at": "2026-12-02T15:06:04.173354Z"
+    },
+    {
+     "intent_id": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.8495,
+     "scored_at": "2026-12-02T14:43:19.485811Z"
+    },
+    {
+     "intent_id": "SATELLITE_IMAGERY_ANALYSIS_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.9935,
+     "scored_at": "2026-12-02T15:41:04.76798Z"
+    },
+    {
+     "intent_id": "SHIP_RATE_ETA_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.0909,
+     "scored_at": "2026-12-02T14:54:28.710303Z"
+    },
+    {
+     "intent_id": "SKU_IN_STOCK_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.0893,
+     "scored_at": "2026-12-02T14:35:16.437641Z"
+    },
+    {
+     "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1378,
+     "scored_at": "2026-12-02T15:48:03.111721Z"
+    },
+    {
+     "intent_id": "VENDOR_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.4046,
+     "scored_at": "2026-12-02T15:45:52.653011Z"
+    },
+    {
+     "intent_id": "VIDEO_VERIFICATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.2502,
+     "scored_at": "2026-12-02T15:29:26.030322Z"
+    },
+    {
+     "intent_id": "VULNERABILITY_TRIAGE_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1044,
+     "scored_at": "2026-12-02T15:08:30.530614Z"
+    },
+    {
+     "intent_id": "WALLET_BALANCE_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.9996,
+     "scored_at": "2026-12-02T14:39:00.243617Z"
+    },
+    {
+     "intent_id": "CLOUD_RESOURCE_USAGE_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1196,
+     "scored_at": "2026-12-02T14:35:54.724221Z"
+    },
+    {
+     "intent_id": "CREDIT_SCORE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.0715,
+     "scored_at": "2026-12-02T15:11:54.087438Z"
+    },
+    {
+     "intent_id": "DATACENTER_TELEMETRY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1091,
+     "scored_at": "2026-12-02T14:25:04.828668Z"
+    },
+    {
+     "intent_id": "GAS_PRICE_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1164,
+     "scored_at": "2026-12-02T14:33:29.375052Z"
+    },
+    {
+     "intent_id": "IMAGE_VERIFICATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.3861,
+     "scored_at": "2026-12-02T14:26:16.898505Z"
+    },
+    {
+     "intent_id": "LANGUAGE_TRANSLATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.265,
+     "scored_at": "2026-12-02T14:59:55.909644Z"
+    },
+    {
+     "intent_id": "MEDIA_FORENSIC_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.9993,
+     "scored_at": "2026-12-02T14:48:55.745114Z"
+    },
+    {
+     "intent_id": "NEWS_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.7785,
+     "scored_at": "2026-12-02T15:20:30.441238Z"
+    },
+    {
+     "intent_id": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1153,
+     "scored_at": "2026-12-02T14:47:56.038498Z"
+    },
+    {
+     "intent_id": "SPEECH_TO_TEXT_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1388,
+     "scored_at": "2026-12-02T14:44:06.881061Z"
+    },
+    {
+     "intent_id": "THREAT_IP_REPUTATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.4593,
+     "scored_at": "2026-12-02T15:03:06.644221Z"
+    },
+    {
+     "intent_id": "CODE_PATCH_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.6795,
+     "scored_at": "2026-12-02T15:24:50.051458Z"
+    },
+    {
+     "intent_id": "CONTENT_MODERATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.8256,
+     "scored_at": "2026-12-02T15:14:54.687133Z"
+    },
+    {
+     "intent_id": "CROSS_CHAIN_STATE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.1095,
+     "scored_at": "2026-12-02T15:28:52.926037Z"
+    },
+    {
+     "intent_id": "DELIVERY_WINDOW_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.0442,
+     "scored_at": "2026-12-02T14:58:55.467213Z"
+    },
+    {
+     "intent_id": "KEYWORD_EXTRACTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.0006,
+     "scored_at": "2026-12-02T15:35:19.992387Z"
+    },
+    {
+     "intent_id": "TRANSACTION_RISK_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.8318,
+     "scored_at": "2026-12-02T15:38:40.802142Z"
+    },
+    {
+     "intent_id": "TRAVEL_DISRUPTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.1067,
+     "scored_at": "2026-12-02T14:55:06.596079Z"
+    },
+    {
+     "intent_id": "WASH_TRADING_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.5547,
+     "scored_at": "2026-12-02T15:30:02.635889Z"
+    },
+    {
+     "intent_id": "WEATHER_FORECAST_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.1078,
+     "scored_at": "2026-12-02T15:44:48.913561Z"
+    },
+    {
+     "intent_id": "CONTENT_EXTRACTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.101,
+     "scored_at": "2026-12-02T15:03:31.307487Z"
+    },
+    {
+     "intent_id": "HOTEL_AVAILABILITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0673,
+     "scored_at": "2026-12-02T15:00:17.960906Z"
+    },
+    {
+     "intent_id": "KYC_BIOMETRIC_LIVENESS_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.094,
+     "scored_at": "2026-12-02T14:53:42.521858Z"
+    },
+    {
+     "intent_id": "PLAGIARISM_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.9129,
+     "scored_at": "2026-12-02T14:54:21.620896Z"
+    },
+    {
+     "intent_id": "PORT_SCAN_AUDIT_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0646,
+     "scored_at": "2026-12-02T14:36:51.333319Z"
+    },
+    {
+     "intent_id": "RESEARCH_QUERY_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0855,
+     "scored_at": "2026-12-02T15:01:38.544316Z"
+    },
+    {
+     "intent_id": "SHIPMENT_DELAY_RISK_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0343,
+     "scored_at": "2026-12-02T15:13:16.380369Z"
+    },
+    {
+     "intent_id": "TVL_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0738,
+     "scored_at": "2026-12-02T15:21:11.044Z"
+    },
+    {
+     "intent_id": "FACT_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.0046,
+     "scored_at": "2026-12-02T14:50:33.83803Z"
+    },
+    {
+     "intent_id": "LANGUAGE_GENERATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.0601,
+     "scored_at": "2026-12-02T15:07:14.925559Z"
+    },
+    {
+     "intent_id": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.1025,
+     "scored_at": "2026-12-02T14:33:02.359175Z"
+    },
+    {
+     "intent_id": "REGRESSION_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.4199,
+     "scored_at": "2026-12-02T14:29:15.96308Z"
+    },
+    {
+     "intent_id": "SECURITY_REVIEW_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.0854,
+     "scored_at": "2026-12-02T15:46:22.842399Z"
+    },
+    {
+     "intent_id": "SERVER_UPTIME_MONITOR_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.1075,
+     "scored_at": "2026-12-02T14:28:50.212728Z"
+    },
+    {
+     "intent_id": "TEXT_TO_SPEECH_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.0525,
+     "scored_at": "2026-12-02T14:45:58.220476Z"
+    },
+    {
+     "intent_id": "URL_SAFE_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.1025,
+     "scored_at": "2026-12-02T14:53:29.737784Z"
+    },
+    {
+     "intent_id": "API_HEALTH_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.0766,
+     "scored_at": "2026-12-02T15:26:54.60989Z"
+    },
+    {
+     "intent_id": "CHATBOT_CONVERSATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.0227,
+     "scored_at": "2026-12-02T14:44:51.13053Z"
+    },
+    {
+     "intent_id": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0,
+     "scored_at": "2026-12-02T15:43:25.66825Z"
+    },
+    {
+     "intent_id": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.3764,
+     "scored_at": "2026-12-02T15:15:38.866931Z"
+    },
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.0573,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    },
+    {
+     "intent_id": "ENTITY_EXTRACTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.0523,
+     "scored_at": "2026-12-02T14:56:02.863315Z"
+    },
+    {
+     "intent_id": "LOAN_INTEREST_RATE_QUOTE_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.0756,
+     "scored_at": "2026-12-02T14:51:40.720756Z"
+    },
+    {
+     "intent_id": "QUESTION_ANSWERING_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.006,
+     "scored_at": "2026-12-02T14:36:22.190801Z"
+    },
+    {
+     "intent_id": "SOCIAL_BOT_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.1225,
+     "scored_at": "2026-12-02T14:33:24.111384Z"
+    },
+    {
+     "intent_id": "TOKEN_HOLDER_COUNT_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.9689,
+     "scored_at": "2026-12-02T14:55:41.083408Z"
+    },
+    {
+     "intent_id": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.0603,
+     "scored_at": "2026-12-02T15:05:42.025189Z"
+    },
+    {
+     "intent_id": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.1161,
+     "scored_at": "2026-12-02T15:38:01.899764Z"
+    },
+    {
+     "intent_id": "SEMANTIC_SIMILARITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.0693,
+     "scored_at": "2026-12-02T15:23:15.275685Z"
+    },
+    {
+     "intent_id": "ONCHAIN_TX_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 10,
+     "score": 0.0923,
+     "scored_at": "2026-12-02T14:29:59.206462Z"
+    },
+    {
+     "intent_id": "SLA_COMPLIANCE_GENERAL",
+     "epoch_id": 102,
+     "rank": 10,
+     "score": 0.1402,
+     "scored_at": "2026-12-02T15:50:24.520734Z"
+    },
+    {
+     "intent_id": "CHAT_COMPLETION_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0028,
+     "scored_at": "2026-12-02T14:45:27.48106Z"
+    },
+    {
+     "intent_id": "EMBEDDING_GENERATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0406,
+     "scored_at": "2026-12-02T14:57:53.804911Z"
+    },
+    {
+     "intent_id": "FX_NOW_SEK",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 1,
+     "scored_at": "2026-12-02T14:24:25.00723Z"
+    },
+    {
+     "intent_id": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0793,
+     "scored_at": "2026-12-02T15:10:44.711436Z"
+    },
+    {
+     "intent_id": "SPORTS_SCORE_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0581,
+     "scored_at": "2026-12-02T15:47:01.453525Z"
+    },
+    {
+     "intent_id": "TEXT_SUMMARIZATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0026,
+     "scored_at": "2026-12-02T14:32:39.263534Z"
+    },
+    {
+     "intent_id": "REGULATORY_FILING_MONITOR_GENERAL",
+     "epoch_id": 102,
+     "rank": 12,
+     "score": 0.0696,
+     "scored_at": "2026-12-02T15:42:52.250987Z"
+    },
+    {
+     "intent_id": "SSL_VERIFICATION_CERT",
+     "epoch_id": 102,
+     "rank": 12,
+     "score": 1,
+     "scored_at": "2026-12-02T14:26:40.907492Z"
+    },
+    {
+     "intent_id": "TEXT_GENERATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 12,
+     "score": 0.0486,
+     "scored_at": "2026-12-02T15:18:22.594552Z"
+    },
+    {
+     "intent_id": "ACADEMIC_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 13,
+     "score": 0.1142,
+     "scored_at": "2026-12-02T15:24:21.439838Z"
+    },
+    {
+     "intent_id": "GRAMMAR_SPELL_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 13,
+     "score": 0.0545,
+     "scored_at": "2026-12-02T15:17:26.102372Z"
+    },
+    {
+     "intent_id": "RESEARCH_SYNTHESIS_GENERAL",
+     "epoch_id": 102,
+     "rank": 13,
+     "score": 0.048,
+     "scored_at": "2026-12-02T15:09:58.707992Z"
+    },
+    {
+     "intent_id": "CARRIER_SERVICEABILITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 14,
+     "score": 0.1172,
+     "scored_at": "2026-12-02T15:26:17.351792Z"
+    },
+    {
+     "intent_id": "EVENT_OUTCOME_RESOLUTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 14,
+     "score": 0.0631,
+     "scored_at": "2026-12-02T15:40:10.099346Z"
+    },
+    {
+     "intent_id": "WEATHER_FORECAST_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 15,
+     "score": 0.0452,
+     "scored_at": "2026-12-02T15:16:29.445043Z"
+    },
+    {
+     "intent_id": "NEWS_HEADLINES_GENERAL",
+     "epoch_id": 102,
+     "rank": 17,
+     "score": 0.1023,
+     "scored_at": "2026-12-02T15:07:41.532261Z"
+    },
+    {
+     "intent_id": "WEATHER_CHECK_TEMPERATURE",
+     "epoch_id": 102,
+     "rank": 17,
+     "score": 0.9125,
+     "scored_at": "2026-12-02T14:26:11.022219Z"
+    },
+    {
+     "intent_id": "FX_NOW_EUR",
+     "epoch_id": 102,
+     "rank": 19,
+     "score": 0.77,
+     "scored_at": "2026-12-02T14:24:25.350062Z"
+    },
+    {
+     "intent_id": "CRYPTO_PRICE_USD",
+     "epoch_id": 102,
+     "rank": 32,
+     "score": 0.9075,
+     "scored_at": "2026-12-02T14:27:00.026535Z"
+    }
+   ]
+  },
+  {
+   "id": "6255",
+   "slug": "a1-preflight",
+   "name": "PREFLIGHT Infrastructure Signals",
+   "wallet_address": "0x5c4b38cf6adb8c5a30242c3fc9124ce0197d2d52",
+   "fee_address": "0x5c4b38cf6adb8c5a30242c3fc9124ce0197d2d52",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://raw.githubusercontent.com/shreshth006/preflight-miner-config/dca90425de90e2f796cf7456be6fbf71545ccee7/telegraph/miner.yaml",
+   "registered_at": "2026-11-30T09:12:01Z",
+   "total_requests_served": 4118,
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T15:55:59Z",
+   "scores": [
+    {
+     "intent_id": "CODE_PATCH_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9949,
+     "scored_at": "2026-12-02T15:24:50.051458Z"
+    },
+    {
+     "intent_id": "CROSS_CHAIN_STATE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.1755,
+     "scored_at": "2026-12-02T15:28:52.926037Z"
+    },
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.2117,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    },
+    {
+     "intent_id": "DOCUMENT_AUTHENTICITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.998,
+     "scored_at": "2026-12-02T14:40:18.143791Z"
+    },
+    {
+     "intent_id": "EMAIL_SECURITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9197,
+     "scored_at": "2026-12-02T15:05:12.281382Z"
+    },
+    {
+     "intent_id": "EMBEDDING_GENERATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.1572,
+     "scored_at": "2026-12-02T14:57:53.804911Z"
+    },
+    {
+     "intent_id": "IMAGE_VERIFICATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.804,
+     "scored_at": "2026-12-02T14:26:16.898505Z"
+    },
+    {
+     "intent_id": "LANGUAGE_GENERATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9178,
+     "scored_at": "2026-12-02T15:07:14.925559Z"
+    },
+    {
+     "intent_id": "MALWARE_DETECTION_HASH",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.2104,
+     "scored_at": "2026-12-02T14:58:39.173048Z"
+    },
+    {
+     "intent_id": "MEDIA_FORENSIC_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9999,
+     "scored_at": "2026-12-02T14:48:55.745114Z"
+    },
+    {
+     "intent_id": "ONCHAIN_METRIC_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.6274,
+     "scored_at": "2026-12-02T15:50:23.86914Z"
+    },
+    {
+     "intent_id": "ONCHAIN_TX_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.1559,
+     "scored_at": "2026-12-02T14:29:59.206462Z"
+    },
+    {
+     "intent_id": "PURCHASE_ORDER_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.1355,
+     "scored_at": "2026-12-02T15:06:04.173354Z"
+    },
+    {
+     "intent_id": "REGRESSION_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9145,
+     "scored_at": "2026-12-02T14:29:15.96308Z"
+    },
+    {
+     "intent_id": "ROUTE_ETA_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.1962,
+     "scored_at": "2026-12-02T15:34:24.905292Z"
+    },
+    {
+     "intent_id": "SERVER_UPTIME_MONITOR_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.6045,
+     "scored_at": "2026-12-02T14:28:50.212728Z"
+    },
+    {
+     "intent_id": "SMART_CONTRACT_AUDIT_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9486,
+     "scored_at": "2026-12-02T15:33:55.900069Z"
+    },
+    {
+     "intent_id": "TEXT_TO_SPEECH_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.2925,
+     "scored_at": "2026-12-02T14:45:58.220476Z"
+    },
+    {
+     "intent_id": "URL_SAFE_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.8565,
+     "scored_at": "2026-12-02T14:53:29.737784Z"
+    },
+    {
+     "intent_id": "WASH_TRADING_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9998,
+     "scored_at": "2026-12-02T15:30:02.635889Z"
+    },
+    {
+     "intent_id": "WEATHER_FORECAST_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.1693,
+     "scored_at": "2026-12-02T15:44:48.913561Z"
+    },
+    {
+     "intent_id": "CHAT_COMPLETION_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.92,
+     "scored_at": "2026-12-02T14:45:27.48106Z"
+    },
+    {
+     "intent_id": "CONTENT_EXTRACTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.471,
+     "scored_at": "2026-12-02T15:03:31.307487Z"
+    },
+    {
+     "intent_id": "CONTENT_MODERATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9984,
+     "scored_at": "2026-12-02T15:14:54.687133Z"
+    },
+    {
+     "intent_id": "CONTENT_VERIFICATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.432,
+     "scored_at": "2026-12-02T15:28:34.221443Z"
+    },
+    {
+     "intent_id": "CREDIT_SCORE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.2365,
+     "scored_at": "2026-12-02T15:11:54.087438Z"
+    },
+    {
+     "intent_id": "CUSTOMER_TICKET_RESOLUTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.3613,
+     "scored_at": "2026-12-02T14:26:25.171948Z"
+    },
+    {
+     "intent_id": "DATACENTER_TELEMETRY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1385,
+     "scored_at": "2026-12-02T14:25:04.828668Z"
+    },
+    {
+     "intent_id": "DEEPFAKE_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.5571,
+     "scored_at": "2026-12-02T14:35:11.249857Z"
+    },
+    {
+     "intent_id": "ENTITY_EXTRACTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.3494,
+     "scored_at": "2026-12-02T14:56:02.863315Z"
+    },
+    {
+     "intent_id": "FX_NOW_SEK",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 1,
+     "scored_at": "2026-12-02T14:24:24.994228Z"
+    },
+    {
+     "intent_id": "GAME_RESULT_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9651,
+     "scored_at": "2026-12-02T14:57:05.626059Z"
+    },
+    {
+     "intent_id": "GAS_PRICE_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.237,
+     "scored_at": "2026-12-02T14:33:29.375052Z"
+    },
+    {
+     "intent_id": "LIVE_SHELF_PRICE_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.0966,
+     "scored_at": "2026-12-02T15:35:23.3725Z"
+    },
+    {
+     "intent_id": "PACKAGE_STATUS_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1657,
+     "scored_at": "2026-12-02T14:48:09.672409Z"
+    },
+    {
+     "intent_id": "PORT_SCAN_AUDIT_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1008,
+     "scored_at": "2026-12-02T14:36:51.333319Z"
+    },
+    {
+     "intent_id": "RETURN_POLICY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.4869,
+     "scored_at": "2026-12-02T15:36:17.447908Z"
+    },
+    {
+     "intent_id": "SATELLITE_IMAGERY_ANALYSIS_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9981,
+     "scored_at": "2026-12-02T15:41:04.76798Z"
+    },
+    {
+     "intent_id": "SKU_IN_STOCK_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1142,
+     "scored_at": "2026-12-02T14:35:16.437641Z"
+    },
+    {
+     "intent_id": "SLA_COMPLIANCE_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9996,
+     "scored_at": "2026-12-02T15:50:24.520734Z"
+    },
+    {
+     "intent_id": "TOKEN_HOLDER_COUNT_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9986,
+     "scored_at": "2026-12-02T14:55:41.083408Z"
+    },
+    {
+     "intent_id": "TWITTER_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1093,
+     "scored_at": "2026-12-02T14:53:42.740363Z"
+    },
+    {
+     "intent_id": "VESSEL_TELEMETRY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9864,
+     "scored_at": "2026-12-02T15:36:31.591872Z"
+    },
+    {
+     "intent_id": "VIDEO_VERIFICATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.8346,
+     "scored_at": "2026-12-02T15:29:26.030322Z"
+    },
+    {
+     "intent_id": "WALLET_BALANCE_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9997,
+     "scored_at": "2026-12-02T14:39:00.243617Z"
+    },
+    {
+     "intent_id": "WAREHOUSE_INVENTORY_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1502,
+     "scored_at": "2026-12-02T15:48:00.814488Z"
+    },
+    {
+     "intent_id": "WEATHER_CHECK_TEMPERATURE",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9875,
+     "scored_at": "2026-12-02T14:26:10.997774Z"
+    },
+    {
+     "intent_id": "CLOUD_RESOURCE_USAGE_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1297,
+     "scored_at": "2026-12-02T14:35:54.724221Z"
+    },
+    {
+     "intent_id": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1358,
+     "scored_at": "2026-12-02T15:38:01.899764Z"
+    },
+    {
+     "intent_id": "FLIGHT_AVAILABILITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1178,
+     "scored_at": "2026-12-02T15:13:56.484556Z"
+    },
+    {
+     "intent_id": "KEYWORD_EXTRACTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.0013,
+     "scored_at": "2026-12-02T15:35:19.992387Z"
+    },
+    {
+     "intent_id": "LANGUAGE_TRANSLATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.3725,
+     "scored_at": "2026-12-02T14:59:55.909644Z"
+    },
+    {
+     "intent_id": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1585,
+     "scored_at": "2026-12-02T15:10:44.711436Z"
+    },
+    {
+     "intent_id": "LLM_OUTPUT_EVALUATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.6116,
+     "scored_at": "2026-12-02T15:42:33.794594Z"
+    },
+    {
+     "intent_id": "LOAN_INTEREST_RATE_QUOTE_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.3468,
+     "scored_at": "2026-12-02T14:51:40.720756Z"
+    },
+    {
+     "intent_id": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1701,
+     "scored_at": "2026-12-02T15:12:30.22156Z"
+    },
+    {
+     "intent_id": "MINING_HASHPRICE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.2244,
+     "scored_at": "2026-12-02T14:39:22.108672Z"
+    },
+    {
+     "intent_id": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1299,
+     "scored_at": "2026-12-02T14:47:56.038498Z"
+    },
+    {
+     "intent_id": "SPEECH_TO_TEXT_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1416,
+     "scored_at": "2026-12-02T14:44:06.881061Z"
+    },
+    {
+     "intent_id": "SSL_VERIFICATION_CERT",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 1,
+     "scored_at": "2026-12-02T14:26:40.896508Z"
+    },
+    {
+     "intent_id": "STORM_ALERT_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.433,
+     "scored_at": "2026-12-02T15:33:11.520039Z"
+    },
+    {
+     "intent_id": "TASK_COMPLETION_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1179,
+     "scored_at": "2026-12-02T14:38:16.304795Z"
+    },
+    {
+     "intent_id": "TRANSACTION_RISK_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.9371,
+     "scored_at": "2026-12-02T15:38:40.802142Z"
+    },
+    {
+     "intent_id": "TRAVEL_DISRUPTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.124,
+     "scored_at": "2026-12-02T14:55:06.596079Z"
+    },
+    {
+     "intent_id": "WEATHER_FORECAST_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.116,
+     "scored_at": "2026-12-02T15:16:29.445043Z"
+    },
+    {
+     "intent_id": "WEB_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.7741,
+     "scored_at": "2026-12-02T14:51:51.703697Z"
+    },
+    {
+     "intent_id": "CHATBOT_CONVERSATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.06,
+     "scored_at": "2026-12-02T14:44:51.13053Z"
+    },
+    {
+     "intent_id": "DELIVERY_WINDOW_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.0954,
+     "scored_at": "2026-12-02T14:58:55.467213Z"
+    },
+    {
+     "intent_id": "FRAUD_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1394,
+     "scored_at": "2026-12-02T14:56:27.797476Z"
+    },
+    {
+     "intent_id": "FRAUD_RISK_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1389,
+     "scored_at": "2026-12-02T15:25:23.267543Z"
+    },
+    {
+     "intent_id": "LIVE_PORT_CONGESTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.074,
+     "scored_at": "2026-12-02T14:26:40.227473Z"
+    },
+    {
+     "intent_id": "PRODUCT_AUTHENTICITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.9598,
+     "scored_at": "2026-12-02T14:37:59.530949Z"
+    },
+    {
+     "intent_id": "SEMANTIC_SIMILARITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1268,
+     "scored_at": "2026-12-02T15:23:15.275685Z"
+    },
+    {
+     "intent_id": "SENTIMENT_ANALYSIS_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.9111,
+     "scored_at": "2026-12-02T15:22:03.838427Z"
+    },
+    {
+     "intent_id": "SHIPMENT_DELAY_RISK_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.6719,
+     "scored_at": "2026-12-02T15:13:16.380369Z"
+    },
+    {
+     "intent_id": "SHIP_RATE_ETA_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.0856,
+     "scored_at": "2026-12-02T14:54:28.710303Z"
+    },
+    {
+     "intent_id": "SPORTS_SCORE_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1192,
+     "scored_at": "2026-12-02T15:47:01.453525Z"
+    },
+    {
+     "intent_id": "TRAVEL_TRANSIT_LOCK_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.075,
+     "scored_at": "2026-12-02T15:30:16.464434Z"
+    },
+    {
+     "intent_id": "TVL_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.0812,
+     "scored_at": "2026-12-02T15:21:11.044Z"
+    },
+    {
+     "intent_id": "AI_TEXT_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.0185,
+     "scored_at": "2026-12-02T15:13:16.379393Z"
+    },
+    {
+     "intent_id": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.6625,
+     "scored_at": "2026-12-02T15:15:38.866931Z"
+    },
+    {
+     "intent_id": "FACT_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.0226,
+     "scored_at": "2026-12-02T14:50:33.83803Z"
+    },
+    {
+     "intent_id": "HOTEL_AVAILABILITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.1362,
+     "scored_at": "2026-12-02T15:00:17.960906Z"
+    },
+    {
+     "intent_id": "IMAGE_CAPTIONING_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.6088,
+     "scored_at": "2026-12-02T14:33:13.813358Z"
+    },
+    {
+     "intent_id": "INVOICE_LEDGER_RECONCILE_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.7676,
+     "scored_at": "2026-12-02T15:22:41.384955Z"
+    },
+    {
+     "intent_id": "KYC_BIOMETRIC_LIVENESS_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.1021,
+     "scored_at": "2026-12-02T14:53:42.521858Z"
+    },
+    {
+     "intent_id": "MEDIA_AUTHENTICITY_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.1623,
+     "scored_at": "2026-12-02T14:43:43.045686Z"
+    },
+    {
+     "intent_id": "NEWS_HEADLINES_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.8362,
+     "scored_at": "2026-12-02T15:07:41.532261Z"
+    },
+    {
+     "intent_id": "NEWS_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.7107,
+     "scored_at": "2026-12-02T15:20:30.441238Z"
+    },
+    {
+     "intent_id": "TEXT_AUTHENTICITY_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.1159,
+     "scored_at": "2026-12-02T14:59:58.507576Z"
+    },
+    {
+     "intent_id": "CODE_GENERATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0363,
+     "scored_at": "2026-12-02T15:08:46.990795Z"
+    },
+    {
+     "intent_id": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.3278,
+     "scored_at": "2026-12-02T15:43:25.66825Z"
+    },
+    {
+     "intent_id": "CRYPTO_YIELD_RATE_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0278,
+     "scored_at": "2026-12-02T15:31:00.972443Z"
+    },
+    {
+     "intent_id": "FARE_RULE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0731,
+     "scored_at": "2026-12-02T14:37:59.312092Z"
+    },
+    {
+     "intent_id": "GRAMMAR_SPELL_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.1114,
+     "scored_at": "2026-12-02T15:17:26.102372Z"
+    },
+    {
+     "intent_id": "PAYMENT_METHOD_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0455,
+     "scored_at": "2026-12-02T15:01:40.218869Z"
+    },
+    {
+     "intent_id": "TASK_EXECUTION_QUALITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0018,
+     "scored_at": "2026-12-02T14:50:00.936065Z"
+    },
+    {
+     "intent_id": "TEXT_GENERATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0933,
+     "scored_at": "2026-12-02T15:18:22.594552Z"
+    },
+    {
+     "intent_id": "TEXT_SUMMARIZATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0103,
+     "scored_at": "2026-12-02T14:32:39.263534Z"
+    },
+    {
+     "intent_id": "ASSET_RESERVE_ATTESTATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.0648,
+     "scored_at": "2026-12-02T15:11:31.131992Z"
+    },
+    {
+     "intent_id": "GRID_POWER_PRICE_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.0879,
+     "scored_at": "2026-12-02T14:46:33.445949Z"
+    },
+    {
+     "intent_id": "THREAT_IP_REPUTATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.0978,
+     "scored_at": "2026-12-02T15:03:06.644221Z"
+    },
+    {
+     "intent_id": "VULNERABILITY_TRIAGE_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.0815,
+     "scored_at": "2026-12-02T15:08:30.530614Z"
+    },
+    {
+     "intent_id": "PLAGIARISM_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.6501,
+     "scored_at": "2026-12-02T14:54:21.620896Z"
+    },
+    {
+     "intent_id": "URL_SCAN_VERDICT",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.10075,
+     "scored_at": "2026-12-02T15:55:59.617065Z"
+    },
+    {
+     "intent_id": "COMMERCE_PURCHASE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.0638,
+     "scored_at": "2026-12-02T14:39:20.979955Z"
+    },
+    {
+     "intent_id": "CRYPTO_PRICE_USD",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.985,
+     "scored_at": "2026-12-02T14:26:59.99561Z"
+    },
+    {
+     "intent_id": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.0862,
+     "scored_at": "2026-12-02T14:33:02.359175Z"
+    },
+    {
+     "intent_id": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.5458,
+     "scored_at": "2026-12-02T14:43:19.485811Z"
+    },
+    {
+     "intent_id": "SOCIAL_BOT_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.1082,
+     "scored_at": "2026-12-02T14:33:24.111384Z"
+    },
+    {
+     "intent_id": "REGULATORY_FILING_MONITOR_GENERAL",
+     "epoch_id": 102,
+     "rank": 10,
+     "score": 0.0845,
+     "scored_at": "2026-12-02T15:42:52.250987Z"
+    },
+    {
+     "intent_id": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 10,
+     "score": 0.9483,
+     "scored_at": "2026-12-02T15:19:09.611346Z"
+    },
+    {
+     "intent_id": "ACADEMIC_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.6129,
+     "scored_at": "2026-12-02T15:24:21.439838Z"
+    },
+    {
+     "intent_id": "API_HEALTH_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0104,
+     "scored_at": "2026-12-02T15:26:54.60989Z"
+    },
+    {
+     "intent_id": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0405,
+     "scored_at": "2026-12-02T15:05:42.025189Z"
+    },
+    {
+     "intent_id": "IP_GEOLOCATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0315,
+     "scored_at": "2026-12-02T14:37:14.084262Z"
+    },
+    {
+     "intent_id": "QUESTION_ANSWERING_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0016,
+     "scored_at": "2026-12-02T14:36:22.190801Z"
+    },
+    {
+     "intent_id": "RESEARCH_SYNTHESIS_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0597,
+     "scored_at": "2026-12-02T15:09:58.707992Z"
+    },
+    {
+     "intent_id": "VENDOR_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0775,
+     "scored_at": "2026-12-02T15:45:52.653011Z"
+    },
+    {
+     "intent_id": "FX_NOW_EUR",
+     "epoch_id": 102,
+     "rank": 12,
+     "score": 0.77,
+     "scored_at": "2026-12-02T14:24:25.340181Z"
+    },
+    {
+     "intent_id": "SECURITY_REVIEW_GENERAL",
+     "epoch_id": 102,
+     "rank": 12,
+     "score": 0.0534,
+     "scored_at": "2026-12-02T15:46:22.842399Z"
+    },
+    {
+     "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 12,
+     "score": 0.0681,
+     "scored_at": "2026-12-02T15:48:03.111721Z"
+    },
+    {
+     "intent_id": "TEXT_CLASSIFICATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 13,
+     "score": 0.1723,
+     "scored_at": "2026-12-02T15:32:02.487496Z"
+    },
+    {
+     "intent_id": "CARRIER_SERVICEABILITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 15,
+     "score": 0.0971,
+     "scored_at": "2026-12-02T15:26:17.351792Z"
+    },
+    {
+     "intent_id": "EVENT_OUTCOME_RESOLUTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 15,
+     "score": 0.0342,
+     "scored_at": "2026-12-02T15:40:10.099346Z"
+    },
+    {
+     "intent_id": "FINANCIAL_DATA_GENERAL",
+     "epoch_id": 102,
+     "rank": 19,
+     "score": 0.0522,
+     "scored_at": "2026-12-02T14:47:38.03134Z"
+    },
+    {
+     "intent_id": "RESEARCH_QUERY_GENERAL",
+     "epoch_id": 102,
+     "rank": 20,
+     "score": 0.043,
+     "scored_at": "2026-12-02T15:01:38.544316Z"
+    }
+   ]
+  },
+  {
+   "id": "6204",
+   "slug": "chainsight-oracle",
+   "name": "ChainSight \u2014 Universal Intelligence & Data Oracle",
+   "wallet_address": "0xd4c73e9986c0b48eac22db24b5eef0c8ecef8ef9",
+   "fee_address": "0xd4c73e9986c0b48eac22db24b5eef0c8ecef8ef9",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://hub.shadrakbessanh.me/miner.yaml",
+   "registered_at": "2026-11-26T16:52:53Z",
+   "total_requests_served": 3444,
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T15:55:59Z",
+   "scores": [
+    {
+     "intent_id": "ASSET_RESERVE_ATTESTATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.1119,
+     "scored_at": "2026-12-02T15:11:31.131992Z"
+    },
+    {
+     "intent_id": "CARRIER_SERVICEABILITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.4316,
+     "scored_at": "2026-12-02T15:26:17.351792Z"
+    },
+    {
+     "intent_id": "CLOUD_RESOURCE_USAGE_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.4599,
+     "scored_at": "2026-12-02T14:35:54.724221Z"
+    },
+    {
+     "intent_id": "CONTENT_MODERATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9991,
+     "scored_at": "2026-12-02T15:14:54.687133Z"
+    },
+    {
+     "intent_id": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9987,
+     "scored_at": "2026-12-02T15:43:25.66825Z"
+    },
+    {
+     "intent_id": "CRYPTO_YIELD_RATE_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.5283,
+     "scored_at": "2026-12-02T15:31:00.972443Z"
+    },
+    {
+     "intent_id": "CUSTOMER_TICKET_RESOLUTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.4483,
+     "scored_at": "2026-12-02T14:26:25.171948Z"
+    },
+    {
+     "intent_id": "DEEPFAKE_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9595,
+     "scored_at": "2026-12-02T14:35:11.249857Z"
+    },
+    {
+     "intent_id": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.2022,
+     "scored_at": "2026-12-02T15:10:44.711436Z"
+    },
+    {
+     "intent_id": "LIVE_PORT_CONGESTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.2221,
+     "scored_at": "2026-12-02T14:26:40.227473Z"
+    },
+    {
+     "intent_id": "MEDIA_AUTHENTICITY_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9019,
+     "scored_at": "2026-12-02T14:43:43.045686Z"
+    },
+    {
+     "intent_id": "NEWS_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9958,
+     "scored_at": "2026-12-02T15:20:30.441238Z"
+    },
+    {
+     "intent_id": "PACKAGE_STATUS_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.3833,
+     "scored_at": "2026-12-02T14:48:09.672409Z"
+    },
+    {
+     "intent_id": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.8973,
+     "scored_at": "2026-12-02T14:43:19.485811Z"
+    },
+    {
+     "intent_id": "SATELLITE_IMAGERY_ANALYSIS_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9995,
+     "scored_at": "2026-12-02T15:41:04.76798Z"
+    },
+    {
+     "intent_id": "SHIPMENT_DELAY_RISK_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9974,
+     "scored_at": "2026-12-02T15:13:16.380369Z"
+    },
+    {
+     "intent_id": "SHIP_RATE_ETA_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.2769,
+     "scored_at": "2026-12-02T14:54:28.710303Z"
+    },
+    {
+     "intent_id": "SKU_IN_STOCK_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.28,
+     "scored_at": "2026-12-02T14:35:16.437641Z"
+    },
+    {
+     "intent_id": "SOCIAL_BOT_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.3832,
+     "scored_at": "2026-12-02T14:33:24.111384Z"
+    },
+    {
+     "intent_id": "THREAT_IP_REPUTATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9836,
+     "scored_at": "2026-12-02T15:03:06.644221Z"
+    },
+    {
+     "intent_id": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9999,
+     "scored_at": "2026-12-02T15:19:09.611346Z"
+    },
+    {
+     "intent_id": "TRANSACTION_RISK_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9664,
+     "scored_at": "2026-12-02T15:38:40.802142Z"
+    },
+    {
+     "intent_id": "URL_SCAN_VERDICT",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.3652,
+     "scored_at": "2026-12-02T15:55:59.604893Z"
+    },
+    {
+     "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.2181,
+     "scored_at": "2026-12-02T15:48:03.111721Z"
+    },
+    {
+     "intent_id": "VIDEO_VERIFICATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9477,
+     "scored_at": "2026-12-02T15:29:26.030322Z"
+    },
+    {
+     "intent_id": "WALLET_BALANCE_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9998,
+     "scored_at": "2026-12-02T14:39:00.243617Z"
+    },
+    {
+     "intent_id": "WEATHER_FORECAST_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.1836,
+     "scored_at": "2026-12-02T15:16:29.445043Z"
+    },
+    {
+     "intent_id": "API_HEALTH_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.6737,
+     "scored_at": "2026-12-02T15:26:54.60989Z"
+    },
+    {
+     "intent_id": "CODE_GENERATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.156,
+     "scored_at": "2026-12-02T15:08:46.990795Z"
+    },
+    {
+     "intent_id": "COMMERCE_PURCHASE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.2083,
+     "scored_at": "2026-12-02T14:39:20.979955Z"
+    },
+    {
+     "intent_id": "FACT_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.0852,
+     "scored_at": "2026-12-02T14:50:33.83803Z"
+    },
+    {
+     "intent_id": "LANGUAGE_GENERATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.4353,
+     "scored_at": "2026-12-02T15:07:14.925559Z"
+    },
+    {
+     "intent_id": "LLM_OUTPUT_EVALUATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.8528,
+     "scored_at": "2026-12-02T15:42:33.794594Z"
+    },
+    {
+     "intent_id": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.2463,
+     "scored_at": "2026-12-02T15:12:30.22156Z"
+    },
+    {
+     "intent_id": "MEDIA_FORENSIC_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9999,
+     "scored_at": "2026-12-02T14:48:55.745114Z"
+    },
+    {
+     "intent_id": "SEMANTIC_SIMILARITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.382,
+     "scored_at": "2026-12-02T15:23:15.275685Z"
+    },
+    {
+     "intent_id": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1614,
+     "scored_at": "2026-12-02T14:47:56.038498Z"
+    },
+    {
+     "intent_id": "TRAVEL_DISRUPTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.4081,
+     "scored_at": "2026-12-02T14:55:06.596079Z"
+    },
+    {
+     "intent_id": "GRAMMAR_SPELL_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1293,
+     "scored_at": "2026-12-02T15:17:26.102372Z"
+    },
+    {
+     "intent_id": "IMAGE_VERIFICATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.4674,
+     "scored_at": "2026-12-02T14:26:16.898505Z"
+    },
+    {
+     "intent_id": "PRODUCT_AUTHENTICITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.9918,
+     "scored_at": "2026-12-02T14:37:59.530949Z"
+    },
+    {
+     "intent_id": "TASK_EXECUTION_QUALITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.9223,
+     "scored_at": "2026-12-02T14:50:00.936065Z"
+    },
+    {
+     "intent_id": "VESSEL_TELEMETRY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.3666,
+     "scored_at": "2026-12-02T15:36:31.591872Z"
+    },
+    {
+     "intent_id": "ENTITY_EXTRACTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1769,
+     "scored_at": "2026-12-02T14:56:02.863315Z"
+    },
+    {
+     "intent_id": "GRID_POWER_PRICE_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.8264,
+     "scored_at": "2026-12-02T14:46:33.445949Z"
+    },
+    {
+     "intent_id": "MINING_HASHPRICE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1881,
+     "scored_at": "2026-12-02T14:39:22.108672Z"
+    },
+    {
+     "intent_id": "NEWS_HEADLINES_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.8366,
+     "scored_at": "2026-12-02T15:07:41.532261Z"
+    },
+    {
+     "intent_id": "PORT_SCAN_AUDIT_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.0855,
+     "scored_at": "2026-12-02T14:36:51.333319Z"
+    },
+    {
+     "intent_id": "RESEARCH_SYNTHESIS_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1547,
+     "scored_at": "2026-12-02T15:09:58.707992Z"
+    },
+    {
+     "intent_id": "STORM_ALERT_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.0678,
+     "scored_at": "2026-12-02T15:33:11.520039Z"
+    },
+    {
+     "intent_id": "VENDOR_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1898,
+     "scored_at": "2026-12-02T15:45:52.653011Z"
+    },
+    {
+     "intent_id": "VULNERABILITY_TRIAGE_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1025,
+     "scored_at": "2026-12-02T15:08:30.530614Z"
+    },
+    {
+     "intent_id": "WAREHOUSE_INVENTORY_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.0341,
+     "scored_at": "2026-12-02T15:48:00.814488Z"
+    },
+    {
+     "intent_id": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.0983,
+     "scored_at": "2026-12-02T15:05:42.025189Z"
+    },
+    {
+     "intent_id": "LANGUAGE_TRANSLATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.0306,
+     "scored_at": "2026-12-02T14:59:55.909644Z"
+    },
+    {
+     "intent_id": "LIVE_SHELF_PRICE_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.0896,
+     "scored_at": "2026-12-02T15:35:23.3725Z"
+    },
+    {
+     "intent_id": "PAYMENT_METHOD_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.0504,
+     "scored_at": "2026-12-02T15:01:40.218869Z"
+    },
+    {
+     "intent_id": "QUESTION_ANSWERING_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.0614,
+     "scored_at": "2026-12-02T14:36:22.190801Z"
+    },
+    {
+     "intent_id": "SMART_CONTRACT_AUDIT_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.6239,
+     "scored_at": "2026-12-02T15:33:55.900069Z"
+    },
+    {
+     "intent_id": "DATACENTER_TELEMETRY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0517,
+     "scored_at": "2026-12-02T14:25:04.828668Z"
+    },
+    {
+     "intent_id": "FINANCIAL_DATA_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0922,
+     "scored_at": "2026-12-02T14:47:38.03134Z"
+    },
+    {
+     "intent_id": "IMAGE_CAPTIONING_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.5372,
+     "scored_at": "2026-12-02T14:33:13.813358Z"
+    },
+    {
+     "intent_id": "SSL_VERIFICATION_CERT",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 1,
+     "scored_at": "2026-12-02T14:26:40.900092Z"
+    },
+    {
+     "intent_id": "TOKEN_HOLDER_COUNT_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.9957,
+     "scored_at": "2026-12-02T14:55:41.083408Z"
+    },
+    {
+     "intent_id": "WEATHER_FORECAST_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.1048,
+     "scored_at": "2026-12-02T15:44:48.913561Z"
+    },
+    {
+     "intent_id": "CHATBOT_CONVERSATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.0324,
+     "scored_at": "2026-12-02T14:44:51.13053Z"
+    },
+    {
+     "intent_id": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.1211,
+     "scored_at": "2026-12-02T15:38:01.899764Z"
+    },
+    {
+     "intent_id": "EMAIL_SECURITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.233,
+     "scored_at": "2026-12-02T15:05:12.281382Z"
+    },
+    {
+     "intent_id": "REGULATORY_FILING_MONITOR_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.1023,
+     "scored_at": "2026-12-02T15:42:52.250987Z"
+    },
+    {
+     "intent_id": "TEXT_SUMMARIZATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.0067,
+     "scored_at": "2026-12-02T14:32:39.263534Z"
+    },
+    {
+     "intent_id": "FX_NOW_EUR",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.91,
+     "scored_at": "2026-12-02T14:24:25.334932Z"
+    },
+    {
+     "intent_id": "MALWARE_DETECTION_HASH",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.0813,
+     "scored_at": "2026-12-02T14:58:39.173048Z"
+    },
+    {
+     "intent_id": "ONCHAIN_TX_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.1129,
+     "scored_at": "2026-12-02T14:29:59.206462Z"
+    },
+    {
+     "intent_id": "TEXT_CLASSIFICATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.6365,
+     "scored_at": "2026-12-02T15:32:02.487496Z"
+    },
+    {
+     "intent_id": "URL_SAFE_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.0846,
+     "scored_at": "2026-12-02T14:53:29.737784Z"
+    },
+    {
+     "intent_id": "WASH_TRADING_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.1508,
+     "scored_at": "2026-12-02T15:30:02.635889Z"
+    },
+    {
+     "intent_id": "CHAT_COMPLETION_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.0263,
+     "scored_at": "2026-12-02T14:45:27.48106Z"
+    },
+    {
+     "intent_id": "CODE_PATCH_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.2349,
+     "scored_at": "2026-12-02T15:24:50.051458Z"
+    },
+    {
+     "intent_id": "DOCUMENT_AUTHENTICITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.6131,
+     "scored_at": "2026-12-02T14:40:18.143791Z"
+    },
+    {
+     "intent_id": "FRAUD_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.0322,
+     "scored_at": "2026-12-02T14:56:27.797476Z"
+    },
+    {
+     "intent_id": "KEYWORD_EXTRACTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.0002,
+     "scored_at": "2026-12-02T15:35:19.992387Z"
+    },
+    {
+     "intent_id": "REGRESSION_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.3273,
+     "scored_at": "2026-12-02T14:29:15.96308Z"
+    },
+    {
+     "intent_id": "ROUTE_ETA_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.0443,
+     "scored_at": "2026-12-02T15:34:24.905292Z"
+    },
+    {
+     "intent_id": "TEXT_GENERATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.0679,
+     "scored_at": "2026-12-02T15:18:22.594552Z"
+    },
+    {
+     "intent_id": "TVL_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.0646,
+     "scored_at": "2026-12-02T15:21:11.044Z"
+    },
+    {
+     "intent_id": "WEB_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.2266,
+     "scored_at": "2026-12-02T14:51:51.703697Z"
+    },
+    {
+     "intent_id": "FRAUD_RISK_GENERAL",
+     "epoch_id": 102,
+     "rank": 10,
+     "score": 0.0275,
+     "scored_at": "2026-12-02T15:25:23.267543Z"
+    },
+    {
+     "intent_id": "CONTENT_EXTRACTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0237,
+     "scored_at": "2026-12-02T15:03:31.307487Z"
+    },
+    {
+     "intent_id": "CROSS_CHAIN_STATE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0765,
+     "scored_at": "2026-12-02T15:28:52.926037Z"
+    },
+    {
+     "intent_id": "TEXT_AUTHENTICITY_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0569,
+     "scored_at": "2026-12-02T14:59:58.507576Z"
+    },
+    {
+     "intent_id": "CONTENT_VERIFICATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 12,
+     "score": 0.1122,
+     "scored_at": "2026-12-02T15:28:34.221443Z"
+    },
+    {
+     "intent_id": "ONCHAIN_METRIC_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 12,
+     "score": 0.0688,
+     "scored_at": "2026-12-02T15:50:23.86914Z"
+    },
+    {
+     "intent_id": "SLA_COMPLIANCE_GENERAL",
+     "epoch_id": 102,
+     "rank": 12,
+     "score": 0.0049,
+     "scored_at": "2026-12-02T15:50:24.520734Z"
+    },
+    {
+     "intent_id": "EVENT_OUTCOME_RESOLUTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 13,
+     "score": 0.1021,
+     "scored_at": "2026-12-02T15:40:10.099346Z"
+    },
+    {
+     "intent_id": "SENTIMENT_ANALYSIS_GENERAL",
+     "epoch_id": 102,
+     "rank": 13,
+     "score": 0.0071,
+     "scored_at": "2026-12-02T15:22:03.838427Z"
+    },
+    {
+     "intent_id": "FX_NOW_SEK",
+     "epoch_id": 102,
+     "rank": 14,
+     "score": 0.85,
+     "scored_at": "2026-12-02T14:24:25.011784Z"
+    },
+    {
+     "intent_id": "GAS_PRICE_GENERAL",
+     "epoch_id": 102,
+     "rank": 15,
+     "score": 0.0388,
+     "scored_at": "2026-12-02T14:33:29.375052Z"
+    },
+    {
+     "intent_id": "WEATHER_CHECK_TEMPERATURE",
+     "epoch_id": 102,
+     "rank": 15,
+     "score": 0.9125,
+     "scored_at": "2026-12-02T14:26:11.0188Z"
+    },
+    {
+     "intent_id": "ACADEMIC_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 16,
+     "score": 0,
+     "scored_at": "2026-12-02T15:24:21.439838Z"
+    },
+    {
+     "intent_id": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 16,
+     "score": 0.1162,
+     "scored_at": "2026-12-02T15:15:38.866931Z"
+    },
+    {
+     "intent_id": "CRYPTO_PRICE_USD",
+     "epoch_id": 102,
+     "rank": 16,
+     "score": 0.9775,
+     "scored_at": "2026-12-02T14:27:00.007341Z"
+    },
+    {
+     "intent_id": "SECURITY_REVIEW_GENERAL",
+     "epoch_id": 102,
+     "rank": 16,
+     "score": 0.0316,
+     "scored_at": "2026-12-02T15:46:22.842399Z"
+    },
+    {
+     "intent_id": "SERVER_UPTIME_MONITOR_GENERAL",
+     "epoch_id": 102,
+     "rank": 16,
+     "score": 0.0514,
+     "scored_at": "2026-12-02T14:28:50.212728Z"
+    },
+    {
+     "intent_id": "LOAN_INTEREST_RATE_QUOTE_GENERAL",
+     "epoch_id": 102,
+     "rank": 17,
+     "score": 0.0349,
+     "scored_at": "2026-12-02T14:51:40.720756Z"
+    },
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 19,
+     "score": 0.0358,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    },
+    {
+     "intent_id": "RESEARCH_QUERY_GENERAL",
+     "epoch_id": 102,
+     "rank": 22,
+     "score": 0.0256,
+     "scored_at": "2026-12-02T15:01:38.544316Z"
+    }
+   ]
+  },
+  {
+   "id": "6126",
+   "slug": "livecert",
+   "name": "LiveCert \u2014 Sourced Answers for Agents",
+   "wallet_address": "0xdad201ef02f5c1fbb8f9e931ae9b7c1bf493a39e",
+   "fee_address": "0xdad201ef02f5c1fbb8f9e931ae9b7c1bf493a39e",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://raw.githubusercontent.com/Harshyadav442277/miner/f47f018e4461c93c60c8ca498d3c2a4d75c872f9/track1-miner/miner.yaml",
+   "registered_at": "2026-11-19T08:27:11Z",
+   "total_requests_served": 1952,
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T15:55:59Z",
+   "scores": [
+    {
+     "intent_id": "NEWS_HEADLINES_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9297,
+     "scored_at": "2026-12-02T15:07:41.532261Z"
+    },
+    {
+     "intent_id": "CODE_REVIEW_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.0508,
+     "scored_at": "2026-12-02T15:38:11.295335Z"
+    },
+    {
+     "intent_id": "IP_GEOLOCATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.5349,
+     "scored_at": "2026-12-02T14:37:14.084262Z"
+    },
+    {
+     "intent_id": "WEATHER_CHECK_TEMPERATURE",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.9875,
+     "scored_at": "2026-12-02T14:26:10.999033Z"
+    },
+    {
+     "intent_id": "CHAT_COMPLETION_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.4576,
+     "scored_at": "2026-12-02T14:45:27.48106Z"
+    },
+    {
+     "intent_id": "CROSS_CHAIN_STATE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1181,
+     "scored_at": "2026-12-02T15:28:52.926037Z"
+    },
+    {
+     "intent_id": "FACT_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.0468,
+     "scored_at": "2026-12-02T14:50:33.83803Z"
+    },
+    {
+     "intent_id": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.0908,
+     "scored_at": "2026-12-02T15:12:30.22156Z"
+    },
+    {
+     "intent_id": "QUESTION_ANSWERING_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.5758,
+     "scored_at": "2026-12-02T14:36:22.190801Z"
+    },
+    {
+     "intent_id": "TEXT_GENERATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1398,
+     "scored_at": "2026-12-02T15:18:22.594552Z"
+    },
+    {
+     "intent_id": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.5622,
+     "scored_at": "2026-12-02T15:15:38.866931Z"
+    },
+    {
+     "intent_id": "FRAUD_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.1261,
+     "scored_at": "2026-12-02T14:56:27.797476Z"
+    },
+    {
+     "intent_id": "LANGUAGE_TRANSLATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0051,
+     "scored_at": "2026-12-02T14:59:55.909644Z"
+    },
+    {
+     "intent_id": "ONCHAIN_METRIC_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0892,
+     "scored_at": "2026-12-02T15:50:23.86914Z"
+    },
+    {
+     "intent_id": "SENTIMENT_ANALYSIS_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.3493,
+     "scored_at": "2026-12-02T15:22:03.838427Z"
+    },
+    {
+     "intent_id": "STORM_ALERT_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0164,
+     "scored_at": "2026-12-02T15:33:11.520039Z"
+    },
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.0678,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    },
+    {
+     "intent_id": "NEWS_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.4202,
+     "scored_at": "2026-12-02T15:20:30.441238Z"
+    },
+    {
+     "intent_id": "SSL_VERIFICATION_CERT",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 1,
+     "scored_at": "2026-12-02T14:26:40.901264Z"
+    },
+    {
+     "intent_id": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.9776,
+     "scored_at": "2026-12-02T15:19:09.611346Z"
+    },
+    {
+     "intent_id": "WALLET_BALANCE_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.3826,
+     "scored_at": "2026-12-02T14:39:00.243617Z"
+    },
+    {
+     "intent_id": "WEB_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.2624,
+     "scored_at": "2026-12-02T14:51:51.703697Z"
+    },
+    {
+     "intent_id": "CRYPTO_PRICE_USD",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.9875,
+     "scored_at": "2026-12-02T14:26:59.99452Z"
+    },
+    {
+     "intent_id": "TEXT_CLASSIFICATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.6104,
+     "scored_at": "2026-12-02T15:32:02.487496Z"
+    },
+    {
+     "intent_id": "URL_SAFE_GENERAL",
+     "epoch_id": 102,
+     "rank": 10,
+     "score": 0.0586,
+     "scored_at": "2026-12-02T14:53:29.737784Z"
+    },
+    {
+     "intent_id": "URL_SCAN_VERDICT",
+     "epoch_id": 102,
+     "rank": 10,
+     "score": 0.1006,
+     "scored_at": "2026-12-02T15:55:59.619923Z"
+    },
+    {
+     "intent_id": "GAS_PRICE_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0592,
+     "scored_at": "2026-12-02T14:33:29.375052Z"
+    },
+    {
+     "intent_id": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.4646,
+     "scored_at": "2026-12-02T14:43:19.485811Z"
+    },
+    {
+     "intent_id": "SECURITY_REVIEW_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0622,
+     "scored_at": "2026-12-02T15:46:22.842399Z"
+    },
+    {
+     "intent_id": "TOKEN_HOLDER_COUNT_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.5822,
+     "scored_at": "2026-12-02T14:55:41.083408Z"
+    },
+    {
+     "intent_id": "CONTENT_EXTRACTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 13,
+     "score": 0.0047,
+     "scored_at": "2026-12-02T15:03:31.307487Z"
+    },
+    {
+     "intent_id": "WEATHER_FORECAST_GENERAL",
+     "epoch_id": 102,
+     "rank": 13,
+     "score": 0.0542,
+     "scored_at": "2026-12-02T15:44:48.913561Z"
+    },
+    {
+     "intent_id": "ACADEMIC_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 14,
+     "score": 0.086,
+     "scored_at": "2026-12-02T15:24:21.439838Z"
+    },
+    {
+     "intent_id": "RESEARCH_SYNTHESIS_GENERAL",
+     "epoch_id": 102,
+     "rank": 14,
+     "score": 0.0457,
+     "scored_at": "2026-12-02T15:09:58.707992Z"
+    },
+    {
+     "intent_id": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 15,
+     "score": 0.0694,
+     "scored_at": "2026-12-02T15:38:01.899764Z"
+    },
+    {
+     "intent_id": "FINANCIAL_DATA_GENERAL",
+     "epoch_id": 102,
+     "rank": 15,
+     "score": 0.0645,
+     "scored_at": "2026-12-02T14:47:38.03134Z"
+    },
+    {
+     "intent_id": "ONCHAIN_TX_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 15,
+     "score": 0.0637,
+     "scored_at": "2026-12-02T14:29:59.206462Z"
+    },
+    {
+     "intent_id": "REGULATORY_FILING_MONITOR_GENERAL",
+     "epoch_id": 102,
+     "rank": 15,
+     "score": 0.0629,
+     "scored_at": "2026-12-02T15:42:52.250987Z"
+    },
+    {
+     "intent_id": "EVENT_OUTCOME_RESOLUTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 16,
+     "score": 0.0243,
+     "scored_at": "2026-12-02T15:40:10.099346Z"
+    },
+    {
+     "intent_id": "RESEARCH_QUERY_GENERAL",
+     "epoch_id": 102,
+     "rank": 19,
+     "score": 0.0493,
+     "scored_at": "2026-12-02T15:01:38.544316Z"
+    }
+   ]
+  },
+  {
+   "id": "6314",
+   "slug": "praman-compliance-miner",
+   "name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+   "wallet_address": "0x98021b20efdb7ae2c57366010a6e0fde207b4466",
+   "fee_address": "0x98021b20efdb7ae2c57366010a6e0fde207b4466",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://raw.githubusercontent.com/VishAlgoDev/praman-desk/0b5115d/miner.yaml",
+   "registered_at": "2026-12-02T04:17:41Z",
+   "total_requests_served": 666,
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T15:55:59Z",
+   "scores": [
+    {
+     "intent_id": "CODE_REVIEW_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.0769,
+     "scored_at": "2026-12-02T15:38:11.295335Z"
+    },
+    {
+     "intent_id": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9271,
+     "scored_at": "2026-12-02T15:15:38.866931Z"
+    },
+    {
+     "intent_id": "GRID_POWER_PRICE_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9998,
+     "scored_at": "2026-12-02T14:46:33.445949Z"
+    },
+    {
+     "intent_id": "KEYWORD_EXTRACTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.0407,
+     "scored_at": "2026-12-02T15:35:19.992387Z"
+    },
+    {
+     "intent_id": "RESEARCH_QUERY_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.8231,
+     "scored_at": "2026-12-02T15:01:38.544316Z"
+    },
+    {
+     "intent_id": "STORM_ALERT_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9693,
+     "scored_at": "2026-12-02T15:33:11.520039Z"
+    },
+    {
+     "intent_id": "TOKEN_HOLDER_COUNT_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.9995,
+     "scored_at": "2026-12-02T14:55:41.083408Z"
+    },
+    {
+     "intent_id": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9684,
+     "scored_at": "2026-12-02T15:43:25.66825Z"
+    },
+    {
+     "intent_id": "DELIVERY_WINDOW_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1041,
+     "scored_at": "2026-12-02T14:58:55.467213Z"
+    },
+    {
+     "intent_id": "LANGUAGE_TRANSLATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.6803,
+     "scored_at": "2026-12-02T14:59:55.909644Z"
+    },
+    {
+     "intent_id": "MALWARE_DETECTION_HASH",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1522,
+     "scored_at": "2026-12-02T14:58:39.173048Z"
+    },
+    {
+     "intent_id": "PURCHASE_ORDER_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1347,
+     "scored_at": "2026-12-02T15:06:04.173354Z"
+    },
+    {
+     "intent_id": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.8812,
+     "scored_at": "2026-12-02T14:43:19.485811Z"
+    },
+    {
+     "intent_id": "SHIPMENT_DELAY_RISK_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.87,
+     "scored_at": "2026-12-02T15:13:16.380369Z"
+    },
+    {
+     "intent_id": "SHIP_RATE_ETA_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.0937,
+     "scored_at": "2026-12-02T14:54:28.710303Z"
+    },
+    {
+     "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1839,
+     "scored_at": "2026-12-02T15:48:03.111721Z"
+    },
+    {
+     "intent_id": "WASH_TRADING_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.9985,
+     "scored_at": "2026-12-02T15:30:02.635889Z"
+    },
+    {
+     "intent_id": "CROSS_CHAIN_STATE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.153,
+     "scored_at": "2026-12-02T15:28:52.926037Z"
+    },
+    {
+     "intent_id": "EMAIL_SECURITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.5358,
+     "scored_at": "2026-12-02T15:05:12.281382Z"
+    },
+    {
+     "intent_id": "GAS_PRICE_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1476,
+     "scored_at": "2026-12-02T14:33:29.375052Z"
+    },
+    {
+     "intent_id": "INVOICE_LEDGER_RECONCILE_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.9967,
+     "scored_at": "2026-12-02T15:22:41.384955Z"
+    },
+    {
+     "intent_id": "PAYMENT_METHOD_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.088,
+     "scored_at": "2026-12-02T15:01:40.218869Z"
+    },
+    {
+     "intent_id": "PORT_SCAN_AUDIT_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.0958,
+     "scored_at": "2026-12-02T14:36:51.333319Z"
+    },
+    {
+     "intent_id": "RESEARCH_SYNTHESIS_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.63,
+     "scored_at": "2026-12-02T15:09:58.707992Z"
+    },
+    {
+     "intent_id": "SECURITY_REVIEW_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.112,
+     "scored_at": "2026-12-02T15:46:22.842399Z"
+    },
+    {
+     "intent_id": "SMART_CONTRACT_AUDIT_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.9303,
+     "scored_at": "2026-12-02T15:33:55.900069Z"
+    },
+    {
+     "intent_id": "THREAT_IP_REPUTATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.6792,
+     "scored_at": "2026-12-02T15:03:06.644221Z"
+    },
+    {
+     "intent_id": "CONTENT_EXTRACTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1464,
+     "scored_at": "2026-12-02T15:03:31.307487Z"
+    },
+    {
+     "intent_id": "CRYPTO_YIELD_RATE_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.2142,
+     "scored_at": "2026-12-02T15:31:00.972443Z"
+    },
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1043,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    },
+    {
+     "intent_id": "FINANCIAL_DATA_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.0983,
+     "scored_at": "2026-12-02T14:47:38.03134Z"
+    },
+    {
+     "intent_id": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1427,
+     "scored_at": "2026-12-02T15:10:44.711436Z"
+    },
+    {
+     "intent_id": "LOAN_INTEREST_RATE_QUOTE_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1451,
+     "scored_at": "2026-12-02T14:51:40.720756Z"
+    },
+    {
+     "intent_id": "TRAVEL_DISRUPTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1077,
+     "scored_at": "2026-12-02T14:55:06.596079Z"
+    },
+    {
+     "intent_id": "URL_SCAN_VERDICT",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.10135,
+     "scored_at": "2026-12-02T15:55:59.610811Z"
+    },
+    {
+     "intent_id": "WALLET_BALANCE_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.9996,
+     "scored_at": "2026-12-02T14:39:00.243617Z"
+    },
+    {
+     "intent_id": "WEATHER_CHECK_TEMPERATURE",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.9875,
+     "scored_at": "2026-12-02T14:26:11.003328Z"
+    },
+    {
+     "intent_id": "WEATHER_FORECAST_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1127,
+     "scored_at": "2026-12-02T15:16:29.445043Z"
+    },
+    {
+     "intent_id": "WEB_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.7623,
+     "scored_at": "2026-12-02T14:51:51.703697Z"
+    },
+    {
+     "intent_id": "ENTITY_EXTRACTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.0946,
+     "scored_at": "2026-12-02T14:56:02.863315Z"
+    },
+    {
+     "intent_id": "FRAUD_DETECTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.1357,
+     "scored_at": "2026-12-02T14:56:27.797476Z"
+    },
+    {
+     "intent_id": "FRAUD_RISK_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.0953,
+     "scored_at": "2026-12-02T15:25:23.267543Z"
+    },
+    {
+     "intent_id": "IP_GEOLOCATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.3144,
+     "scored_at": "2026-12-02T14:37:14.084262Z"
+    },
+    {
+     "intent_id": "MINING_HASHPRICE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.1763,
+     "scored_at": "2026-12-02T14:39:22.108672Z"
+    },
+    {
+     "intent_id": "REGRESSION_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.5828,
+     "scored_at": "2026-12-02T14:29:15.96308Z"
+    },
+    {
+     "intent_id": "VENDOR_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.1541,
+     "scored_at": "2026-12-02T15:45:52.653011Z"
+    },
+    {
+     "intent_id": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.082,
+     "scored_at": "2026-12-02T15:05:42.025189Z"
+    },
+    {
+     "intent_id": "CODE_PATCH_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.5604,
+     "scored_at": "2026-12-02T15:24:50.051458Z"
+    },
+    {
+     "intent_id": "COMMERCE_PURCHASE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.1149,
+     "scored_at": "2026-12-02T14:39:20.979955Z"
+    },
+    {
+     "intent_id": "FACT_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0135,
+     "scored_at": "2026-12-02T14:50:33.83803Z"
+    },
+    {
+     "intent_id": "MACRO_ECONOMIC_INDICATOR_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0718,
+     "scored_at": "2026-12-02T15:12:30.22156Z"
+    },
+    {
+     "intent_id": "NEWS_HEADLINES_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.7998,
+     "scored_at": "2026-12-02T15:07:41.532261Z"
+    },
+    {
+     "intent_id": "TEXT_CLASSIFICATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.9034,
+     "scored_at": "2026-12-02T15:32:02.487496Z"
+    },
+    {
+     "intent_id": "URL_SAFE_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.1284,
+     "scored_at": "2026-12-02T14:53:29.737784Z"
+    },
+    {
+     "intent_id": "ACADEMIC_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.8044,
+     "scored_at": "2026-12-02T15:24:21.439838Z"
+    },
+    {
+     "intent_id": "LLM_OUTPUT_EVALUATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.0904,
+     "scored_at": "2026-12-02T15:42:33.794594Z"
+    },
+    {
+     "intent_id": "SENTIMENT_ANALYSIS_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.2939,
+     "scored_at": "2026-12-02T15:22:03.838427Z"
+    },
+    {
+     "intent_id": "TRANSACTION_RISK_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.1842,
+     "scored_at": "2026-12-02T15:38:40.802142Z"
+    },
+    {
+     "intent_id": "WEATHER_FORECAST_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.0992,
+     "scored_at": "2026-12-02T15:44:48.913561Z"
+    },
+    {
+     "intent_id": "DOCUMENT_AUTHENTICITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.8142,
+     "scored_at": "2026-12-02T14:40:18.143791Z"
+    },
+    {
+     "intent_id": "FX_NOW_SEK",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 1,
+     "scored_at": "2026-12-02T14:24:25.0023Z"
+    },
+    {
+     "intent_id": "ASSET_RESERVE_ATTESTATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.0593,
+     "scored_at": "2026-12-02T15:11:31.131992Z"
+    },
+    {
+     "intent_id": "CONTENT_MODERATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.0594,
+     "scored_at": "2026-12-02T15:14:54.687133Z"
+    },
+    {
+     "intent_id": "SERVER_UPTIME_MONITOR_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.106,
+     "scored_at": "2026-12-02T14:28:50.212728Z"
+    },
+    {
+     "intent_id": "API_HEALTH_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 10,
+     "score": 0.0111,
+     "scored_at": "2026-12-02T15:26:54.60989Z"
+    },
+    {
+     "intent_id": "CONTENT_VERIFICATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 10,
+     "score": 0.1157,
+     "scored_at": "2026-12-02T15:28:34.221443Z"
+    },
+    {
+     "intent_id": "EVENT_OUTCOME_RESOLUTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 10,
+     "score": 0.4107,
+     "scored_at": "2026-12-02T15:40:10.099346Z"
+    },
+    {
+     "intent_id": "ONCHAIN_METRIC_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 10,
+     "score": 0.0729,
+     "scored_at": "2026-12-02T15:50:23.86914Z"
+    },
+    {
+     "intent_id": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+     "epoch_id": 102,
+     "rank": 10,
+     "score": 0.0842,
+     "scored_at": "2026-12-02T14:33:02.359175Z"
+    },
+    {
+     "intent_id": "SSL_VERIFICATION_CERT",
+     "epoch_id": 102,
+     "rank": 10,
+     "score": 1,
+     "scored_at": "2026-12-02T14:26:40.905075Z"
+    },
+    {
+     "intent_id": "RETURN_POLICY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.1102,
+     "scored_at": "2026-12-02T15:36:17.447908Z"
+    },
+    {
+     "intent_id": "TVL_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0437,
+     "scored_at": "2026-12-02T15:21:11.044Z"
+    },
+    {
+     "intent_id": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 12,
+     "score": 0.7987,
+     "scored_at": "2026-12-02T15:19:09.611346Z"
+    },
+    {
+     "intent_id": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 13,
+     "score": 0.0801,
+     "scored_at": "2026-12-02T15:38:01.899764Z"
+    },
+    {
+     "intent_id": "SLA_COMPLIANCE_GENERAL",
+     "epoch_id": 102,
+     "rank": 13,
+     "score": 0.0026,
+     "scored_at": "2026-12-02T15:50:24.520734Z"
+    },
+    {
+     "intent_id": "ONCHAIN_TX_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 14,
+     "score": 0.067,
+     "scored_at": "2026-12-02T14:29:59.206462Z"
+    },
+    {
+     "intent_id": "REGULATORY_FILING_MONITOR_GENERAL",
+     "epoch_id": 102,
+     "rank": 17,
+     "score": 0.0625,
+     "scored_at": "2026-12-02T15:42:52.250987Z"
+    },
+    {
+     "intent_id": "FX_NOW_EUR",
+     "epoch_id": 102,
+     "rank": 18,
+     "score": 0.77,
+     "scored_at": "2026-12-02T14:24:25.348717Z"
+    },
+    {
+     "intent_id": "NEWS_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 18,
+     "score": 0.004,
+     "scored_at": "2026-12-02T15:20:30.441238Z"
+    },
+    {
+     "intent_id": "CRYPTO_PRICE_USD",
+     "epoch_id": 102,
+     "rank": 26,
+     "score": 0.9425,
+     "scored_at": "2026-12-02T14:27:00.019337Z"
+    }
+   ]
+  },
+  {
+   "id": "6220",
+   "slug": "verireceipt",
+   "name": "VeriReceipt Deterministic Oracle",
+   "wallet_address": "0xf76e6b0920e9332ff4410f6dd53f01722abc71a3",
+   "fee_address": "0xf76e6b0920e9332ff4410f6dd53f01722abc71a3",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://raw.githubusercontent.com/mohamedwael201193/verireceipt/30780baf2526d4b1f74583d3e804a2f50019e072/miner.yaml",
+   "registered_at": "2026-11-28T09:05:38Z",
+   "total_requests_served": 343,
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T15:55:59Z",
+   "scores": [
+    {
+     "intent_id": "CROSS_CHAIN_STATE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1555,
+     "scored_at": "2026-12-02T15:28:52.926037Z"
+    },
+    {
+     "intent_id": "VULNERABILITY_TRIAGE_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1067,
+     "scored_at": "2026-12-02T15:08:30.530614Z"
+    },
+    {
+     "intent_id": "FINANCIAL_DATA_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1057,
+     "scored_at": "2026-12-02T14:47:38.03134Z"
+    },
+    {
+     "intent_id": "ROUTE_ETA_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1107,
+     "scored_at": "2026-12-02T15:34:24.905292Z"
+    },
+    {
+     "intent_id": "API_HEALTH_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.2762,
+     "scored_at": "2026-12-02T15:26:54.60989Z"
+    },
+    {
+     "intent_id": "ASSET_RESERVE_ATTESTATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.076,
+     "scored_at": "2026-12-02T15:11:31.131992Z"
+    },
+    {
+     "intent_id": "SERVER_UPTIME_MONITOR_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.4158,
+     "scored_at": "2026-12-02T14:28:50.212728Z"
+    },
+    {
+     "intent_id": "SLA_COMPLIANCE_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.9063,
+     "scored_at": "2026-12-02T15:50:24.520734Z"
+    },
+    {
+     "intent_id": "TRANSACTION_RISK_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.8723,
+     "scored_at": "2026-12-02T15:38:40.802142Z"
+    },
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.1031,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    },
+    {
+     "intent_id": "EMAIL_SECURITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.2782,
+     "scored_at": "2026-12-02T15:05:12.281382Z"
+    },
+    {
+     "intent_id": "WEATHER_CHECK_TEMPERATURE",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.9875,
+     "scored_at": "2026-12-02T14:26:11.004814Z"
+    },
+    {
+     "intent_id": "NEWS_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.649,
+     "scored_at": "2026-12-02T15:20:30.441238Z"
+    },
+    {
+     "intent_id": "CODE_PATCH_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.4256,
+     "scored_at": "2026-12-02T15:24:50.051458Z"
+    },
+    {
+     "intent_id": "MALWARE_DETECTION_HASH",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.0835,
+     "scored_at": "2026-12-02T14:58:39.173048Z"
+    },
+    {
+     "intent_id": "NEWS_HEADLINES_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.7534,
+     "scored_at": "2026-12-02T15:07:41.532261Z"
+    },
+    {
+     "intent_id": "RETURN_POLICY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.1364,
+     "scored_at": "2026-12-02T15:36:17.447908Z"
+    },
+    {
+     "intent_id": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.5565,
+     "scored_at": "2026-12-02T14:43:19.485811Z"
+    },
+    {
+     "intent_id": "TRAVEL_DISRUPTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.0667,
+     "scored_at": "2026-12-02T14:55:06.596079Z"
+    },
+    {
+     "intent_id": "URL_SAFE_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.0669,
+     "scored_at": "2026-12-02T14:53:29.737784Z"
+    },
+    {
+     "intent_id": "URL_SCAN_VERDICT",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0503,
+     "scored_at": "2026-12-02T15:55:59.621519Z"
+    },
+    {
+     "intent_id": "ACADEMIC_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 12,
+     "score": 0.6069,
+     "scored_at": "2026-12-02T15:24:21.439838Z"
+    },
+    {
+     "intent_id": "SPORTS_SCORE_GENERAL",
+     "epoch_id": 102,
+     "rank": 12,
+     "score": 0.0515,
+     "scored_at": "2026-12-02T15:47:01.453525Z"
+    },
+    {
+     "intent_id": "VENDOR_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 12,
+     "score": 0.0767,
+     "scored_at": "2026-12-02T15:45:52.653011Z"
+    },
+    {
+     "intent_id": "CRYPTO_PRICE_USD",
+     "epoch_id": 102,
+     "rank": 13,
+     "score": 0.985,
+     "scored_at": "2026-12-02T14:27:00.003379Z"
+    },
+    {
+     "intent_id": "FX_NOW_SEK",
+     "epoch_id": 102,
+     "rank": 13,
+     "score": 1,
+     "scored_at": "2026-12-02T14:24:25.010022Z"
+    },
+    {
+     "intent_id": "SSL_VERIFICATION_CERT",
+     "epoch_id": 102,
+     "rank": 13,
+     "score": 1,
+     "scored_at": "2026-12-02T14:26:40.908755Z"
+    },
+    {
+     "intent_id": "ONCHAIN_TX_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 16,
+     "score": 0.0574,
+     "scored_at": "2026-12-02T14:29:59.206462Z"
+    },
+    {
+     "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 17,
+     "score": 0.0524,
+     "scored_at": "2026-12-02T15:48:03.111721Z"
+    },
+    {
+     "intent_id": "FX_NOW_EUR",
+     "epoch_id": 102,
+     "rank": 21,
+     "score": 0.77,
+     "scored_at": "2026-12-02T14:24:25.353472Z"
+    }
+   ]
+  },
+  {
+   "id": "6183",
+   "slug": "telegraph-intent-miner",
+   "name": "TelegraphIntent",
+   "wallet_address": "0xb0a5342bbf221c34a049f65ff4289fd02bfe2749",
+   "fee_address": "0xb0a5342bbf221c34a049f65ff4289fd02bfe2749",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://gist.githubusercontent.com/deep17raj/277884fe183c0564e10aba75a8125d6e/raw/miner.yaml",
+   "registered_at": "2026-11-23T12:24:02Z",
+   "total_requests_served": 300,
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T15:55:59Z",
+   "scores": [
+    {
+     "intent_id": "FACT_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 1,
+     "score": 0.1344,
+     "scored_at": "2026-12-02T14:50:33.83803Z"
+    },
+    {
+     "intent_id": "URL_SAFE_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.7665,
+     "scored_at": "2026-12-02T14:53:29.737784Z"
+    },
+    {
+     "intent_id": "FRAUD_RISK_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.2204,
+     "scored_at": "2026-12-02T15:25:23.267543Z"
+    },
+    {
+     "intent_id": "TVL_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.0882,
+     "scored_at": "2026-12-02T15:21:11.044Z"
+    },
+    {
+     "intent_id": "SECURITY_REVIEW_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1087,
+     "scored_at": "2026-12-02T15:46:22.842399Z"
+    },
+    {
+     "intent_id": "URL_SCAN_VERDICT",
+     "epoch_id": 102,
+     "rank": 5,
+     "score": 0.1013,
+     "scored_at": "2026-12-02T15:55:59.612608Z"
+    },
+    {
+     "intent_id": "FX_NOW_EUR",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.96,
+     "scored_at": "2026-12-02T14:24:25.332625Z"
+    },
+    {
+     "intent_id": "MALWARE_DETECTION_HASH",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.0995,
+     "scored_at": "2026-12-02T14:58:39.173048Z"
+    },
+    {
+     "intent_id": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 7,
+     "score": 0.606,
+     "scored_at": "2026-12-02T14:43:19.485811Z"
+    },
+    {
+     "intent_id": "WEB_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 8,
+     "score": 0.2326,
+     "scored_at": "2026-12-02T14:51:51.703697Z"
+    },
+    {
+     "intent_id": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.3719,
+     "scored_at": "2026-12-02T15:15:38.866931Z"
+    },
+    {
+     "intent_id": "SLA_COMPLIANCE_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.1956,
+     "scored_at": "2026-12-02T15:50:24.520734Z"
+    },
+    {
+     "intent_id": "TOKEN_HOLDER_COUNT_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.763,
+     "scored_at": "2026-12-02T14:55:41.083408Z"
+    },
+    {
+     "intent_id": "FX_NOW_SEK",
+     "epoch_id": 102,
+     "rank": 10,
+     "score": 1,
+     "scored_at": "2026-12-02T14:24:25.005724Z"
+    },
+    {
+     "intent_id": "IP_GEOLOCATION_GENERAL",
+     "epoch_id": 102,
+     "rank": 10,
+     "score": 0.0437,
+     "scored_at": "2026-12-02T14:37:14.084262Z"
+    },
+    {
+     "intent_id": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0,
+     "scored_at": "2026-12-02T15:43:25.66825Z"
+    },
+    {
+     "intent_id": "CRYPTO_PRICE_USD",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.985,
+     "scored_at": "2026-12-02T14:26:59.997967Z"
+    },
+    {
+     "intent_id": "EMAIL_SECURITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0694,
+     "scored_at": "2026-12-02T15:05:12.281382Z"
+    },
+    {
+     "intent_id": "SSL_VERIFICATION_CERT",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 1,
+     "scored_at": "2026-12-02T14:26:40.906203Z"
+    },
+    {
+     "intent_id": "CHAT_COMPLETION_GENERAL",
+     "epoch_id": 102,
+     "rank": 12,
+     "score": 0.0027,
+     "scored_at": "2026-12-02T14:45:27.48106Z"
+    },
+    {
+     "intent_id": "RETURN_POLICY_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 12,
+     "score": 0.0615,
+     "scored_at": "2026-12-02T15:36:17.447908Z"
+    },
+    {
+     "intent_id": "WEATHER_CHECK_TEMPERATURE",
+     "epoch_id": 102,
+     "rank": 12,
+     "score": 0.9375,
+     "scored_at": "2026-12-02T14:26:11.015126Z"
+    },
+    {
+     "intent_id": "VULNERABILITY_TRIAGE_GENERAL",
+     "epoch_id": 102,
+     "rank": 13,
+     "score": 0.054,
+     "scored_at": "2026-12-02T15:08:30.530614Z"
+    },
+    {
+     "intent_id": "GAS_PRICE_GENERAL",
+     "epoch_id": 102,
+     "rank": 16,
+     "score": 0.0361,
+     "scored_at": "2026-12-02T14:33:29.375052Z"
+    },
+    {
+     "intent_id": "WEATHER_FORECAST_GENERAL",
+     "epoch_id": 102,
+     "rank": 16,
+     "score": 0.0354,
+     "scored_at": "2026-12-02T15:44:48.913561Z"
+    },
+    {
+     "intent_id": "EVENT_OUTCOME_RESOLUTION_GENERAL",
+     "epoch_id": 102,
+     "rank": 17,
+     "score": 0.0195,
+     "scored_at": "2026-12-02T15:40:10.099346Z"
+    },
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 18,
+     "score": 0.0375,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    },
+    {
+     "intent_id": "REGULATORY_FILING_MONITOR_GENERAL",
+     "epoch_id": 102,
+     "rank": 18,
+     "score": 0.0624,
+     "scored_at": "2026-12-02T15:42:52.250987Z"
+    },
+    {
+     "intent_id": "RESEARCH_QUERY_GENERAL",
+     "epoch_id": 102,
+     "rank": 21,
+     "score": 0.0302,
+     "scored_at": "2026-12-02T15:01:38.544316Z"
+    }
+   ]
+  },
+  {
+   "id": "6161",
+   "slug": "vulnrank-triage",
+   "name": "VulnRank - Security, Compliance and Verified Lookups",
+   "wallet_address": "0xbe3d0f913b352ea7c1d64f237da23018125e118e",
+   "fee_address": "0xbe3d0f913b352ea7c1d64f237da23018125e118e",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://gist.githubusercontent.com/Sujal-das-00/0079f5abc6ed7f1f807c00bd32e2947d/raw/vulrank.yaml",
+   "registered_at": "2026-11-22T07:04:03Z",
+   "total_requests_served": 163,
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T15:42:52Z",
+   "scores": [
+    {
+     "intent_id": "REGULATORY_FILING_MONITOR_GENERAL",
+     "epoch_id": 102,
+     "rank": 4,
+     "score": 0.1314,
+     "scored_at": "2026-12-02T15:42:52.250987Z"
+    }
+   ]
+  },
+  {
+   "id": "6170",
+   "slug": "referenceforge-numeric",
+   "name": "ReferenceForge",
+   "wallet_address": "0xfec66e0f5c64296ff190edced88c781eeedfd9d3",
+   "fee_address": "0xfec66e0f5c64296ff190edced88c781eeedfd9d3",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://referenceforge-submission.sarojyadav123001.workers.dev/referenceforge-portfolio-compact.yaml",
+   "registered_at": "2026-11-22T16:40:03Z",
+   "total_requests_served": 130,
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T15:48:03Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 3,
+     "score": 0.1223,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    },
+    {
+     "intent_id": "EMAIL_SECURITY_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.2772,
+     "scored_at": "2026-12-02T15:05:12.281382Z"
+    },
+    {
+     "intent_id": "OPTIMAL_EXECUTION_ROUTE_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.1637,
+     "scored_at": "2026-12-02T14:33:02.359175Z"
+    },
+    {
+     "intent_id": "ACADEMIC_SEARCH_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.742,
+     "scored_at": "2026-12-02T15:24:21.439838Z"
+    },
+    {
+     "intent_id": "FACT_CHECK_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.0023,
+     "scored_at": "2026-12-02T14:50:33.83803Z"
+    },
+    {
+     "intent_id": "FX_NOW_SEK",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 1,
+     "scored_at": "2026-12-02T14:24:25.004234Z"
+    },
+    {
+     "intent_id": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.0855,
+     "scored_at": "2026-12-02T15:48:03.111721Z"
+    },
+    {
+     "intent_id": "FINANCIAL_DATA_GENERAL",
+     "epoch_id": 102,
+     "rank": 12,
+     "score": 0.0795,
+     "scored_at": "2026-12-02T14:47:38.03134Z"
+    },
+    {
+     "intent_id": "FX_NOW_EUR",
+     "epoch_id": 102,
+     "rank": 23,
+     "score": 0.73,
+     "scored_at": "2026-12-02T14:24:25.3568Z"
+    }
+   ]
+  },
+  {
+   "id": "4444",
+   "slug": "guardwire-dns-record-lookup",
+   "name": "GuardWire DNS Record Lookup",
+   "wallet_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://raw.githubusercontent.com/zkasuran/telegraph-catalog-miners/master/guardwire-dns-record-lookup.yaml",
+   "registered_at": "2026-11-17T07:04:05Z",
+   "total_requests_served": 15,
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T14:41:19Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 2,
+     "score": 0.1255,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    }
+   ]
+  },
+  {
+   "id": "6253",
+   "slug": "nightshift-dns",
+   "name": "Nightshift DNS Records (system resolvers)",
+   "wallet_address": "0x20d624a803680fd11c9f6c7548c61e24913fa1f2",
+   "fee_address": "0x20d624a803680fd11c9f6c7548c61e24913fa1f2",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://raw.githubusercontent.com/onchaindc/CORPTRACE/main/miners/nightshift-dns/miner.yaml",
+   "registered_at": "2026-11-30T08:46:26Z",
+   "total_requests_served": 12,
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T14:41:19Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 6,
+     "score": 0.084,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    }
+   ]
+  },
+  {
+   "id": "5449",
+   "slug": "dns-cloudflare",
+   "name": "Cloudflare 1.1.1.1 DoH",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://omni-chat.13.237.89.59.sslip.io/miner-yamls/dns-cloudflare.yaml",
+   "registered_at": "2026-11-18T08:54:17Z",
+   "total_requests_served": 2,
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T14:41:19Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 12,
+     "score": 0.045,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    }
+   ]
+  },
+  {
+   "id": "5450",
+   "slug": "dns-google",
+   "name": "Google Public DNS DoH",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://omni-chat.13.237.89.59.sslip.io/miner-yamls/dns-google.yaml",
+   "registered_at": "2026-11-18T08:54:18Z",
+   "total_requests_served": 1,
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T14:41:19Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 11,
+     "score": 0.0474,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    }
+   ]
+  },
+  {
+   "id": "5593",
+   "slug": "dns-google-a",
+   "name": "DNS Google A",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/ooEpr",
+   "registered_at": "2026-11-18T08:57:13Z",
+   "total_requests_served": 1,
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T14:41:19Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 17,
+     "score": 0.0419,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    }
+   ]
+  },
+  {
+   "id": "5451",
+   "slug": "dns-adguard",
+   "name": "AdGuard DNS DoH",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://omni-chat.13.237.89.59.sslip.io/miner-yamls/dns-adguard.yaml",
+   "registered_at": "2026-11-18T08:54:19Z",
+   "scored": true,
+   "last_scored_epoch": 68,
+   "last_scored_at": "2026-11-27T23:44:07Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 68,
+     "rank": 27,
+     "score": 0,
+     "scored_at": "2026-11-27T23:44:07.804726Z"
+    }
+   ]
+  },
+  {
+   "id": "5500",
+   "slug": "dns-alidns",
+   "name": "Alibaba Public DNS",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://omni-chat.13.237.89.59.sslip.io/miner-yamls/dns-alidns.yaml",
+   "registered_at": "2026-11-18T08:55:01Z",
+   "scored": true,
+   "last_scored_epoch": 68,
+   "last_scored_at": "2026-11-27T23:44:07Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 68,
+     "rank": 25,
+     "score": 0,
+     "scored_at": "2026-11-27T23:44:07.804726Z"
+    }
+   ]
+  },
+  {
+   "id": "5588",
+   "slug": "dns-cf-a",
+   "name": "DNS CF A",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/QbqMS",
+   "registered_at": "2026-11-18T08:57:06Z",
+   "scored": true,
+   "last_scored_epoch": 68,
+   "last_scored_at": "2026-11-27T23:44:07Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 68,
+     "rank": 20,
+     "score": 0,
+     "scored_at": "2026-11-27T23:44:07.804726Z"
+    }
+   ]
+  },
+  {
+   "id": "5589",
+   "slug": "dns-cf-cname",
+   "name": "DNS CF CNAME",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/m1KY5",
+   "registered_at": "2026-11-18T08:57:07Z",
+   "scored": true,
+   "last_scored_epoch": 68,
+   "last_scored_at": "2026-11-27T23:44:07Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 68,
+     "rank": 24,
+     "score": 0,
+     "scored_at": "2026-11-27T23:44:07.804726Z"
+    }
+   ]
+  },
+  {
+   "id": "5590",
+   "slug": "dns-cf-mx",
+   "name": "DNS CF MX",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/a9nAN",
+   "registered_at": "2026-11-18T08:57:09Z",
+   "scored": true,
+   "last_scored_epoch": 68,
+   "last_scored_at": "2026-11-27T23:44:07Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 68,
+     "rank": 22,
+     "score": 0,
+     "scored_at": "2026-11-27T23:44:07.804726Z"
+    }
+   ]
+  },
+  {
+   "id": "5591",
+   "slug": "dns-cf-ns",
+   "name": "DNS CF NS",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/rwkbD",
+   "registered_at": "2026-11-18T08:57:10Z",
+   "scored": true,
+   "last_scored_epoch": 68,
+   "last_scored_at": "2026-11-27T23:44:07Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 68,
+     "rank": 21,
+     "score": 0,
+     "scored_at": "2026-11-27T23:44:07.804726Z"
+    }
+   ]
+  },
+  {
+   "id": "5592",
+   "slug": "dns-cf-txt",
+   "name": "DNS CF TXT",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/1gsT8",
+   "registered_at": "2026-11-18T08:57:12Z",
+   "scored": true,
+   "last_scored_epoch": 68,
+   "last_scored_at": "2026-11-27T23:44:07Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 68,
+     "rank": 23,
+     "score": 0,
+     "scored_at": "2026-11-27T23:44:07.804726Z"
+    }
+   ]
+  },
+  {
+   "id": "5949",
+   "slug": "dns-dnspod",
+   "name": "Dns Dnspod",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://omni-chat.13.237.89.59.sslip.io/miner-yamls/dns-dnspod-a7e264a5.yaml",
+   "registered_at": "2026-11-18T09:58:30Z",
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T14:41:19Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 10,
+     "score": 0.0484,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    }
+   ]
+  },
+  {
+   "id": "5453",
+   "slug": "dns-dnssb",
+   "name": "DNS.SB DoH",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://omni-chat.13.237.89.59.sslip.io/miner-yamls/dns-dnssb.yaml",
+   "registered_at": "2026-11-18T08:54:21Z",
+   "scored": true,
+   "last_scored_epoch": 68,
+   "last_scored_at": "2026-11-27T23:44:07Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 68,
+     "rank": 29,
+     "score": 0,
+     "scored_at": "2026-11-27T23:44:07.804726Z"
+    }
+   ]
+  },
+  {
+   "id": "5594",
+   "slug": "dns-google-aaaa",
+   "name": "DNS Google AAAA",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/u3ij8",
+   "registered_at": "2026-11-18T08:57:15Z",
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T14:41:19Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 15,
+     "score": 0.0425,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    }
+   ]
+  },
+  {
+   "id": "5595",
+   "slug": "dns-google-mx",
+   "name": "DNS Google MX",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/zyahM",
+   "registered_at": "2026-11-18T08:57:16Z",
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T14:41:19Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 13,
+     "score": 0.0429,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    }
+   ]
+  },
+  {
+   "id": "5596",
+   "slug": "dns-google-ns",
+   "name": "DNS Google NS",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/CJNlx",
+   "registered_at": "2026-11-18T08:57:17Z",
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T14:41:19Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 14,
+     "score": 0.0428,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    }
+   ]
+  },
+  {
+   "id": "5597",
+   "slug": "dns-google-txt",
+   "name": "DNS Google TXT",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://paste.rs/zLVjj",
+   "registered_at": "2026-11-18T08:57:19Z",
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T14:41:19Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 9,
+     "score": 0.0488,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    }
+   ]
+  },
+  {
+   "id": "5955",
+   "slug": "dns-hackertarget",
+   "name": "Dns Hackertarget",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://omni-chat.13.237.89.59.sslip.io/miner-yamls/dns-hackertarget-4ff9802c.yaml",
+   "registered_at": "2026-11-18T09:58:35Z",
+   "scored": true,
+   "last_scored_epoch": 102,
+   "last_scored_at": "2026-12-02T14:41:19Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 102,
+     "rank": 16,
+     "score": 0.0421,
+     "scored_at": "2026-12-02T14:41:19.195477Z"
+    }
+   ]
+  },
+  {
+   "id": "5452",
+   "slug": "dns-nextdns",
+   "name": "NextDNS DoH",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://omni-chat.13.237.89.59.sslip.io/miner-yamls/dns-nextdns.yaml",
+   "registered_at": "2026-11-18T08:54:20Z",
+   "scored": true,
+   "last_scored_epoch": 68,
+   "last_scored_at": "2026-11-27T23:44:07Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 68,
+     "rank": 28,
+     "score": 0,
+     "scored_at": "2026-11-27T23:44:07.804726Z"
+    }
+   ]
+  },
+  {
+   "id": "5454",
+   "slug": "dns-rethink",
+   "name": "RethinkDNS DoH",
+   "wallet_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "fee_address": "0xbd6f696096cceeaff7406d802ba04500eeaf6976",
+   "activation_status": "active",
+   "min_price_usdc": 10000,
+   "yaml_url": "https://omni-chat.13.237.89.59.sslip.io/miner-yamls/dns-rethink.yaml",
+   "registered_at": "2026-11-18T08:54:22Z",
+   "scored": true,
+   "last_scored_epoch": 68,
+   "last_scored_at": "2026-11-27T23:44:07Z",
+   "scores": [
+    {
+     "intent_id": "DNS_RECORD_LOOKUP_GENERAL",
+     "epoch_id": 68,
+     "rank": 26,
+     "score": 0,
+     "scored_at": "2026-11-27T23:44:07.804726Z"
+    }
+   ]
+  }
+ ],
+ "miners_slimmed_note": "registry entries trimmed to score-relevant fields; full entries live on the node"
+}

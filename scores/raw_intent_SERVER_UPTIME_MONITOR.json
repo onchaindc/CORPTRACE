@@ -1,0 +1,6 @@
+{
+ "fetched_from": "https://devnode.telegraphprotocol.com/api/miners?intent=SERVER_UPTIME_MONITOR",
+ "pool_size": 0,
+ "miners": [],
+ "miners_slimmed_note": "registry entries trimmed to score-relevant fields; full entries live on the node"
+}
