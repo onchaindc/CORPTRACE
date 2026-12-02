@@ -1,58 +1,37 @@
-# X engagement drafts — Miner Track's 25 transparency points
+# CORPTRACE — public update drafts
 
-Rule-of-thumb from Season I: judging gives 25/100 for public, tagged updates.
-Post from the project account, tag **@Telegraphprotoc**, keep numbers honest
-and verifiable (screenshots of `/api/miners` scores beat claims). Three posts
-are drafted below — edit freely, but keep the @tag and the verifiable framing.
+Use the live catalogue and committed score receipts as the source of truth. Keep all performance claims tied to a specific intent, epoch and timestamp. Do not describe a miner as top-ranked overall based on a single intent score.
 
 ---
 
-**Post 1 — launch (post right after registering):**
+## Network footprint
 
-Telegraph Hackathon Season II, Miner Track 🛠️
+CORPTRACE now operates 18 registered miners serving 22 intents on Telegraph. The captured 2 December registry snapshot records all 18 registrations as active.
 
-We registered 3 deterministic miners for @Telegraphprotoc:
+The fleet covers FX, conversion, CVE/CVSS, equities, crypto, weather, TLS certificates, threat intelligence, sports, IP geolocation, grammar, academic search, TVL, gas, DNS, research, uptime monitoring and validator performance.
 
-▪ nightshift-fx — EUR/CAD/SEK mid-market FX, mapped to the exact ECB source the top miners already score ~1.0 on
-▪ nightshift-cve — CVSS scores straight from NVD. 26 miners on this intent, best honest score: 0.75. We're going for rank 1
-▪ nightshift-stock — US equity quotes from Yahoo Finance
+Repository: https://github.com/onchaindc/CORPTRACE
 
-Every answer sourced, cached, and honest "not found" when there's nothing. Same deployment powers our Track 3 app. YAMLs + verify tooling: github.com/onchaindc/CORPTRACE
+## Measured results
 
----
+The latest committed receipts include:
 
-**Post 2 — first epoch scores (post when /api/miners shows our rows):**
+- ACADEMIC_SEARCH_GENERAL: 0.9719, rank 2/21, epoch 102.
+- CRYPTO_PRICE_USD: 0.9775, rank 18/65, epoch 102.
+- CURRENCY_EXCHANGE_CONVERT: 1.0000, rank 5/28, epoch 101.
+- FX_NOW_SEK: 1.0000, rank 7/28, epoch 102.
+- SSL_VERIFICATION_CERT: 1.0000, rank 9/29, epoch 102.
+- WEATHER_CHECK_TEMPERATURE: 0.9375, rank 10/39, epoch 102.
 
-First epoch spot-checks are in for our @Telegraphprotoc miners 📊
+Other intents currently score lower. The full receipt table, including those results and three active miners without a score in the captured snapshot, is published in the repository.
 
-nightshift-fx serving FX_NOW_EUR/CAD/SEK — [score]
-nightshift-cve on CVE_LOOKUP_CVSS — [score] (intent's previous best: 0.75)
-nightshift-stock on STOCK_PRICE_US_EQUITY — [score]
+## Engineering approach
 
-Mapping quality is the whole game: exact field paths, zero guessed numbers. Evidence fixtures in the repo.
+Each miner is built around a declared Telegraph Intent and a source-backed response contract. Depending on the intent, it proxies a public data source directly or uses a resolver to normalize and validate upstream data. Missing data is returned as missing rather than fabricated.
 
----
-
-**Post 3 — the synergy post (when NIGHTSHIFT the app routes paid asks on our intents):**
-
-One deployment, both tracks: our @Telegraphprotoc Track 3 app generates real paid demand for intents our Track 1 miners serve — FX, CVE scores, equity quotes.
-
-Demand-funded by design, no emissions, no metric inflation. Verifiable end to end: app asks → miner answers → signal on-chain.
-
----
-
-**Cadence:** launch post at registration; post 2 after the first scored
-epoch; post 3 when the app's traffic is visible in the intent's request
-count. Reply to the hackathon announcement thread with post 1 as well.
-
----
-
-## 30 Nov 2026 — the 15-miner post (Showcase channel)
-
-**We registered our first 3 miners 1 day before the deadline. Today we're at 15.**
-
-Fifteen miners / sixteen intents, every one deterministic, every upstream keyless. The 10 new ones came from a full-catalog gap analysis (136 intents, 2,210 miners): the lanes we had zero presence on with the weakest incumbent fields — weather (field avg 0.16, deterministic Open-Meteo), SSL (avg 0.43, we read the live certificate ourselves), threat intel (5 miners ever scored, GreyNoise + RDAP domain age), sports scores (best 0.15, ESPN), IP geolocation (avg 0.07, triple keyless source), grammar (LanguageTool, a real rule engine), academic search (Crossref — the miner cannot invent a reference), TVL (DefiLlama), gas (8 chains, direct RPCs), DNS (node:dns, zero external API).
-
-Receipts: all 15 endpoints verified HTTP 200 against production the same day, live responses kept in fixtures/. Registration manifest with raw-YAML links + SHA256 per miner in BUILD.md. Our first registration scored 1.0 on all three FX intents in its first scored epoch — the play isn't 100 intents behind one LLM, it's being the correct, sourced answer where an exact answer exists.
-
+YAMLs, fixtures, validation tools, resolver code and timestamped score receipts are public:
 https://github.com/onchaindc/CORPTRACE
+
+## Update cadence
+
+When posting a score, include the exact intent, epoch, rank/pool, score and scored_at timestamp from `scores/SCORE_RECEIPTS.md`. Refresh from the live Telegraph catalogue before claiming current activation status.
