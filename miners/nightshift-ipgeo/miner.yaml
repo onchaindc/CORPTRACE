@@ -4,7 +4,7 @@ id: 914010
 slug: nightshift-ipgeo
 protocol: generic
 name: Nightshift IP Geolocation (ipwho.is / geojs / ip-api)
-description: Geolocation for any IP address, read live with three keyless sources tried in order (ipwho.is,
+description: Geolocation for any IP address or resolvable domain name, read live with three keyless sources tried in order (ipwho.is,
   geojs.io, ip-api.com) so a single source outage never blanks the answer. The scored fields are country,
   city, latitude and longitude (lat/lon mirrors), plus region, ASN and org. A question with no IP is answered
   ip_not_identified — the caller's own location would answer a different question and is never returned.

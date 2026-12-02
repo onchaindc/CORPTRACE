@@ -38,8 +38,9 @@ endpoints:
           of the Lakers game?". GAME_RESULT_GENERAL: who won, for example "Who won the NBA game last night?"
           — pass date (YYYYMMDD) for a specific day. The numbers are at home_score/away_score (score is
           the away-home string), status carries the game clock/detail and winner/loser name the teams
-          for finished games. verdict distinguishes ok, league_not_identified, no_games, team_not_playing
-          and upstream_error.'
+          for finished games. Result questions are answered from finished games only (never a scheduled game
+          as a result). verdict distinguishes ok, league_not_identified, no_games, team_not_playing,
+          no_finished_games and upstream_error.'
       optional:
       - name: league
         type: string

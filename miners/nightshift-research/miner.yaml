@@ -3,8 +3,8 @@ kind: miner
 id: 914016
 slug: nightshift-research
 protocol: generic
-name: Nightshift Enterprise Research (Hunyuan, citations verified live)
-description: 'Enterprise research questions answered by Tencent Hunyuan running server-side, with every citation the model supplies verified live — each cited URL is fetched at answer time, and only HTTP-reachable responses count as verified. The scored fields are the answer text, the citation list with per-citation verification status, citation_count, verified_citation_count and coverage_ratio. A research answer whose citations cannot be fetched still says so (verification: unverified) instead of pretending the sources check out — and with no question there is query_not_identified, never a guessed essay.'
+name: Nightshift Enterprise Research (model chain, citations verified live)
+description: 'Enterprise research questions answered by a server-side provider chain — Tencent Hunyuan first, then ByteDance Seed, then NVIDIA NIM when the previous provider is unconfigured or fails — with every citation the model supplies verified live — each cited URL is fetched at answer time, and only HTTP-reachable responses count as verified. The scored fields are the answer text, the citation list with per-citation verification status, citation_count, verified_citation_count and coverage_ratio. A research answer whose citations cannot be fetched still says so (verification: unverified) instead of pretending the sources check out — and with no question there is query_not_identified, never a guessed essay.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
