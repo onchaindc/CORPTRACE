@@ -2,7 +2,7 @@
 
 **Telegraph Protocol Hackathon Season II · Miner / Provider Track**
 
-CORPTRACE operates **18 registered, active miners serving 22 intents** on the Telegraph testnet. Each miner returns sourced intelligence from a named upstream API or direct protocol source. The services are deterministic: no model-generated facts, no invented values, and explicit unavailable results when a source has no answer.
+CORPTRACE operates **18 registered, active miners serving 22 intents** on the Telegraph testnet, plus a ten-specialist expansion (config ids 914019-914028) whose YAML manifests, endpoint routes and live endpoint verification are shipped and whose node registration is pending — the fleet's code is 28 miners; the on-chain registry still shows 18. Each miner returns sourced intelligence from a named upstream API or direct protocol source. The services are deterministic: no model-generated facts, no invented values, and explicit unavailable results when a source has no answer.
 
 The registry identifiers below are the live Telegraph registration IDs. The `914001`–`914018` values inside the YAML files are configuration IDs, not on-chain registration IDs.
 
@@ -30,6 +30,23 @@ Status and scoring snapshot: **2 December 2026**. The captured registry receipts
 | `nightshift-research` | 6302 | 914016 | `RESEARCH_QUERY_GENERAL`, `RESEARCH_SYNTHESIS_GENERAL` |
 | `nightshift-netmonitor` | 6272 | 914017 | `SERVER_UPTIME_MONITOR_GENERAL` |
 | `nightshift-validator` | 6270 | 914018 | `VALIDATOR_PERFORMANCE_VERIFY_GENERAL` |
+
+## Pending registration — the specialist expansion (28-miner fleet)
+
+The ten specialists below are implemented, YAML-validated and verified live at their production endpoints on 3 December 2026; the node assigns their registration ids at registration. Do not quote a registration id for them until the registry receipt exists.
+
+| Miner | Live registration ID | YAML config ID | Intent(s) | Upstream |
+|---|---:|---:|---|---|
+| `nightshift-package` | pending | 914019 | `PACKAGE_SUPPLY_RISK_CHECK` | npm/PyPI registries + OSV.dev |
+| `nightshift-domain` | pending | 914020 | `DOMAIN_IMPERSONATION_CHECK` | RDAP + OpenPhish + URLhaus |
+| `nightshift-wallet` | pending | 914021 | `WALLET_SANCTIONS_CHECK` | OFAC SDN list |
+| `nightshift-site` | pending | 914022 | `SITE_STRUCTURE_VERIFY` | OpenStreetMap via Nominatim |
+| `nightshift-event` | pending | 914023 | `EVENT_HAZARD_VERIFY` | USGS + Open-Meteo archive + NASA EONET |
+| `nightshift-fleet` | pending | 914024 | `AIRCRAFT_MOVEMENT_CHECK` | adsb.lol community network |
+| `nightshift-filing` | pending | 914025 | `SEC_FILING_TIMELINE_CHECK` | SEC EDGAR |
+| `nightshift-recall` | pending | 914026 | `PRODUCT_RECALL_CHECK` | openFDA + CPSC |
+| `nightshift-review` | pending | 914027 | `APP_REVIEW_SIGNAL_CHECK` | Apple iTunes Search API |
+| `nightshift-patent` | pending | 914028 | `PATENT_STATUS_VERIFY` | PatentsView (free key; honest refusal until configured) |
 
 The exact score receipts, epochs, ranks, pool sizes, timestamps and request counts are in [scores/SCORE_RECEIPTS.md](scores/SCORE_RECEIPTS.md), with the machine-readable snapshot in [scores/score_receipts.json](scores/score_receipts.json). Three active miners had no score in that snapshot: `nightshift-stock`, `nightshift-threat` and `nightshift-netmonitor`. No score is inferred for them.
 

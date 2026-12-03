@@ -1,0 +1,163 @@
+version: '1'
+kind: miner
+id: 914023
+slug: nightshift-event
+protocol: generic
+name: Nightshift Event Verify (USGS + Open-Meteo archive + EONET)
+description: >-
+  Whether a hazard actually hit a place on a date, answered from the agencies that measure the events,
+  keyless: USGS for earthquakes within 150 km on the UTC date, Open-Meteo's historical archive for the day's
+  measured precipitation, gusts and maximum temperature at the resolved coordinates, and NASA EONET for
+  wildfire and storm events within 300 km. Every measured number is a scored field; a date with no hazard
+  evidence is no_hazard_found scoped to the queried sources, radii and window — never a certificate that
+  nothing happened.
+base_url: https://nightshift-telegraph.vercel.app
+docs:
+  website: https://nightshift-telegraph.vercel.app
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-event
+endpoints:
+- path: /api/miner/event
+  external_path: /api/miner/event
+  method: GET
+  description: >-
+    EVENT_HAZARD_VERIFY: measured hazard evidence for a place on a date. quake_count and max_quake_magnitude
+    carry the USGS result within 150 km; precipitation_mm, max_wind_gust_kmh and max_temp_c carry the archive's
+    daily values; eonet_events_nearby counts NASA EONET events within 300 km; sources_read names every source
+    consulted.
+  intents:
+  - EVENT_HAZARD_VERIFY
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: >-
+          The full question, kept verbatim; it must carry or accompany a place and a YYYY-MM-DD date.
+          EVENT_HAZARD_VERIFY: measured hazard evidence for the place on the date.
+      optional:
+      - name: place
+        type: string
+        intents:
+        - '*'
+        description: 'Place name stated explicitly.'
+      - name: date
+        type: string
+        intents:
+        - '*'
+        description: 'UTC date, YYYY-MM-DD, stated explicitly.'
+input_schema:
+  type: object
+  required:
+  - query
+  properties:
+    place:
+      type: string
+      description: >-
+        The full question, kept verbatim; it must carry or accompany a place and a YYYY-MM-DD date.
+        EVENT_HAZARD_VERIFY: measured hazard evidence for the place on the date.
+    date:
+      type: string
+      description: 'UTC date, YYYY-MM-DD, stated explicitly.'
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: verdict
+    reason_field: reason
+  supported_intents:
+  - EVENT_HAZARD_VERIFY
+output_schema:
+  type: object
+  required:
+  - verdict
+  - confidence
+  - reason
+  - source
+  properties:
+    available:
+      description: True only when a live upstream read succeeded.
+      type:
+      - boolean
+      - 'null'
+    verdict:
+      description: 'hazard_observed | no_hazard_found | cannot_verify | place_not_identified | date_not_identified | upstream_error'
+      type:
+      - string
+      - 'null'
+    place:
+      description: 'Resolved place as name, region, country.'
+      type:
+      - string
+      - 'null'
+    date:
+      description: 'The checked UTC date.'
+      type:
+      - string
+      - 'null'
+    latitude:
+      description: 'Resolved latitude.'
+      type:
+      - number
+      - 'null'
+    longitude:
+      description: 'Resolved longitude.'
+      type:
+      - number
+      - 'null'
+    quake_count:
+      description: 'SCORED FIELD: USGS earthquake count within 150 km on the date.'
+      type:
+      - number
+      - 'null'
+    max_quake_magnitude:
+      description: 'Maximum magnitude of those earthquakes.'
+      type:
+      - number
+      - 'null'
+    precipitation_mm:
+      description: 'SCORED FIELD: measured daily precipitation in mm.'
+      type:
+      - number
+      - 'null'
+    max_wind_gust_kmh:
+      description: 'SCORED FIELD: measured daily maximum wind gust in km/h.'
+      type:
+      - number
+      - 'null'
+    max_temp_c:
+      description: 'Measured daily maximum temperature in Celsius.'
+      type:
+      - number
+      - 'null'
+    eonet_events_nearby:
+      description: 'NASA EONET events within 300 km and the date window.'
+      type:
+      - number
+      - 'null'
+    sources_read:
+      description: 'Every source consulted, with unavailable ones named.'
+      type:
+      - array
+    answer:
+      description: 'One-sentence natural-language answer.'
+      type:
+      - string
+      - 'null'
+limitations:
+- code: MAX_PARAM_VALUE
+  message: The verbatim question; over 300 characters is rejected.
+  param: query
+  property: length
+  operator: lte
+  value_num: 300
+- code: RATE_LIMIT
+  message: Keep under the stated requests per second per client.
+  property: rate
+  operator: lte
+  value_num: 8
+  window_seconds: 1
+cache_ttl_sec: 3600
+rate_limit_per_sec: 8
+circuit_threshold: 5
+circuit_cooldown_seconds: 30

@@ -1,0 +1,122 @@
+version: '1'
+kind: miner
+id: 914021
+slug: nightshift-wallet
+protocol: generic
+name: Nightshift Wallet Trace (OFAC SDN)
+description: >-
+  Sanctions-list presence for an EVM address, answered from OFAC's own SDN list, keyless: the official SDN.CSV
+  is fetched and every digital-currency address embedded in entry remarks is extracted, and the requested
+  address is checked against that set. The scored field is ofac_listed with the snapshot time. A clear result
+  is stated as 'not on the OFAC SDN list', never as 'safe'.
+base_url: https://nightshift-telegraph.vercel.app
+docs:
+  website: https://nightshift-telegraph.vercel.app
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-wallet
+endpoints:
+- path: /api/miner/wallet
+  external_path: /api/miner/wallet
+  method: GET
+  description: >-
+    WALLET_SANCTIONS_CHECK: OFAC SDN presence for an EVM address. ofac_listed is the scored fact;
+    list_checked_at carries the snapshot time; list_entries_scanned carries the number of SDN entries parsed.
+  intents:
+  - WALLET_SANCTIONS_CHECK
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: >-
+          The full question or bare address, kept verbatim. WALLET_SANCTIONS_CHECK: OFAC SDN presence for the EVM
+          address.
+      optional:
+      - name: address
+        type: string
+        intents:
+        - '*'
+        description: 'EVM address stated explicitly.'
+input_schema:
+  type: object
+  required:
+  - query
+  properties:
+    address:
+      type: string
+      description: >-
+        The full question or bare address, kept verbatim. WALLET_SANCTIONS_CHECK: OFAC SDN presence for the EVM
+        address.
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: verdict
+    reason_field: reason
+  supported_intents:
+  - WALLET_SANCTIONS_CHECK
+output_schema:
+  type: object
+  required:
+  - verdict
+  - confidence
+  - reason
+  - source
+  properties:
+    available:
+      description: True only when a live upstream read succeeded.
+      type:
+      - boolean
+      - 'null'
+    verdict:
+      description: 'clear | sanctions_match | address_not_identified | invalid_address | upstream_error'
+      type:
+      - string
+      - 'null'
+    address:
+      description: 'The checked address.'
+      type:
+      - string
+      - 'null'
+    ofac_listed:
+      description: 'SCORED FIELD: true when the address appears verbatim in the OFAC SDN list.'
+      type:
+      - boolean
+      - 'null'
+    list_checked_at:
+      description: 'Snapshot read time.'
+      type:
+      - string
+      - 'null'
+    list_entries_scanned:
+      description: 'Number of SDN entries parsed in the snapshot.'
+      type:
+      - number
+      - 'null'
+    note:
+      description: 'Scope statement of the check.'
+      type:
+      - string
+      - 'null'
+    answer:
+      description: 'One-sentence natural-language answer.'
+      type:
+      - string
+      - 'null'
+limitations:
+- code: MAX_PARAM_VALUE
+  message: The verbatim question; over 300 characters is rejected.
+  param: query
+  property: length
+  operator: lte
+  value_num: 300
+- code: RATE_LIMIT
+  message: Keep under the stated requests per second per client.
+  property: rate
+  operator: lte
+  value_num: 8
+  window_seconds: 1
+cache_ttl_sec: 3600
+rate_limit_per_sec: 8
+circuit_threshold: 5
+circuit_cooldown_seconds: 30

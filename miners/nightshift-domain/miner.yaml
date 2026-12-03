@@ -1,0 +1,141 @@
+version: '1'
+kind: miner
+id: 914020
+slug: nightshift-domain
+protocol: generic
+name: Nightshift Domain Watch (RDAP + OpenPhish + URLhaus)
+description: >-
+  Domain reputation facts from keyless public infrastructure: RDAP (rdap.org) returns registration date,
+  registrar and lifecycle status; the OpenPhish public feed and URLhaus return current blocklist presence. The
+  scored fields are registered_at and registrar. Impersonation is a judgment; this miner returns the facts a
+  judgment needs and never labels a domain malicious without a blocklist hit.
+base_url: https://nightshift-telegraph.vercel.app
+docs:
+  website: https://nightshift-telegraph.vercel.app
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-domain
+endpoints:
+- path: /api/miner/domain
+  external_path: /api/miner/domain
+  method: GET
+  description: >-
+    DOMAIN_IMPERSONATION_CHECK: registration facts and blocklist presence for a domain. registered_at and
+    registrar are the RDAP facts; age_days is computed; openphish_listed and urlhaus_urls carry the blocklist
+    reads; blocklist_hits names the feeds that listed it.
+  intents:
+  - DOMAIN_IMPERSONATION_CHECK
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: >-
+          The full question or bare domain, kept verbatim. DOMAIN_IMPERSONATION_CHECK: registration facts and
+          blocklist presence for the domain.
+      optional:
+      - name: domain
+        type: string
+        intents:
+        - '*'
+        description: 'Registrable domain stated explicitly.'
+input_schema:
+  type: object
+  required:
+  - query
+  properties:
+    domain:
+      type: string
+      description: >-
+        The full question or bare domain, kept verbatim. DOMAIN_IMPERSONATION_CHECK: registration facts and
+        blocklist presence for the domain.
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: verdict
+    reason_field: reason
+  supported_intents:
+  - DOMAIN_IMPERSONATION_CHECK
+output_schema:
+  type: object
+  required:
+  - verdict
+  - confidence
+  - reason
+  - source
+  properties:
+    available:
+      description: True only when a live upstream read succeeded.
+      type:
+      - boolean
+      - 'null'
+    verdict:
+      description: 'ok | blocklisted | unregistered | domain_not_identified | upstream_error'
+      type:
+      - string
+      - 'null'
+    domain:
+      description: 'Normalized registrable domain.'
+      type:
+      - string
+      - 'null'
+    registered:
+      description: 'True when RDAP returned a registration record.'
+      type:
+      - boolean
+      - 'null'
+    registered_at:
+      description: 'SCORED FIELD: RDAP registration event date.'
+      type:
+      - string
+      - 'null'
+    age_days:
+      description: 'Days since registration.'
+      type:
+      - number
+      - 'null'
+    registrar:
+      description: 'SCORED FIELD: registrar name from RDAP.'
+      type:
+      - string
+      - 'null'
+    lifecycle_status:
+      description: 'RDAP status flags.'
+      type:
+      - array
+    openphish_listed:
+      description: 'True when the OpenPhish public feed lists the host.'
+      type:
+      - boolean
+      - 'null'
+    urlhaus_urls:
+      description: 'URLhaus URL count for the host; null when the feed was unavailable.'
+      type:
+      - number
+      - 'null'
+    blocklist_hits:
+      description: 'Feeds that currently list the domain.'
+      type:
+      - array
+    answer:
+      description: 'One-sentence natural-language answer.'
+      type:
+      - string
+      - 'null'
+limitations:
+- code: MAX_PARAM_VALUE
+  message: The verbatim question; over 253 characters is rejected.
+  param: query
+  property: length
+  operator: lte
+  value_num: 253
+- code: RATE_LIMIT
+  message: Keep under the stated requests per second per client.
+  property: rate
+  operator: lte
+  value_num: 8
+  window_seconds: 1
+cache_ttl_sec: 120
+rate_limit_per_sec: 8
+circuit_threshold: 5
+circuit_cooldown_seconds: 30

@@ -1,6 +1,6 @@
 # CORPTRACE — live registration manifest and operations runbook
 
-**Last captured status: 2 December 2026.** CORPTRACE has 18 registered miners serving 22 intents. The registry receipt snapshot records all 18 as `active`. This document is now an operations and verification runbook; the initial registration checklist is historical and is not a pending task.
+**Last captured status: 2 December 2026.** CORPTRACE has 18 registered miners serving 22 intents, plus ten implemented, validated and live-verified specialists (config ids 914019-914028) whose node registration is pending; do not treat the specialist YAML config ids as registration ids — the node rejects the 914xxx namespace outright. The registry receipt snapshot records all 18 as `active`. This document is now an operations and verification runbook; the initial registration checklist is historical and is not a pending task.
 
 ## Important: two different ID namespaces
 
@@ -106,3 +106,20 @@ Check the actual response before diagnosing a score mismatch. A successful HTTP 
 - Record the source endpoint, epoch, rank, score and timestamp for every claimed result.
 - Mark active-but-unscored miners as unscored; never fill in a guessed score.
 - Distinguish YAML config IDs from live registration IDs in all public material.
+
+### Pending registration — the specialist expansion
+
+Implemented, YAML-validated and verified live at production on 3 December 2026. Registration assigns the live ids.
+
+| Miner | Live registration ID | YAML config ID | Intent(s) |
+|---|---:|---:|---|
+| nightshift-package | pending | 914019 | PACKAGE_SUPPLY_RISK_CHECK |
+| nightshift-domain | pending | 914020 | DOMAIN_IMPERSONATION_CHECK |
+| nightshift-wallet | pending | 914021 | WALLET_SANCTIONS_CHECK |
+| nightshift-site | pending | 914022 | SITE_STRUCTURE_VERIFY |
+| nightshift-event | pending | 914023 | EVENT_HAZARD_VERIFY |
+| nightshift-fleet | pending | 914024 | AIRCRAFT_MOVEMENT_CHECK |
+| nightshift-filing | pending | 914025 | SEC_FILING_TIMELINE_CHECK |
+| nightshift-recall | pending | 914026 | PRODUCT_RECALL_CHECK |
+| nightshift-review | pending | 914027 | APP_REVIEW_SIGNAL_CHECK |
+| nightshift-patent | pending | 914028 | PATENT_STATUS_VERIFY |

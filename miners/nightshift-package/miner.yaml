@@ -1,0 +1,156 @@
+version: '1'
+kind: miner
+id: 914019
+slug: nightshift-package
+protocol: generic
+name: Nightshift Package Watch (npm/PyPI + OSV)
+description: >-
+  Supply-chain risk facts for an npm or PyPI package, read live from the registries themselves and OSV.dev,
+  keyless: existence, latest version, maintainers, last publish and dependency count from the registry, plus
+  the known-vulnerability set from OSV.dev. The scored field is latest_version (mirrored under version), with
+  known_vulnerabilities carrying the OSV count. Nonexistent packages are package_not_found, never a guessed
+  verdict.
+base_url: https://nightshift-telegraph.vercel.app
+docs:
+  website: https://nightshift-telegraph.vercel.app
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-package
+endpoints:
+- path: /api/miner/package
+  external_path: /api/miner/package
+  method: GET
+  description: >-
+    PACKAGE_SUPPLY_RISK_CHECK: registry facts and OSV vulnerability count for a package, for example 'Is
+    left-pad safe to depend on?'. The answer version is at latest_version (version carries the same value);
+    known_vulnerabilities is the OSV.dev count; maintainers, last_published_at and dependency_count carry
+    registry facts; risk_notes lists measurable flags only.
+  intents:
+  - PACKAGE_SUPPLY_RISK_CHECK
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: >-
+          The full question or package name in plain language, kept verbatim. PACKAGE_SUPPLY_RISK_CHECK: registry
+          facts and the OSV vulnerability count for the package.
+      optional:
+      - name: package
+        type: string
+        intents:
+        - '*'
+        description: 'Package name stated explicitly.'
+      - name: ecosystem
+        type: string
+        intents:
+        - '*'
+        description: 'npm (default) or pypi; detected from the name when omitted.'
+input_schema:
+  type: object
+  required:
+  - query
+  properties:
+    package:
+      type: string
+      description: >-
+        The full question or package name in plain language, kept verbatim. PACKAGE_SUPPLY_RISK_CHECK: registry
+        facts and the OSV vulnerability count for the package.
+    ecosystem:
+      type: string
+      description: 'npm (default) or pypi; detected from the name when omitted.'
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: verdict
+    reason_field: reason
+  supported_intents:
+  - PACKAGE_SUPPLY_RISK_CHECK
+output_schema:
+  type: object
+  required:
+  - verdict
+  - confidence
+  - reason
+  - source
+  properties:
+    available:
+      description: True only when a live upstream read succeeded.
+      type:
+      - boolean
+      - 'null'
+    verdict:
+      description: 'ok | package_not_found | package_not_identified | ecosystem_unsupported | upstream_error'
+      type:
+      - string
+      - 'null'
+    package:
+      description: 'Package name as read.'
+      type:
+      - string
+      - 'null'
+    ecosystem:
+      description: 'npm or pypi.'
+      type:
+      - string
+      - 'null'
+    latest_version:
+      description: 'SCORED FIELD: latest published version from the registry.'
+      type:
+      - string
+      - 'null'
+    version:
+      description: 'Same value as latest_version.'
+      type:
+      - string
+      - 'null'
+    maintainers:
+      description: 'Maintainer count (npm only).'
+      type:
+      - number
+      - 'null'
+    last_published_at:
+      description: 'Publish time of the latest version.'
+      type:
+      - string
+      - 'null'
+    dependency_count:
+      description: 'Runtime dependencies of the latest version.'
+      type:
+      - number
+      - 'null'
+    known_vulnerabilities:
+      description: 'Count of OSV.dev vulnerabilities; null when the OSV feed was unavailable.'
+      type:
+      - number
+      - 'null'
+    vulnerability_ids:
+      description: 'Up to ten OSV vulnerability ids.'
+      type:
+      - array
+    risk_notes:
+      description: 'Measurable flags only (single maintainer, publish staleness).'
+      type:
+      - array
+    answer:
+      description: 'One-sentence natural-language answer.'
+      type:
+      - string
+      - 'null'
+limitations:
+- code: MAX_PARAM_VALUE
+  message: The verbatim question; over 300 characters is rejected.
+  param: query
+  property: length
+  operator: lte
+  value_num: 300
+- code: RATE_LIMIT
+  message: Keep under the stated requests per second per client.
+  property: rate
+  operator: lte
+  value_num: 8
+  window_seconds: 1
+cache_ttl_sec: 120
+rate_limit_per_sec: 8
+circuit_threshold: 5
+circuit_cooldown_seconds: 30

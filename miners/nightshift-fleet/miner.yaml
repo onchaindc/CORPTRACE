@@ -1,0 +1,149 @@
+version: '1'
+kind: miner
+id: 914024
+slug: nightshift-fleet
+protocol: generic
+name: Nightshift Fleet Trace (adsb.lol community ADS-B)
+description: >-
+  Last observed ADS-B position for an aircraft, answered from the adsb.lol community receiver network,
+  keyless: an ICAO 24-bit hex or callsign resolves to live position, altitude, ground speed, heading, squawk
+  and last-seen recency. The scored fields are latitude, longitude and altitude_ft. Aircraft-only by honest
+  design — no keyless AIS source exists for vessels; not-currently-observed is scoped to this network's
+  reception and is never evidence an aircraft is not flying.
+base_url: https://nightshift-telegraph.vercel.app
+docs:
+  website: https://nightshift-telegraph.vercel.app
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-fleet
+endpoints:
+- path: /api/miner/fleet
+  external_path: /api/miner/fleet
+  method: GET
+  description: >-
+    AIRCRAFT_MOVEMENT_CHECK: last observed position for an aircraft identifier. latitude, longitude and
+    altitude_ft carry the scored observation; ground_speed_kt, heading_deg and squawk carry the live telemetry;
+    last_seen states the observation recency.
+  intents:
+  - AIRCRAFT_MOVEMENT_CHECK
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: >-
+          The full question or aircraft identifier, kept verbatim. AIRCRAFT_MOVEMENT_CHECK: last observed ADS-B
+          position for the aircraft.
+      optional:
+      - name: icao
+        type: string
+        intents:
+        - '*'
+        description: 'ICAO 24-bit hex or callsign stated explicitly.'
+input_schema:
+  type: object
+  required:
+  - query
+  properties:
+    icao:
+      type: string
+      description: >-
+        The full question or aircraft identifier, kept verbatim. AIRCRAFT_MOVEMENT_CHECK: last observed ADS-B
+        position for the aircraft.
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: verdict
+    reason_field: reason
+  supported_intents:
+  - AIRCRAFT_MOVEMENT_CHECK
+output_schema:
+  type: object
+  required:
+  - verdict
+  - confidence
+  - reason
+  - source
+  properties:
+    available:
+      description: True only when a live upstream read succeeded.
+      type:
+      - boolean
+      - 'null'
+    verdict:
+      description: 'observed | not_currently_observed | identifier_not_identified | upstream_error'
+      type:
+      - string
+      - 'null'
+    icao_hex:
+      description: 'ICAO 24-bit hex of the observed aircraft.'
+      type:
+      - string
+      - 'null'
+    callsign:
+      description: 'Broadcast callsign.'
+      type:
+      - string
+      - 'null'
+    registration:
+      description: 'Registration mark when the network carries it.'
+      type:
+      - string
+      - 'null'
+    latitude:
+      description: 'SCORED FIELD: last observed latitude.'
+      type:
+      - number
+      - 'null'
+    longitude:
+      description: 'SCORED FIELD: last observed longitude.'
+      type:
+      - number
+      - 'null'
+    altitude_ft:
+      description: 'SCORED FIELD: last observed barometric altitude in feet.'
+      type:
+      - number
+      - 'null'
+    ground_speed_kt:
+      description: 'Ground speed in knots.'
+      type:
+      - number
+      - 'null'
+    heading_deg:
+      description: 'Track angle in degrees.'
+      type:
+      - number
+      - 'null'
+    squawk:
+      description: 'Transponder code.'
+      type:
+      - string
+      - 'null'
+    last_seen:
+      description: 'Observation recency from the network.'
+      type:
+      - string
+      - 'null'
+    answer:
+      description: 'One-sentence natural-language answer.'
+      type:
+      - string
+      - 'null'
+limitations:
+- code: MAX_PARAM_VALUE
+  message: The verbatim question; over 300 characters is rejected.
+  param: query
+  property: length
+  operator: lte
+  value_num: 300
+- code: RATE_LIMIT
+  message: Keep under the stated requests per second per client.
+  property: rate
+  operator: lte
+  value_num: 8
+  window_seconds: 1
+cache_ttl_sec: 15
+rate_limit_per_sec: 8
+circuit_threshold: 5
+circuit_cooldown_seconds: 30

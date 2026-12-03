@@ -1,0 +1,147 @@
+version: '1'
+kind: miner
+id: 914025
+slug: nightshift-filing
+protocol: generic
+name: Nightshift Filing Timeline (SEC EDGAR)
+description: >-
+  The verified SEC filing timeline for an issuer, answered from EDGAR itself, keyless with the access-policy
+  User-Agent: the ticker resolves through EDGAR's company_tickers map and data.sec.gov's submissions API
+  returns the filing history. The scored fields are cik, latest_form and latest_filing_date. Language-shift
+  analysis needs document parsing and judgment — this miner ships the verified timeline that analysis would be
+  built on, and says so.
+base_url: https://nightshift-telegraph.vercel.app
+docs:
+  website: https://nightshift-telegraph.vercel.app
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-filing
+endpoints:
+- path: /api/miner/filing
+  external_path: /api/miner/filing
+  method: GET
+  description: >-
+    SEC_FILING_TIMELINE_CHECK: the EDGAR filing timeline for a company. cik and ticker carry the resolved
+    identity; latest_form and latest_filing_date are the scored facts; filings_last_90d counts the recent
+    volume; recent_forms and form_counts carry the history.
+  intents:
+  - SEC_FILING_TIMELINE_CHECK
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: >-
+          The full question or ticker/CIK, kept verbatim. SEC_FILING_TIMELINE_CHECK: the EDGAR filing timeline for the
+          company.
+      optional:
+      - name: ticker
+        type: string
+        intents:
+        - '*'
+        description: 'Ticker or CIK stated explicitly.'
+input_schema:
+  type: object
+  required:
+  - query
+  properties:
+    ticker:
+      type: string
+      description: >-
+        The full question or ticker/CIK, kept verbatim. SEC_FILING_TIMELINE_CHECK: the EDGAR filing timeline for the
+        company.
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: verdict
+    reason_field: reason
+  supported_intents:
+  - SEC_FILING_TIMELINE_CHECK
+output_schema:
+  type: object
+  required:
+  - verdict
+  - confidence
+  - reason
+  - source
+  properties:
+    available:
+      description: True only when a live upstream read succeeded.
+      type:
+      - boolean
+      - 'null'
+    verdict:
+      description: 'ok | company_not_found | company_not_identified | upstream_error'
+      type:
+      - string
+      - 'null'
+    company:
+      description: 'EDGAR company name.'
+      type:
+      - string
+      - 'null'
+    cik:
+      description: 'SCORED FIELD: ten-digit padded CIK.'
+      type:
+      - string
+      - 'null'
+    ticker:
+      description: 'Resolved ticker symbol.'
+      type:
+      - string
+      - 'null'
+    exchange:
+      description: 'Primary exchange from EDGAR.'
+      type:
+      - string
+      - 'null'
+    latest_form:
+      description: 'SCORED FIELD: most recent filing form type.'
+      type:
+      - string
+      - 'null'
+    latest_filing_date:
+      description: 'SCORED FIELD: most recent filing date.'
+      type:
+      - string
+      - 'null'
+    latest_filing_url:
+      description: 'Direct URL to the latest primary document.'
+      type:
+      - string
+      - 'null'
+    filings_last_90d:
+      description: 'Filing count in the last 90 days.'
+      type:
+      - number
+      - 'null'
+    recent_forms:
+      description: 'Up to eight recent filings with form, date and document URL.'
+      type:
+      - array
+    form_counts:
+      description: 'Per-form counts over the recent history.'
+      type:
+      - object
+    answer:
+      description: 'One-sentence natural-language answer.'
+      type:
+      - string
+      - 'null'
+limitations:
+- code: MAX_PARAM_VALUE
+  message: The verbatim question; over 300 characters is rejected.
+  param: query
+  property: length
+  operator: lte
+  value_num: 300
+- code: RATE_LIMIT
+  message: Keep under the stated requests per second per client.
+  property: rate
+  operator: lte
+  value_num: 8
+  window_seconds: 1
+cache_ttl_sec: 300
+rate_limit_per_sec: 8
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
