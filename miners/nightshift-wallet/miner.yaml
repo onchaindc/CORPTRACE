@@ -5,10 +5,12 @@ slug: nightshift-wallet
 protocol: generic
 name: Nightshift Wallet Trace (OFAC SDN)
 description: >-
-  Sanctions-list presence for an EVM address, answered from OFAC's own SDN list, keyless: the official SDN.CSV
-  is fetched and every digital-currency address embedded in entry remarks is extracted, and the requested
-  address is checked against that set. The scored field is ofac_listed with the snapshot time. A clear result
-  is stated as 'not on the OFAC SDN list', never as 'safe'.
+  Sanctions screening for a published wallet address or a person/company name, answered from OFAC's own
+  published lists, keyless: SDN.CSV is fetched and parsed (entry names plus every digital-currency address
+  embedded in remarks) and ALT.CSV adds known aliases. A 0x address takes the verbatim-membership path with
+  the snapshot time; a name takes normalized screening with bounded fuzzy matching and is always labelled a
+  candidate for identity review, never a confirmed identity. A clear result states which list was checked
+  and when - never a clearance or a legal opinion.
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -18,50 +20,67 @@ endpoints:
   external_path: /api/miner/wallet
   method: GET
   description: >-
-    WALLET_SANCTIONS_CHECK: OFAC SDN presence for an EVM address. ofac_listed is the scored fact;
-    list_checked_at carries the snapshot time; list_entries_scanned carries the number of SDN entries parsed.
+    SANCTIONS_SCREENING_MATCH_GENERAL: OFAC SDN screening for a wallet address or name. matched and
+    match_score carry the canonical signals; ofac_listed and list_checked_at keep the address-path facts
+    (snapshot time, entries scanned); a candidate name match is a review item, not an identity proof.
   intents:
-  - WALLET_SANCTIONS_CHECK
+  - SANCTIONS_SCREENING_MATCH_GENERAL
   params:
     query:
       required:
-      - name: query
+      - name: name
         type: string
         intents:
         - '*'
         description: >-
-          The full question or bare address, kept verbatim. WALLET_SANCTIONS_CHECK: OFAC SDN presence for the EVM
-          address.
+          The person or company name to screen, or a published 0x wallet address (the address may also be
+          embedded in a longer question and is recovered from it). Screening runs against OFAC SDN primary
+          entries and aliases.
       optional:
       - name: address
         type: string
         intents:
         - '*'
         description: 'EVM address stated explicitly.'
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question, kept verbatim; an embedded 0x address is recovered from it.'
 input_schema:
   type: object
   required:
-  - query
+  - name
   properties:
-    address:
+    name:
       type: string
       description: >-
-        The full question or bare address, kept verbatim. WALLET_SANCTIONS_CHECK: OFAC SDN presence for the EVM
-        address.
+        The person or company name to screen, or a published 0x wallet address (an address embedded in a
+        longer question is recovered from it). Screened against OFAC SDN primary entries and aliases.
+    address:
+      type: string
+      description: 'EVM address stated explicitly.'
+    query:
+      type: string
+      description: 'The full question, kept verbatim; an embedded 0x address is recovered from it.'
 semantics:
   signal_mapping:
-    confidence_field: confidence
-    label_field: verdict
-    reason_field: reason
+    confidence_field: match_score
+    label_field: matched
+    reason_field: summary
   supported_intents:
-  - WALLET_SANCTIONS_CHECK
+  - SANCTIONS_SCREENING_MATCH_GENERAL
 output_schema:
   type: object
   required:
   - verdict
-  - confidence
-  - reason
+  - matched
+  - matches
+  - lists
+  - match_score
+  - summary
   - source
+  - as_of
   properties:
     available:
       description: True only when a live upstream read succeeded.
@@ -69,17 +88,40 @@ output_schema:
       - boolean
       - 'null'
     verdict:
-      description: 'clear | sanctions_match | address_not_identified | invalid_address | upstream_error'
+      description: 'sanctions_match | possible_match | clear | address_not_identified | invalid_address | upstream_error'
       type:
       - string
       - 'null'
     address:
-      description: 'The checked address.'
+      description: 'The checked address, when the request carried one.'
       type:
       - string
       - 'null'
+    name:
+      description: 'The screened name, when the request carried one.'
+      type:
+      - string
+      - 'null'
+    matched:
+      description: 'SCORED FIELD: true when a list-entry candidate was found (exact or at or above the fuzzy threshold).'
+      type:
+      - boolean
+      - 'null'
+    matches:
+      description: 'Up to ten candidate entries: name, kind (primary, alias, digital-currency-address), program, similarity 0-1.'
+      type:
+      - array
+    lists:
+      description: 'Lists that produced a candidate, e.g. OFAC SDN; empty when clear.'
+      type:
+      - array
+    match_score:
+      description: 'SCORED FIELD: best candidate similarity, 0-1; 1.0 for a verbatim address hit or exact normalized name.'
+      type:
+      - number
+      - 'null'
     ofac_listed:
-      description: 'SCORED FIELD: true when the address appears verbatim in the OFAC SDN list.'
+      description: 'Address path: true when the address appears verbatim in the OFAC SDN digital-currency set.'
       type:
       - boolean
       - 'null'
@@ -89,27 +131,51 @@ output_schema:
       - string
       - 'null'
     list_entries_scanned:
-      description: 'Number of SDN entries parsed in the snapshot.'
+      description: 'Number of SDN lines parsed in the snapshot.'
       type:
       - number
       - 'null'
+    sources:
+      description: 'Names of the lists consulted.'
+      type:
+      - array
     note:
-      description: 'Scope statement of the check.'
+      description: 'Candidate-not-identity scope statement.'
+      type:
+      - string
+      - 'null'
+    summary:
+      description: 'SCORED FIELD: one-sentence verdict with the evidence behind it.'
       type:
       - string
       - 'null'
     answer:
-      description: 'One-sentence natural-language answer.'
+      description: 'One-sentence natural-language answer (same text as summary).'
+      type:
+      - string
+      - 'null'
+    as_of:
+      description: 'ISO timestamp of the answer.'
+      type:
+      - string
+      - 'null'
+    confidence:
+      description: 'Fleet-side confidence in the read, 0-1.'
+      type:
+      - number
+      - 'null'
+    reason:
+      description: 'Factual explanation citing the snapshot.'
       type:
       - string
       - 'null'
 limitations:
 - code: MAX_PARAM_VALUE
-  message: The verbatim question; over 300 characters is rejected.
-  param: query
+  message: The name or question to screen; over 256 characters is rejected.
+  param: name
   property: length
   operator: lte
-  value_num: 300
+  value_num: 256
 - code: RATE_LIMIT
   message: Keep under the stated requests per second per client.
   property: rate

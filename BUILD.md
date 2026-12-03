@@ -109,17 +109,17 @@ Check the actual response before diagnosing a score mismatch. A successful HTTP 
 
 ### Pending registration — the specialist expansion
 
-Implemented, YAML-validated and verified live at production on 3 December 2026. Registration assigns the live ids.
+Implemented, YAML-validated and verified live at production on 3 December 2026. Registration assigns the live ids. Three of the ten are re-pointed to the network's canonical intents so registration validation can pass — nightshift-wallet serves `SANCTIONS_SCREENING_MATCH_GENERAL`, nightshift-filing serves `REGULATORY_FILING_MONITOR_GENERAL`, nightshift-domain serves `URL_SAFE_GENERAL` — with their serving routes deployed on NIGHTSHIFT at `c86264b` + `a93519f` (the SDN.CSV column-2 name fix, verified against the live file). One upstream caveat: SEC currently rate-blocks datacenter egress for EDGAR reads, so nightshift-filing fails closed with `upstream_error` until that window clears. The seven genuinely-new families below still go through governance and keep their declared intent names.
 
 | Miner | Live registration ID | YAML config ID | Intent(s) |
 |---|---:|---:|---|
 | nightshift-package | pending | 914019 | PACKAGE_SUPPLY_RISK_CHECK |
-| nightshift-domain | pending | 914020 | DOMAIN_IMPERSONATION_CHECK |
-| nightshift-wallet | pending | 914021 | WALLET_SANCTIONS_CHECK |
+| nightshift-domain | pending | 914020 | URL_SAFE_GENERAL |
+| nightshift-wallet | pending | 914021 | SANCTIONS_SCREENING_MATCH_GENERAL |
 | nightshift-site | pending | 914022 | SITE_STRUCTURE_VERIFY |
 | nightshift-event | pending | 914023 | EVENT_HAZARD_VERIFY |
 | nightshift-fleet | pending | 914024 | AIRCRAFT_MOVEMENT_CHECK |
-| nightshift-filing | pending | 914025 | SEC_FILING_TIMELINE_CHECK |
+| nightshift-filing | pending | 914025 | REGULATORY_FILING_MONITOR_GENERAL |
 | nightshift-recall | pending | 914026 | PRODUCT_RECALL_CHECK |
 | nightshift-review | pending | 914027 | APP_REVIEW_SIGNAL_CHECK |
 | nightshift-patent | pending | 914028 | PATENT_STATUS_VERIFY |

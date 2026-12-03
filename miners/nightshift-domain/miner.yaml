@@ -5,9 +5,11 @@ slug: nightshift-domain
 protocol: generic
 name: Nightshift Domain Watch (RDAP + OpenPhish + URLhaus)
 description: >-
-  Domain reputation facts from keyless public infrastructure: RDAP (rdap.org) returns registration date,
-  registrar and lifecycle status; the OpenPhish public feed and URLhaus return current blocklist presence. The
-  scored fields are registered_at and registrar. Impersonation is a judgment; this miner returns the facts a
+  Whether a URL or domain is listed as malicious, plus the registration facts behind it, from keyless public
+  infrastructure: RDAP (rdap.org) returns registration date, registrar and lifecycle status; the OpenPhish
+  public feed and URLhaus return current phishing/malware blocklist presence. Canonical input param is url
+  (a full URL or a bare host); canonical output fields detections, sources, safe, host, url, checked_at and
+  summary carry the verdict with its evidence. Impersonation is a judgment; this miner returns the facts a
   judgment needs and never labels a domain malicious without a blocklist hit.
 base_url: https://nightshift-telegraph.vercel.app
 docs:
@@ -18,51 +20,75 @@ endpoints:
   external_path: /api/miner/domain
   method: GET
   description: >-
-    DOMAIN_IMPERSONATION_CHECK: registration facts and blocklist presence for a domain. registered_at and
-    registrar are the RDAP facts; age_days is computed; openphish_listed and urlhaus_urls carry the blocklist
-    reads; blocklist_hits names the feeds that listed it.
+    URL_SAFE_GENERAL: blocklist presence for a URL or domain, with the registration facts a judgment needs.
+    verdict, detections, sources, safe, host, url, checked_at and summary carry the canonical answer;
+    registered_at, registrar, age_days, openphish_listed and urlhaus_urls keep the RDAP and feed facts.
+    A bare host works; path and query are ignored beyond host extraction.
   intents:
-  - DOMAIN_IMPERSONATION_CHECK
+  - URL_SAFE_GENERAL
   params:
     query:
       required:
-      - name: query
+      - name: url
         type: string
         intents:
         - '*'
         description: >-
-          The full question or bare domain, kept verbatim. DOMAIN_IMPERSONATION_CHECK: registration facts and
-          blocklist presence for the domain.
+          Absolute http(s) URL or bare host to check, for example https://login-secure-update.example.com or
+          lookalike-shop.net. Only the host is assessed.
       optional:
       - name: domain
         type: string
         intents:
         - '*'
-        description: 'Registrable domain stated explicitly.'
+        description: 'Registrable domain stated explicitly (alias for url).'
+      - name: host
+        type: string
+        intents:
+        - '*'
+        description: 'Host stated explicitly (alias for url).'
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question, kept verbatim; the domain is recovered from it.'
 input_schema:
   type: object
   required:
-  - query
+  - url
   properties:
+    url:
+      type: string
+      description: 'Absolute http(s) URL or bare host to check. Only the host is assessed.'
     domain:
       type: string
-      description: >-
-        The full question or bare domain, kept verbatim. DOMAIN_IMPERSONATION_CHECK: registration facts and
-        blocklist presence for the domain.
+      description: 'Registrable domain stated explicitly (alias for url).'
+    host:
+      type: string
+      description: 'Host stated explicitly (alias for url).'
+    query:
+      type: string
+      description: 'The full question, kept verbatim; the domain is recovered from it.'
 semantics:
   signal_mapping:
     confidence_field: confidence
     label_field: verdict
-    reason_field: reason
+    reason_field: summary
   supported_intents:
-  - DOMAIN_IMPERSONATION_CHECK
+  - URL_SAFE_GENERAL
 output_schema:
   type: object
   required:
   - verdict
-  - confidence
-  - reason
+  - safe
+  - detections
+  - sources
+  - host
+  - url
+  - checked_at
+  - summary
   - source
+  - as_of
   properties:
     available:
       description: True only when a live upstream read succeeded.
@@ -70,7 +96,36 @@ output_schema:
       - boolean
       - 'null'
     verdict:
-      description: 'ok | blocklisted | unregistered | domain_not_identified | upstream_error'
+      description: 'blocklisted when a feed lists the host; ok when registered and unlisted; unregistered when RDAP has no record.'
+      type:
+      - string
+      - 'null'
+    safe:
+      description: 'SCORED FIELD: false when blocklisted, true when registered and unlisted, null when unknown.'
+      type:
+      - boolean
+      - 'null'
+    detections:
+      description: 'SCORED FIELD: number of independent feeds that list the host.'
+      type:
+      - number
+      - 'null'
+    sources:
+      description: 'SCORED FIELD: names of the feeds that list the host (OpenPhish, URLhaus).'
+      type:
+      - array
+    host:
+      description: 'Lower-case host that was checked.'
+      type:
+      - string
+      - 'null'
+    url:
+      description: 'The URL or domain as received.'
+      type:
+      - string
+      - 'null'
+    checked_at:
+      description: 'ISO timestamp of the answer.'
       type:
       - string
       - 'null'
@@ -85,7 +140,7 @@ output_schema:
       - boolean
       - 'null'
     registered_at:
-      description: 'SCORED FIELD: RDAP registration event date.'
+      description: 'RDAP registration event date.'
       type:
       - string
       - 'null'
@@ -95,7 +150,7 @@ output_schema:
       - number
       - 'null'
     registrar:
-      description: 'SCORED FIELD: registrar name from RDAP.'
+      description: 'Registrar name from RDAP.'
       type:
       - string
       - 'null'
@@ -114,21 +169,41 @@ output_schema:
       - number
       - 'null'
     blocklist_hits:
-      description: 'Feeds that currently list the domain.'
+      description: 'Feeds that currently list the domain (same entries as sources).'
       type:
       - array
+    summary:
+      description: 'SCORED FIELD: one-sentence verdict with the evidence behind it.'
+      type:
+      - string
+      - 'null'
     answer:
-      description: 'One-sentence natural-language answer.'
+      description: 'One-sentence natural-language answer (same text as summary).'
+      type:
+      - string
+      - 'null'
+    as_of:
+      description: 'ISO timestamp of the answer.'
+      type:
+      - string
+      - 'null'
+    confidence:
+      description: 'Fleet-side confidence in the read, 0-1.'
+      type:
+      - number
+      - 'null'
+    reason:
+      description: 'Factual explanation citing RDAP and the feed reads.'
       type:
       - string
       - 'null'
 limitations:
 - code: MAX_PARAM_VALUE
-  message: The verbatim question; over 253 characters is rejected.
-  param: query
+  message: The URL, domain or question; over 300 characters is rejected.
+  param: url
   property: length
   operator: lte
-  value_num: 253
+  value_num: 300
 - code: RATE_LIMIT
   message: Keep under the stated requests per second per client.
   property: rate

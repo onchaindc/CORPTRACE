@@ -5,11 +5,13 @@ slug: nightshift-filing
 protocol: generic
 name: Nightshift Filing Timeline (SEC EDGAR)
 description: >-
-  The verified SEC filing timeline for an issuer, answered from EDGAR itself, keyless with the access-policy
-  User-Agent: the ticker resolves through EDGAR's company_tickers map and data.sec.gov's submissions API
-  returns the filing history. The scored fields are cik, latest_form and latest_filing_date. Language-shift
-  analysis needs document parsing and judgment — this miner ships the verified timeline that analysis would be
-  built on, and says so.
+  The verified SEC filing record for an issuer, answered from EDGAR itself, keyless with the access-policy
+  User-Agent: the entity resolves through EDGAR's company_tickers map and data.sec.gov's submissions API
+  returns the filing history. Canonical input params are entity (ticker, CIK or company name) and an
+  optional exact form filter that excludes amendments; canonical output fields entity, filing_count,
+  filings, urls, status, summary and as_of carry the answer, with cik, ticker, latest_form, latest_filing_date
+  and the per-form history kept alongside. Language-shift analysis needs document parsing and judgment -
+  this miner ships the verified timeline that analysis would be built on, and says so.
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -19,57 +21,107 @@ endpoints:
   external_path: /api/miner/filing
   method: GET
   description: >-
-    SEC_FILING_TIMELINE_CHECK: the EDGAR filing timeline for a company. cik and ticker carry the resolved
-    identity; latest_form and latest_filing_date are the scored facts; filings_last_90d counts the recent
-    volume; recent_forms and form_counts carry the history.
+    REGULATORY_FILING_MONITOR_GENERAL: whether a statutory filing has appeared for an issuer, and the
+    filing record around it. entity, filing_count, filings, urls, status, summary and as_of carry the
+    canonical answer; cik, ticker, latest_form, latest_filing_date, filings_last_90d, recent_forms and
+    form_counts keep the verified timeline. A form filter applies exactly (10-Q excludes 10-Q/A).
   intents:
-  - SEC_FILING_TIMELINE_CHECK
+  - REGULATORY_FILING_MONITOR_GENERAL
   params:
     query:
       required:
-      - name: query
+      - name: entity
         type: string
         intents:
         - '*'
         description: >-
-          The full question or ticker/CIK, kept verbatim. SEC_FILING_TIMELINE_CHECK: the EDGAR filing timeline for the
-          company.
+          Issuer name, ticker or CIK. Resolved through EDGAR's company_tickers map; the filing history is
+          read live from data.sec.gov submissions.
       optional:
+      - name: form
+        type: string
+        intents:
+        - '*'
+        description: 'Exact form filter, e.g. 10-Q or 8-K. Amendments (10-Q/A) are a different form and are excluded.'
       - name: ticker
         type: string
         intents:
         - '*'
-        description: 'Ticker or CIK stated explicitly.'
+        description: 'Alias for entity, kept for direct callers.'
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question, kept verbatim; used when entity is absent.'
 input_schema:
   type: object
   required:
-  - query
+  - entity
   properties:
+    entity:
+      type: string
+      description: 'Issuer name, ticker or CIK, resolved through EDGAR''s company_tickers map.'
+    form:
+      type: string
+      description: 'Exact form filter, e.g. 10-Q or 8-K; amendments excluded.'
     ticker:
       type: string
-      description: >-
-        The full question or ticker/CIK, kept verbatim. SEC_FILING_TIMELINE_CHECK: the EDGAR filing timeline for the
-        company.
+      description: 'Alias for entity.'
+    query:
+      type: string
+      description: 'The full question, kept verbatim; used when entity is absent.'
 semantics:
   signal_mapping:
     confidence_field: confidence
-    label_field: verdict
-    reason_field: reason
+    label_field: summary
+    reason_field: summary
   supported_intents:
-  - SEC_FILING_TIMELINE_CHECK
+  - REGULATORY_FILING_MONITOR_GENERAL
 output_schema:
   type: object
   required:
-  - verdict
-  - confidence
-  - reason
+  - entity
+  - filing_count
+  - filings
+  - urls
+  - status
+  - summary
   - source
+  - as_of
   properties:
     available:
       description: True only when a live upstream read succeeded.
       type:
       - boolean
       - 'null'
+    status:
+      description: 'ok | company_not_found | company_not_identified | upstream_error (mirrors verdict).'
+      type:
+      - string
+      - 'null'
+    entity:
+      description: 'SCORED FIELD: resolved EDGAR company name, echoed.'
+      type:
+      - string
+      - 'null'
+    form_filter:
+      description: 'The exact form filter applied, when supplied.'
+      type:
+      - string
+      - 'null'
+    filing_count:
+      description: 'SCORED FIELD: matching filings in the recent EDGAR window (form-filtered when a form was supplied).'
+      type:
+      - number
+      - 'null'
+    filings:
+      description: 'SCORED FIELD: up to ten matching filings as "FORM filed DATE" strings.'
+      type:
+      - array
+    urls:
+      description: 'SCORED FIELD: live SEC document URLs for the listed filings.'
+      type:
+      - array
     verdict:
       description: 'ok | company_not_found | company_not_identified | upstream_error'
       type:
@@ -81,7 +133,7 @@ output_schema:
       - string
       - 'null'
     cik:
-      description: 'SCORED FIELD: ten-digit padded CIK.'
+      description: 'Ten-digit padded CIK.'
       type:
       - string
       - 'null'
@@ -96,12 +148,12 @@ output_schema:
       - string
       - 'null'
     latest_form:
-      description: 'SCORED FIELD: most recent filing form type.'
+      description: 'Most recent matching filing form type.'
       type:
       - string
       - 'null'
     latest_filing_date:
-      description: 'SCORED FIELD: most recent filing date.'
+      description: 'Most recent matching filing date.'
       type:
       - string
       - 'null'
@@ -111,7 +163,7 @@ output_schema:
       - string
       - 'null'
     filings_last_90d:
-      description: 'Filing count in the last 90 days.'
+      description: 'Filing count of all forms in the last 90 days.'
       type:
       - number
       - 'null'
@@ -123,15 +175,35 @@ output_schema:
       description: 'Per-form counts over the recent history.'
       type:
       - object
+    summary:
+      description: 'SCORED FIELD: one-sentence answer with the facts behind it.'
+      type:
+      - string
+      - 'null'
     answer:
-      description: 'One-sentence natural-language answer.'
+      description: 'One-sentence natural-language answer (same text as summary).'
+      type:
+      - string
+      - 'null'
+    as_of:
+      description: 'ISO timestamp of the answer.'
+      type:
+      - string
+      - 'null'
+    confidence:
+      description: 'Fleet-side confidence in the read, 0-1.'
+      type:
+      - number
+      - 'null'
+    reason:
+      description: 'Factual explanation citing the EDGAR read.'
       type:
       - string
       - 'null'
 limitations:
 - code: MAX_PARAM_VALUE
-  message: The verbatim question; over 300 characters is rejected.
-  param: query
+  message: The entity, question or form filter; over 300 characters is rejected.
+  param: entity
   property: length
   operator: lte
   value_num: 300

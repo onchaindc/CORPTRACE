@@ -6,6 +6,27 @@ CORPTRACE operates **18 registered, active miners serving 22 intents** on the Te
 
 The registry identifiers below are the live Telegraph registration IDs. The `914001`–`914018` values inside the YAML files are configuration IDs, not on-chain registration IDs.
 
+## Try it in 60 seconds
+
+No key, no install — two live reads against production:
+
+```bash
+# 1. The fleet on the live node catalogue (18 registered miners):
+curl -s https://devnode.telegraphprotocol.com/api/miners | python3 -m json.tool | head -40
+
+# 2. A live specialist screen — canonical SANCTIONS_SCREENING_MATCH_GENERAL:
+curl -s "https://nightshift-telegraph.vercel.app/api/miner/wallet?name=LAZARUS%20GROUP"
+```
+
+The second call returns the verdict (`verdict: sanctions_match`, `matched: true`, `match_score: 1`), the named upstream (`sources: ["OFAC SDN list (SDN.CSV + ALT.CSV aliases, treasury.gov, keyless)"]`), and the answer time (`as_of`) — the shape every CORPTRACE answer ships: named source, timestamp, scored fields, no invented values.
+
+Repo-side checks (artifacts and their upstreams, offline):
+
+```bash
+python3 tools/validate_yaml.py miners/*/miner.yaml
+python3 tools/verify_upstream.py miners/*/miner.yaml
+```
+
 ## Live network footprint
 
 Status and scoring snapshot: **2 December 2026**. The captured registry receipts identify all 18 registrations as `active`. Fifteen miners had at least one score receipt in the captured epochs; three were active but had not yet appeared in a scored epoch.
@@ -33,17 +54,17 @@ Status and scoring snapshot: **2 December 2026**. The captured registry receipts
 
 ## Pending registration — the specialist expansion (28-miner fleet)
 
-The ten specialists below are implemented, YAML-validated and verified live at their production endpoints on 3 December 2026; the node assigns their registration ids at registration. Do not quote a registration id for them until the registry receipt exists.
+The ten specialists below are implemented, YAML-validated and verified live at their production endpoints on 3 December 2026; the node assigns their registration ids at registration. Do not quote a registration id for them until the registry receipt exists. Three of them are re-pointed to the network's canonical intents so registration validation can pass — `nightshift-wallet` → `SANCTIONS_SCREENING_MATCH_GENERAL`, `nightshift-filing` → `REGULATORY_FILING_MONITOR_GENERAL`, `nightshift-domain` → `URL_SAFE_GENERAL` — and their serving routes are deployed on NIGHTSHIFT at `c86264b` + `a93519f` (the SDN.CSV column-2 name fix, verified against the live file). One upstream caveat: SEC currently rate-blocks datacenter egress for EDGAR reads, so `nightshift-filing` fails closed with `upstream_error` until that window clears.
 
 | Miner | Live registration ID | YAML config ID | Intent(s) | Upstream |
 |---|---:|---:|---|---|
 | `nightshift-package` | pending | 914019 | `PACKAGE_SUPPLY_RISK_CHECK` | npm/PyPI registries + OSV.dev |
-| `nightshift-domain` | pending | 914020 | `DOMAIN_IMPERSONATION_CHECK` | RDAP + OpenPhish + URLhaus |
-| `nightshift-wallet` | pending | 914021 | `WALLET_SANCTIONS_CHECK` | OFAC SDN list |
+| `nightshift-domain` | pending | 914020 | `URL_SAFE_GENERAL` | RDAP + OpenPhish + URLhaus |
+| `nightshift-wallet` | pending | 914021 | `SANCTIONS_SCREENING_MATCH_GENERAL` | OFAC SDN list |
 | `nightshift-site` | pending | 914022 | `SITE_STRUCTURE_VERIFY` | OpenStreetMap via Nominatim |
 | `nightshift-event` | pending | 914023 | `EVENT_HAZARD_VERIFY` | USGS + Open-Meteo archive + NASA EONET |
 | `nightshift-fleet` | pending | 914024 | `AIRCRAFT_MOVEMENT_CHECK` | adsb.lol community network |
-| `nightshift-filing` | pending | 914025 | `SEC_FILING_TIMELINE_CHECK` | SEC EDGAR |
+| `nightshift-filing` | pending | 914025 | `REGULATORY_FILING_MONITOR_GENERAL` | SEC EDGAR |
 | `nightshift-recall` | pending | 914026 | `PRODUCT_RECALL_CHECK` | openFDA + CPSC |
 | `nightshift-review` | pending | 914027 | `APP_REVIEW_SIGNAL_CHECK` | Apple iTunes Search API |
 | `nightshift-patent` | pending | 914028 | `PATENT_STATUS_VERIFY` | PatentsView (free key; honest refusal until configured) |
@@ -62,6 +83,14 @@ The exact score receipts, epochs, ranks, pool sizes, timestamps and request coun
 | `nightshift-weather` / `WEATHER_CHECK_TEMPERATURE` | 102 | 0.9375 | 10 / 39 |
 
 These are per-intent network scores, not a combined CORPTRACE score. Several other intents currently score materially lower; the complete receipt table is published rather than selectively presenting only strong results.
+
+## Receipts and sources
+
+Every answer and every score can be re-checked without trusting CORPTRACE:
+
+- **Per answer.** Each miner response names its upstream (`sources`), carries the read/snapshot time (`as_of`, `retrieved_at`, `list_checked_at`) and the canonical scored fields (`matched`, `match_score`, `summary`). When a source cannot answer, the miner returns an explicit unavailable result (`available: false`, `upstream_error`) — an honest abstention, never a guess.
+- **Per fleet.** Captured score receipts — epoch, score, rank, pool size, request count, timestamp — are committed under [scores/](scores/) ([SCORE_RECEIPTS.md](scores/SCORE_RECEIPTS.md) and [score_receipts.json](scores/score_receipts.json)), including the weak scores, not just the flattering ones.
+- **Per endpoint.** The serving routes live in the open [NIGHTSHIFT repository](https://github.com/onchaindc/NIGHTSHIFT); any answer above can be re-derived with the curl in [Try it in 60 seconds](#try-it-in-60-seconds) or the node's per-intent miner list.
 
 ## What the miners do
 
