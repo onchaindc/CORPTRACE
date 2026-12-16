@@ -6,7 +6,10 @@ protocol: generic
 name: Nightshift Sports Scores (ESPN)
 description: Live and final scores for NFL, NBA, MLB, NHL, NCAA football and basketball, Premier League
   and MLS, read live from ESPN's keyless public scoreboard API. The league is detected from the question,
-  a team name picks the game, and an optional date selects a day. Scores live in home_score/away_score
+  and when the question names two teams only a head-to-head game covering BOTH qualifies — a score question
+  about "Manchester United vs. Liverpool" is never answered with another team''s game. When nothing is live
+  or upcoming, the most recent finished meeting within 7 days is answered (labelled as such), and scheduled
+  fixtures carry the last meeting's result beside the kickoff. An optional date selects a day. Scores live in home_score/away_score
   (score carries them as a string), the winner is named for finished games, and the status/clock is included
   for live ones. Unknown teams are answered as not playing, never guessed.
 base_url: https://nightshift-telegraph.vercel.app

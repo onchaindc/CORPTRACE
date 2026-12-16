@@ -4,11 +4,16 @@ id: 914014
 slug: nightshift-gas
 protocol: generic
 name: Nightshift Gas Price (chain RPCs via publicnode)
-description: 'Current gas price for Ethereum, Base, Arbitrum One, OP Mainnet, Polygon PoS, BNB Smart Chain,
-  Avalanche C-Chain and Gnosis, read live from each chain''s public node RPC: eth_gasPrice plus eth_feeHistory
-  for the EIP-1559 base and priority fees, converted to gwei. The scored field is gas_price_gwei (gas_gwei
-  mirror), with gas_price_wei and base_fee_gwei beside it. An unknown chain is chain_not_supported, never
-  a guessed number.'
+description: 'Current gas/fee price for 22 EVM chains (Ethereum, Base, Arbitrum One, OP Mainnet, Polygon
+  PoS, BNB Smart Chain, Avalanche C-Chain, Gnosis, Linea, Scroll, Mantle, opBNB, Unichain, Sonic, Soneium,
+  Taiko, Fraxtal, Ink, Metis, Celo, PulseChain, Berachain) read live from each chain''s public node RPC —
+  eth_gasPrice plus eth_feeHistory for the EIP-1559 base and priority fees, converted to gwei — plus the
+  three non-EVM majors with their own honest adapters: Solana (5000 lamports per signature base fee and
+  the live median prioritization fee), TRON (getEnergyFee in SUN from the chain parameters) and Bitcoin
+  (sat/vB from estimatesmartfee). The scored field is gas_price_gwei (gas_gwei mirror), with gas_price_wei
+  and base_fee_gwei beside it; non-EVM answers carry the native number at native_fee_value with its unit
+  and leave gas_price_gwei null rather than inventing a gwei figure. Chain names match on word boundaries
+  ("solution" is never Solana). An unknown chain is chain_not_supported, never a guessed number.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -113,6 +118,16 @@ output_schema:
       description: 50th-percentile priority fee in gwei, when reported.
       type:
       - number
+      - 'null'
+    native_fee_value:
+      description: Live fee in the chain's native unit for non-EVM chains (Solana lamports per signature, TRON SUN per energy unit, Bitcoin sat/vB); null for EVM chains where gas_price_gwei is the answer.
+      type:
+      - number
+      - 'null'
+    native_fee_unit:
+      description: The unit native_fee_value is measured in.
+      type:
+      - string
       - 'null'
     answer:
       description: One-sentence natural-language answer.

@@ -3,30 +3,30 @@ kind: miner
 id: 914001
 slug: nightshift-fx
 protocol: generic
-name: Nightshift FX (Frankfurter ECB)
-description: 'Institutional mid-market FX reference rates from the ECB-published Frankfurter service,
-  read live at question time. Answers "what is the current EUR/USD mid-market rate?" style questions with
-  the exact numeric mid-market rate. One registration serves the three USD-pair FX_NOW intents (EUR, CAD,
-  SEK); the answer value is the number at rates.<quote>, e.g. 0.89342 means 1 USD = 0.89342 EUR.
+name: Nightshift FX (live rates: Coinbase → er-api → ECB)
+description: 'Live mid-market FX rates for the three USD-pair FX_NOW intents (EUR, CAD, SEK), read at
+  question time from keyless live feeds: Coinbase''s exchange-rates feed first (updates continuously),
+  open.er-api.com second, and the ECB-published Frankfurter table last as the dated fallback. The old
+  registration answered "right now" questions from the once-per-business-day ECB table, so weekend and
+  Monday scores slid to 0.71-0.92; this endpoint serves the same wire format — the answer value is the
+  number at rates.<quote>, e.g. 0.93107 means 1 USD = 0.93107 EUR — with the source and its rate date
+  always visible on the record.
 
   '
-base_url: https://api.frankfurter.dev
+base_url: https://nightshift-telegraph.vercel.app
 docs:
-  website: https://frankfurter.dev
-  documentation: https://frankfurter.dev/docs/
+  website: https://nightshift-telegraph.vercel.app
+  documentation: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-fx
   repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-fx
 endpoints:
-- path: /v1/latest
-  external_path: /v1/latest
+- path: /api/miner/fx
+  external_path: /api/miner/fx
   method: GET
-  description: 'Latest ECB-referenced mid-market FX rate. Returns {"amount", "base", "date", "rates"}
-    where rates maps each requested quote currency to the amount of that currency per 1 unit of the base
-    currency. Call with base set to the 3-letter ISO currency code you are selling (e.g. USD) and symbols
-    set to the 3-letter ISO code you are buying (e.g. EUR). For FX_NOW_EUR questions send base=USD and
-    symbols=EUR; for FX_NOW_CAD send base=USD symbols=CAD; for FX_NOW_SEK send base=USD symbols=SEK. The
-    answer value is the number at rates.<quote>, e.g. 0.89342 means 1 USD = 0.89342 EUR.
-
-    '
+  description: 'Live FX rate for a USD pair: for FX_NOW_EUR questions send base=USD and symbols=EUR; for
+    FX_NOW_CAD send base=USD symbols=CAD; for FX_NOW_SEK send base=USD symbols=SEK. The answer value is
+    the number at rates.<quote>, e.g. 0.93107 means 1 USD = 0.93107 EUR, read live from Coinbase''s FX
+    feed with open.er-api.com and the ECB Frankfurter table as fallbacks. The record carries source,
+    rate_date and live:true/false so staleness is always visible.'
   intents:
   - FX_NOW_EUR
   - FX_NOW_CAD
@@ -38,18 +38,28 @@ endpoints:
         type: string
         intents:
         - '*'
-        description: Base currency, exactly 3 uppercase ISO 4217 letters, e.g. USD, EUR, GBP. This is
-          the currency being converted FROM.
+        description: Base currency, exactly 3 uppercase ISO 4217 letters, e.g. USD. This is the currency
+          being converted FROM. Defaults to USD when absent.
       - name: symbols
         type: string
         intents:
         - '*'
-        description: Quote currency, exactly 3 uppercase ISO 4217 letters, e.g. EUR, JPY, CHF. One code
-          only, no commas.
+        description: Quote currency, exactly 3 uppercase ISO 4217 letters, e.g. EUR, CAD, SEK. Defaults
+          to EUR,CAD,SEK when absent.
+    optional:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: The verbatim question when available; the first quoted currency is answered first.
   param_map:
     base: base
     symbols: symbols
 semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: verdict
+    reason_field: reason
   supported_intents:
   - FX_NOW_EUR
   - FX_NOW_CAD
@@ -59,43 +69,71 @@ output_schema:
   properties:
     amount:
       type: number
-      description: Always 1.0 for /latest.
+      description: Always 1.0.
     base:
       type: string
-      description: Echo of the base currency code.
+      description: The base currency code (echo, defaults USD).
     date:
-      type: string
-      description: Rate date, ISO YYYY-MM-DD (ECB reference date).
+      type:
+      - string
+      - 'null'
+      description: Rate date, ISO YYYY-MM-DD (the feed's rate date).
     rates:
       type: object
-      description: Map of quote currency code to numeric rate (quote units per 1 base unit).
+      description: Map of quote currency code to numeric rate (quote units per 1 base unit) — the scored
+        value is rates.<quote>.
+    live:
+      type: boolean
+      description: True when the rate came from a continuously-updated feed (Coinbase), false from a dated
+        fallback.
+    source:
+      type: string
+      description: Which feed supplied the rate (Coinbase live → open.er-api.com → Frankfurter ECB).
+    rate_date:
+      type:
+      - string
+      - 'null'
+      description: ISO date of the rate the source carries.
+    retrieved_at:
+      type: string
+      description: ISO timestamp of the read at question time.
+    answer:
+      type:
+      - string
+      - 'null'
+      description: One-sentence answer with the rate, source and rate date.
+    confidence:
+      type: number
+      description: 0-1 signal confidence per the signal mapping.
+    reason:
+      type: string
+      description: One-line reason with the full source chain.
 limitations:
 - code: MAX_PARAM_VALUE
-  message: Currency codes must be 3 uppercase ISO 4217 letters; unsupported codes return HTTP 404.
+  message: Currency codes must be 3 uppercase ISO 4217 letters; other input is refused, no rate guessed.
   param: base
   property: length
   operator: eq
   value_num: 3
 - code: RATE_LIMIT
-  message: Public instance is rate-limited; keep under ~5 requests per second per client.
+  message: Keep under the stated requests per second per client; the route reads its feeds live.
   property: rate
-  value_num: 5
+  operator: lte
+  value_num: 8
   window_seconds: 1
-cache_ttl_sec: 300
-rate_limit_per_sec: 5
+cache_ttl_sec: 30
+rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
 input_schema:
   type: object
-  required:
-  - base
-  - symbols
   properties:
     base:
       type: string
-      description: Base currency, exactly 3 uppercase ISO 4217 letters, e.g. USD, EUR, GBP. This is the
-        currency being converted FROM.
+      description: Base currency, exactly 3 uppercase ISO 4217 letters (default USD).
     symbols:
       type: string
-      description: Quote currency, exactly 3 uppercase ISO 4217 letters, e.g. EUR, JPY, CHF. One code
-        only, no commas.
+      description: Quote currency, exactly 3 uppercase ISO 4217 letters (default EUR,CAD,SEK).
+    query:
+      type: string
+      description: The verbatim question when available.

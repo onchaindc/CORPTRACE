@@ -3,11 +3,13 @@ kind: miner
 id: 914012
 slug: nightshift-academic
 protocol: generic
-name: Nightshift Academic Search (Crossref / DBLP / Europe PMC)
-description: 'Real scholarly papers for any research topic, read live from Crossref''s keyless works API
-  (170M+ records) with DBLP for computer-science queries and Europe PMC for biomedical ones. Every result
-  is a real indexed record — title, authors, year, venue, DOI and citation count — so the miner cannot
-  invent a reference: it relays what the index returned or answers no_results honestly.'
+name: Nightshift Academic Search (OpenAlex / Crossref / DBLP / Europe PMC)
+description: 'Real scholarly papers for any research topic, read live from OpenAlex''s keyless works index
+  (250M+ records, relevance-ranked, journal articles only — the peer-reviewed proxy the questions ask for)
+  with Crossref, DBLP and Europe PMC as fallbacks. Every result is a real indexed record — title, authors,
+  year, venue, DOI and citation count — so the miner cannot invent a reference: it relays what the index
+  returned or answers no_results honestly. The answer names every returned paper with its venue, year and
+  DOI, not only the top hit; recency noise in the question ("right now (2026)") is stripped before search.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app

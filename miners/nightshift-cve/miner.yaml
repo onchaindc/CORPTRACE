@@ -7,7 +7,8 @@ name: Nightshift CVE Intelligence
 description: 'CVSS severity for any CVE identifier, read live from the NVD API 2.0 at question time (with
   a retry, the CIRCL CVE mirror as a fallback when NVD throttles, and edge caching because published CVSS
   records are stable) and returned as a shaped, sourced answer: base score, severity rating, CVSS vector,
-  publication date and the English description, with the CVSS v2 score as a secondary fact. Unknown or
+  publication date, the English description, the affected products parsed from NVD''s CPE configurations,
+  CWE weakness ids and NVD references, with the CVSS v2 score as a secondary fact. Unknown or
   reserved ids are answered honestly as "not found in NVD" — never guessed. The endpoint takes the question
   verbatim and recovers the CVE-YYYY-NNNN identifier from it.
 
@@ -118,6 +119,20 @@ output_schema:
       - string
       - 'null'
       description: English CVE description from NVD.
+    last_modified:
+      type:
+      - string
+      - 'null'
+      description: NVD last-modified date, ISO.
+    affected_products:
+      type: array
+      description: Vendor-product pairs affected (parsed from NVD CPE configurations, deduped, up to 12).
+    cwe_ids:
+      type: array
+      description: CWE weakness ids recorded by NVD (up to 5).
+    references:
+      type: array
+      description: NVD reference URLs (up to 5).
     source:
       type: string
       description: Always names the upstream (NVD API 2.0).
