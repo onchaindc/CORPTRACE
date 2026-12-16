@@ -3,7 +3,7 @@ kind: miner
 id: 914001
 slug: nightshift-fx
 protocol: generic
-name: Nightshift FX (live rates: Coinbase → er-api → ECB)
+name: 'Nightshift FX (live rates: Coinbase, er-api, ECB)'
 description: 'Live mid-market FX rates for the three USD-pair FX_NOW intents (EUR, CAD, SEK), read at
   question time from keyless live feeds: Coinbase''s exchange-rates feed first (updates continuously),
   open.er-api.com second, and the ECB-published Frankfurter table last as the dated fallback. The old
