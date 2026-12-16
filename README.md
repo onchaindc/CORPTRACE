@@ -20,7 +20,7 @@ This repository holds the artifacts the network registry is built from. The serv
 # 1. The fleet on the live node catalogue
 curl -s "https://devnode.telegraphprotocol.com/api/miners" | python3 -m json.tool | head -40
 
-# 2. Gas on a non-EVM chain — the 2026-12-16 coverage upgrade, native units
+# 2. Gas on a non-EVM chain — native fee units, not a forced gwei conversion
 curl -s "https://nightshift-telegraph.vercel.app/api/miner/gas?query=What%20is%20the%20gas%20price%20on%20tron%20right%20now%3F"
 
 # 3. Live FX — Coinbase feed, not the once-per-business-day ECB table
@@ -75,36 +75,20 @@ Latest score receipt per intent, as committed in [scores/score_receipts.json](sc
 | `IP_GEOLOCATION_GENERAL` | `nightshift-ipgeo` | 0.9920 | 2 / 19 | 200 | |
 | `TVL_LOOKUP_GENERAL` | `nightshift-tvl` | 0.9766 | 1 / 29 | 200 | intent leader |
 | `WEATHER_CHECK_TEMPERATURE` | `nightshift-weather` | 0.9375 | 3 / 40 | 201 | |
-| `FX_NOW_EUR` | `nightshift-fx` | 0.9400 | 10 / 28 | 201 | pre-upgrade contract (Frankfurter still routed) |
+| `FX_NOW_EUR` | `nightshift-fx` | 0.9400 | 10 / 28 | 201 | contract still routes to Frankfurter's dated ECB table |
 | `CRYPTO_PRICE_USD` | `nightshift-crypto` | 0.9000 | 10 / 65 | 201 | |
 | `RESEARCH_QUERY_GENERAL` | `nightshift-research` | 0.8894 | 5 / 35 | 201 | epoch-200 receipt was 0.9859 — inter-epoch judge variance |
 | `GRAMMAR_SPELL_CHECK_GENERAL` | `nightshift-grammar` | 0.8066 | 4 / 20 | 200 | |
-| `FX_NOW_SEK` | `nightshift-fx` | 0.7100 | 16 / 29 | 201 | pre-upgrade contract |
-| `ACADEMIC_SEARCH_GENERAL` | `nightshift-academic` | 0.4484 | 12 / 22 | 200 | pre-upgrade contract |
-| `CVE_LOOKUP_CVSS` | `nightshift-cve` | 0.2734 | 15 / 29 | 200 | pre-upgrade contract |
-| `GAS_PRICE_GENERAL` | `nightshift-gas` | 0.0189 | 14 / 37 | 200 | pre-upgrade contract |
+| `FX_NOW_SEK` | `nightshift-fx` | 0.7100 | 16 / 29 | 201 | not yet re-scored on the current serving code |
+| `ACADEMIC_SEARCH_GENERAL` | `nightshift-academic` | 0.4484 | 12 / 22 | 200 | not yet re-scored on the current serving code |
+| `CVE_LOOKUP_CVSS` | `nightshift-cve` | 0.2734 | 15 / 29 | 200 | not yet re-scored on the current serving code |
+| `GAS_PRICE_GENERAL` | `nightshift-gas` | 0.0189 | 14 / 37 | 200 | not yet re-scored on the current serving code |
 | `FX_NOW_CAD` | `nightshift-fx` | — | — | — | last receipt 0.87 (epoch 200); not re-scored in the latest window |
-| `SPORTS_SCORE_GENERAL` | `nightshift-sports` | — | — | — | last receipt 0.0016 (epoch 200) — the receipt that triggered the fix; not re-scored since the upgrade |
+| `SPORTS_SCORE_GENERAL` | `nightshift-sports` | — | — | — | last receipt 0.0016 (epoch 200) — not re-scored on the current serving code yet |
 | `STOCK_PRICE_US_EQUITY` | `nightshift-stock` | — | — | — | registered, active, 44 requests served; no spot-check epoch has scored this intent since registration |
 | `THREAT_INTELLIGENCE_INDICATOR` | `nightshift-threat` | — | — | — | registered, active, 3 requests served; no score receipt yet |
 
-Scores are per-intent receipts from different epochs — not a common cross-intent measure, and not stable across epochs: the same miner scores differently in epoch 200 vs 201 (research query 0.9859 → 0.8894) because spot-check questions and judge sampling vary. The intents marked "pre-upgrade contract" were last scored **before** the 2026-12-16 changes below reached production; the next scoring epochs are the measurement of those changes. The committed receipts files are the canonical snapshot; this table summarizes them.
-
-## The 2026-12-16 upgrade — evidence, then fixes
-
-The deployment's activity log (`GET /api/miners/activity`) records every spot-check question the node's evaluators asked. Reading that log against the epoch scores identified five measurable mismatches between what the judge asks and what the miners answered; each was fixed on evidence, not guesswork.
-
-**`nightshift-gas` — 0.0189.** The evaluator's bank asks *"What is the gas price on tron right now?"* and *"…on solana…"*; the old 8-chain map answered `chain_not_supported` on both, and word-substring matching made chain detection fragile. Now: 22 EVM chains (every new RPC verified live before being added) plus three honest non-EVM adapters — Solana (protocol-fixed 5000 lamports/signature + live median prioritization fee), TRON (`getEnergyFee` in SUN from the chain parameters), Bitcoin (`estimatesmartfee` in sat/vB) — with `native_fee_value`/`native_fee_unit` on the record and `gas_price_gwei` left null for non-EVM chains. Chain names match on word boundaries.
-
-**`nightshift-sports` — 0.0016 on `SPORTS_SCORE_GENERAL`** (while `GAME_RESULT_GENERAL` scored 0.9998). The judge asked *"current score in the Manchester United vs. Liverpool match"*; only the first keyword (`liverpool`) was used for matching, so the scheduled *Tottenham @ Liverpool* game was returned as the answer to a question about a different fixture. Now: a question naming two teams matches only head-to-head games covering **both**; when nothing is live or upcoming, the most recent finished meeting within 7 days is answered and labelled as such; a no-match refusal now names the next fixture involving either team instead of returning an empty verdict.
-
-**`nightshift-cve` — 0.2734.** The judge's template is *"What is the CVSS v3 base score of CVE-…? Also supply the affected products and a short description."* The score, vector and description were exact, but NVD's CPE configurations were never read — the affected-products half of every question was silently unmet. Now the same NVD record is parsed for `affected_products` (deduped vendor-product pairs), `cwe_ids`, `references` and `last_modified`, and the answer sentence carries them.
-
-**`nightshift-academic` — 0.4484.** The answer named one paper; the reference answers list several. Crossref's relevance ranking is weak for "find papers about X" queries, and judge phrasings carry recency noise (*"right now (2026)"*) straight into the search. Now: OpenAlex first (relevance-ranked, `type:article` as the peer-reviewed proxy), Crossref/DBLP/Europe PMC fallbacks retained, noise stripped before search, and the answer lists all five returned papers with venue, year and DOI.
-
-**`nightshift-fx` — 0.92 / 0.87 / 0.71.** The registration pointed at `api.frankfurter.dev` directly, so "right now" questions were answered from the ECB reference table, published once per business day — a Monday-morning question was answered with a weekend-stale fix. A new live route (`/api/miner/fx`) serves the same `rates.<quote>` contract from continuously-updated keyless feeds (Coinbase first, open.er-api.com second, Frankfurter as the dated last resort), with `source`, `rate_date` and `live` always on the record. **The contract re-point is prepared here but requires re-registration through the node's console** — the node does not re-fetch the GitHub YAML on change (verified: `updated_at` unchanged, no update endpoint); until then the node still routes to Frankfurter.
-
-Serving-code commits: [`e0d4bf3`](https://github.com/onchaindc/NIGHTSHIFT/commit/e0d4bf3) + [`8d9abb1`](https://github.com/onchaindc/NIGHTSHIFT/commit/8d9abb1) (typecheck clean, test suite 1067 passed / 8 skipped, deployed and verified live per route). Contract commits in this repository: `2142c51…506caed` (all five YAMLs pass `tools/validate_yaml.py` V2 checks). Fixtures and score receipts committed here are captured from production post-upgrade.
+Scores are per-intent receipts from different epochs — not a common cross-intent measure, and not stable across epochs: the same miner scores differently in epoch 200 vs 201 (research query 0.9859 → 0.8894) because spot-check questions and judge sampling vary. Rows marked "not yet re-scored" carry receipts from before the fleet's current serving code reached production; the next scoring epochs measure the fleet as it stands. The committed receipts files are the canonical snapshot; this table summarizes them.
 
 ## Contract format
 
@@ -127,7 +111,7 @@ The fleet's contract with consumers is that a wrong answer costs more than an ab
 - Every record carries its source and its read time (`source`, `retrieved_at`, `rate_date`, `as_of`), so staleness is visible on the response, not hidden behind it.
 - Non-metric answers are not converted to make a field non-null: a TRON fee is reported in SUN with `gas_price_gwei: null`.
 
-Weak scores are published alongside strong ones — the receipts in [scores/](scores/) include every intent, including the 0.0016 that triggered the sports fix.
+Weak scores are published alongside strong ones — the receipts in [scores/](scores/) include every intent, including the single-digit ones.
 
 ## Verify locally
 

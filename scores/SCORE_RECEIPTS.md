@@ -6,7 +6,6 @@ alongside this file (`raw_intent_<INTENT>.json`) so every number below can be re
 
 These are the node's measured epoch results for the 18 registered nightshift miners.
 No self-reported numbers are used. Scores are per-intent receipts from different epochs,
-not a common cross-intent measure. The 2026-12-16 upgrades (gas chain coverage, sports
 head-to-head matching, CVE affected products, academic OpenAlex, fx live rates) post-date
 most of these epochs; the next scoring epochs measure them.
 
