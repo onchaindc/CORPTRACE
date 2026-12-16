@@ -1,0 +1,27 @@
+{
+ "url": "https://nightshift-telegraph.vercel.app/api/miner/sports?query=Who+won+the+NBA+game+last+night%3F",
+ "status": 200,
+ "at": "2026-12-16T08:16:38Z",
+ "response": {
+  "available": true,
+  "intent_hint": "GAME_RESULT_GENERAL",
+  "league": "NBA",
+  "date": "20261215",
+  "home_team": "Cleveland Cavaliers",
+  "away_team": "San Antonio Spurs",
+  "home_score": 113,
+  "away_score": 117,
+  "score": "117-113",
+  "status": "Final",
+  "winner": "San Antonio Spurs",
+  "loser": "Cleveland Cavaliers",
+  "game_time": "2026-12-16T01:00Z",
+  "venue": "Rocket Arena",
+  "source": "ESPN public scoreboard API (site.api.espn.com, keyless)",
+  "retrieved_at": "2026-12-16T08:16:38.713Z",
+  "answer": "Final: San Antonio Spurs defeated Cleveland Cavaliers, 117\u2013113 (San Antonio Spurs away) \u2014 NBA.",
+  "verdict": "ok",
+  "confidence": 0.96,
+  "reason": "Read live from ESPN scoreboard for NBA on 20261215."
+ }
+}

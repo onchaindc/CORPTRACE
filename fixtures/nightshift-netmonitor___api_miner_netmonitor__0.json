@@ -1,0 +1,27 @@
+{
+ "url": "https://nightshift-telegraph.vercel.app/api/miner/netmonitor?query=Check+whether+https%3A%2F%2Fhttpd.apache.org%2F+is+reachable.",
+ "status": 200,
+ "at": "2026-12-16T08:16:45Z",
+ "response": {
+  "available": true,
+  "host": "httpd.apache.org",
+  "url_checked": "https://httpd.apache.org",
+  "http_status": 200,
+  "status_code": 200,
+  "latency_ms": 18,
+  "response_time_ms": 18,
+  "dns_ms": 2,
+  "tls_ms": 7,
+  "cert_valid": true,
+  "cert_days_remaining": 67,
+  "cert_not_after": "2027-02-20T20:48:06.000Z",
+  "uptime_status": "up",
+  "root_cause_hint": null,
+  "source": "live probes: node:dns resolution, timed HTTPS request, direct TLS handshake (node:tls) \u2014 measured from this vantage, single-region",
+  "retrieved_at": "2026-12-16T08:10:47.363Z",
+  "answer": "httpd.apache.org is up: HTTP 200 in 18ms (DNS 2ms, TLS 7ms), certificate valid for 67 more days.",
+  "verdict": "ok",
+  "confidence": 0.97,
+  "reason": "Measured live: DNS 2ms, HTTPS 200 in 18ms, certificate valid (67d left)."
+ }
+}

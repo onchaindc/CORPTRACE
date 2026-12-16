@@ -1,0 +1,23 @@
+{
+ "url": "https://nightshift-telegraph.vercel.app/api/miner/gas?query=What+is+the+gas+price+on+solana+right+now%3F",
+ "status": 200,
+ "at": "2026-12-16T08:16:42Z",
+ "response": {
+  "available": true,
+  "chain": "Solana",
+  "gas_price_gwei": null,
+  "gas_gwei": null,
+  "gas_price_wei": null,
+  "base_fee_gwei": null,
+  "base_fee_wei": null,
+  "priority_fee_gwei": null,
+  "native_fee_value": 5000,
+  "native_fee_unit": "lamports per signature",
+  "source": "chain public RPC via publicnode.com (getRecentPrioritizationFees, keyless)",
+  "retrieved_at": "2026-12-16T08:16:42.571Z",
+  "answer": "Solana's base transaction fee is 5000 lamports per signature (0.000005 SOL, protocol-fixed); the median recent priority fee is 0 microlamports per compute unit. Solana fees are not measured in gwei.",
+  "verdict": "ok",
+  "confidence": 0.95,
+  "reason": "Solana base fee is the protocol-fixed 5000 lamports per signature; median recent prioritization fee across 150 slots is 0 microlamports per compute unit (Solana RPC, live)."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "url": "https://nightshift-telegraph.vercel.app/api/miner/validator?query=What+is+the+effective+balance+of+Ethereum+beacon-chain+validator+index+1527309%3F",
+ "status": 200,
+ "at": "2026-12-16T08:16:45Z",
+ "response": {
+  "available": true,
+  "validator_index": 1527309,
+  "status": "active_ongoing",
+  "pubkey": "0xb2058f69550b6d7af1ea633d00f3be46697b02cad98ab3e04c12386468555cf809541d0b9771eb2b7c873b574c54d5d7",
+  "balance_eth": 32.001358,
+  "effective_balance_eth": 32,
+  "activation_epoch": 302298,
+  "active_since_days": 862,
+  "exited": false,
+  "slashed": false,
+  "source": "Ethereum Beacon API via PublicNode, read live from chain state (validators/{id}), cached 5 min",
+  "retrieved_at": "2026-12-16T08:10:46.626Z",
+  "answer": "validator 1527309, status active_ongoing, balance 32.001358 ETH, active ~862 days.",
+  "verdict": "ok",
+  "confidence": 0.95,
+  "reason": "Read live from chain state via the Beacon API: status active_ongoing, balance 32.001358 ETH."
+ }
+}

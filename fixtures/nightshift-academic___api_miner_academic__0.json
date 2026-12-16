@@ -1,69 +1,83 @@
 {
- "url": "https://nightshift-telegraph.vercel.app/api/miner/academic?query=Find+papers+on+CRISPR+gene+editing&search=CRISPR",
+ "url": "https://nightshift-telegraph.vercel.app/api/miner/academic?query=Find+peer-reviewed+academic+research+papers+about+LLM+watermarking",
  "status": 200,
- "at": "2026-11-30T06:38:44Z",
+ "at": "2026-12-16T08:16:40Z",
  "response": {
   "available": true,
-  "query": "CRISPR gene editing",
+  "query": "LLM watermarking",
   "count": 5,
   "result_count": 5,
   "results": [
    {
-    "title": "CRISPR/Cas9 gene editing",
-    "authors": [],
-    "year": null,
-    "venue": "AccessScience",
-    "citations": 0,
-    "doi": "10.1036/1097-8542.168060",
-    "url": "https://doi.org/10.1036/1097-8542.168060"
-   },
-   {
-    "title": "CRISPR/Cas9 gene editing",
-    "authors": [],
-    "year": null,
-    "venue": "AccessScience",
-    "citations": 1,
-    "doi": "10.1036/1097-8542.yb150927",
-    "url": "https://doi.org/10.1036/1097-8542.yb150927"
-   },
-   {
-    "title": "Sweeter tomatoes through CRISPR gene editing",
-    "authors": [],
-    "year": null,
-    "venue": null,
-    "citations": 0,
-    "doi": "10.1036/1097-8542.abr2412111",
-    "url": "https://doi.org/10.1036/1097-8542.abr2412111"
-   },
-   {
-    "title": "Expanded range for CRISPR gene editing",
-    "authors": [],
-    "year": null,
-    "venue": "AccessScience",
-    "citations": 0,
-    "doi": "10.1036/1097-8542.br0412181",
-    "url": "https://doi.org/10.1036/1097-8542.br0412181"
-   },
-   {
-    "title": "CRISPR-Cas9: Gene Editing",
+    "title": "The ramifications of LLM watermarks for authorship and groups",
     "authors": [
-     "Skylar Paul Strickland"
+     "Tim R\u00e4z"
     ],
-    "year": 2023,
-    "venue": "International Journal of Science and Research (IJSR)",
-    "citations": 1,
-    "doi": "10.21275/sr23624231215",
-    "url": "https://doi.org/10.21275/sr23624231215"
+    "year": 2026,
+    "venue": "AI and Ethics",
+    "citations": 3,
+    "doi": "10.1007/s43681-026-01389-5",
+    "url": "https://doi.org/10.1007/s43681-026-01389-5"
+   },
+   {
+    "title": "New Evaluation Metrics Capture Quality Degradation due to LLM Watermarking",
+    "authors": [
+     "Karanpartap Singh",
+     "James Zou"
+    ],
+    "year": 2024,
+    "venue": "Transactions on machine learning research",
+    "citations": 15,
+    "doi": "10.48550/arxiv.2312.02382",
+    "url": "https://doi.org/10.48550/arxiv.2312.02382"
+   },
+   {
+    "title": "CorpusMark: LLM watermarking via public corpus probability priors",
+    "authors": [
+     "Yifei Huang",
+     "Jiuxin Cao",
+     "Hanyu Luo",
+     "Chang Liu",
+     "Lijia Yu",
+     "Bo Liu"
+    ],
+    "year": 2026,
+    "venue": "Expert Systems with Applications",
+    "citations": 0,
+    "doi": "10.1016/j.eswa.2026.134707",
+    "url": "https://doi.org/10.1016/j.eswa.2026.134707"
+   },
+   {
+    "title": "Keyed LLM Watermarking and the Redeemability of Meaning: Token Probability Shifts Beyond User Verification",
+    "authors": [
+     "Oliver Krone"
+    ],
+    "year": 2026,
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "citations": 0,
+    "doi": "10.5281/zenodo.25067490",
+    "url": "https://doi.org/10.5281/zenodo.25067490"
+   },
+   {
+    "title": "Layered Provenance Failure: How Supply-Chain Attacks on LLM Watermarking, Billing Attestation, and Inference Fingerprinting Expose a Shared Audit-Layer Vulnerability",
+    "authors": [
+     "Saluca Agentic AI Research Team"
+    ],
+    "year": 2026,
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "citations": 0,
+    "doi": "10.5281/zenodo.20540640",
+    "url": "https://doi.org/10.5281/zenodo.20540640"
    }
   ],
-  "top_result_title": "CRISPR/Cas9 gene editing",
-  "top_result_year": null,
-  "top_result_doi": "10.1036/1097-8542.168060",
-  "source": "Crossref works API (api.crossref.org)",
-  "retrieved_at": "2026-11-30T06:38:44.681Z",
-  "answer": "Top result for \"CRISPR gene editing\": \"CRISPR/Cas9 gene editing\" (AccessScience, 0 citations), DOI 10.1036/1097-8542.168060. 4 more indexed papers returned.",
+  "top_result_title": "The ramifications of LLM watermarks for authorship and groups",
+  "top_result_year": 2026,
+  "top_result_doi": "10.1007/s43681-026-01389-5",
+  "source": "OpenAlex scholarly index (api.openalex.org)",
+  "retrieved_at": "2026-12-16T08:10:41.164Z",
+  "answer": "5 indexed papers for \"LLM watermarking\" \u2014 1) \"The ramifications of LLM watermarks for authorship and groups\" (2026, AI and Ethics), DOI 10.1007/s43681-026-01389-5; 2) \"New Evaluation Metrics Capture Quality Degradation due to LLM Watermarking\" (2024, Transactions on machine learning research), DOI 10.48550/arxiv.2312.02382; 3) \"CorpusMark: LLM watermarking via public corpus probability priors\" (2026, Expert Systems with Applications), DOI 10.1016/j.eswa.2026.134707; 4) \"Keyed LLM Watermarking and the Redeemability of Meaning: Token Probability Shifts Beyond User Verification\" (2026, Zenodo (CERN European Organization for Nuclear Research)), DOI 10.5281/zenodo.25067490; 5) \"Layered Provenance Failure: How Supply-Chain Attacks on LLM Watermarking, Billing Attestation, and Inference Fingerprinting Expose a Shared Audit-Layer Vulnerability\" (2026, Zenodo (CERN European Organization for Nuclear Research)), DOI 10.5281/zenodo.20540640.",
   "verdict": "ok",
   "confidence": 0.93,
-  "reason": "Read live from Crossref: 5 real indexed records for \"CRISPR gene editing\"."
+  "reason": "Read live from OpenAlex: 5 real indexed records for \"LLM watermarking\"."
  }
 }

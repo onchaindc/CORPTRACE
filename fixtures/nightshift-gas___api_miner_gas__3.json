@@ -1,0 +1,23 @@
+{
+ "url": "https://nightshift-telegraph.vercel.app/api/miner/gas?query=What+is+the+gas+price+on+bitcoin+right+now%3F",
+ "status": 200,
+ "at": "2026-12-16T08:16:43Z",
+ "response": {
+  "available": true,
+  "chain": "Bitcoin",
+  "gas_price_gwei": null,
+  "gas_gwei": null,
+  "gas_price_wei": null,
+  "base_fee_gwei": null,
+  "base_fee_wei": null,
+  "priority_fee_gwei": null,
+  "native_fee_value": 1.011,
+  "native_fee_unit": "sat/vB",
+  "source": "chain public RPC via publicnode.com (estimatesmartfee, keyless)",
+  "retrieved_at": "2026-12-16T08:16:44.068Z",
+  "answer": "Bitcoin's current network fee estimate for confirmation within 6 blocks is 1.011 sat/vB (read live from the public node RPC). Bitcoin fees are not measured in gwei.",
+  "verdict": "ok",
+  "confidence": 0.95,
+  "reason": "Bitcoin estimatesmartfee(6) read live from the public RPC: 0.00001011 BTC/kvB = 1.011 sat/vB (Bitcoin JSON-RPC via publicnode)."
+ }
+}

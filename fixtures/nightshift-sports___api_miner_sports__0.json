@@ -1,12 +1,12 @@
 {
- "url": "https://nightshift-telegraph.vercel.app/api/miner/sports?query=What+is+the+NFL+score+right+now%3F&league=nfl&team=Chiefs&date=20261129",
+ "url": "https://nightshift-telegraph.vercel.app/api/miner/sports?query=What%27s+the+current+score+in+the+Manchester+United+vs.+Liverpool+match",
  "status": 200,
- "at": "2026-11-30T06:38:43Z",
+ "at": "2026-12-16T08:16:38Z",
  "response": {
   "available": false,
   "intent_hint": "SPORTS_SCORE_GENERAL",
-  "league": "NFL",
-  "date": "20261129",
+  "league": "Premier League",
+  "date": null,
   "home_team": null,
   "away_team": null,
   "home_score": null,
@@ -18,10 +18,10 @@
   "game_time": null,
   "venue": null,
   "source": "ESPN public scoreboard API (site.api.espn.com, keyless)",
-  "retrieved_at": "2026-11-30T06:38:43.226Z",
-  "answer": null,
+  "retrieved_at": "2026-12-16T08:06:53.596Z",
+  "answer": "No Premier League head-to-head matching both named teams is live today or finished within the last 7 days; the next fixture involving either team is Tottenham Hotspur @ Liverpool (Scheduled) \u2014 no score is guessed for a match that is not being played.",
   "verdict": "team_not_playing",
   "confidence": 0.6,
-  "reason": "No NFL game matches that team on 20261129 \u2014 they may not be playing."
+  "reason": "No Premier League head-to-head matching both named teams is live today or finished within the last 7 days; the next fixture involving either team is Tottenham Hotspur @ Liverpool (Scheduled) \u2014 no score is guessed for a match that is not being played."
  }
 }

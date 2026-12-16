@@ -1,0 +1,23 @@
+{
+ "url": "https://nightshift-telegraph.vercel.app/api/miner/gas?query=What+is+the+gas+price+on+tron+right+now%3F",
+ "status": 200,
+ "at": "2026-12-16T08:16:43Z",
+ "response": {
+  "available": true,
+  "chain": "TRON",
+  "gas_price_gwei": null,
+  "gas_gwei": null,
+  "gas_price_wei": null,
+  "base_fee_gwei": null,
+  "base_fee_wei": null,
+  "priority_fee_gwei": null,
+  "native_fee_value": 100,
+  "native_fee_unit": "SUN per energy unit",
+  "source": "chain public RPC via publicnode.com (wallet/getchainparameters, keyless)",
+  "retrieved_at": "2026-12-16T08:16:43.325Z",
+  "answer": "TRON's energy price is 100 SUN per energy unit (chain parameter getEnergyFee, read live); bandwidth costs 1000 SUN per byte. TRON fees are not measured in gwei.",
+  "verdict": "ok",
+  "confidence": 0.95,
+  "reason": "TRON chain parameters read live: getEnergyFee 100 SUN per energy unit, bandwidth fee 1000 SUN per byte (TRON JSON-RPC via publicnode)."
+ }
+}

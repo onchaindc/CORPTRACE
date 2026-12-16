@@ -1,0 +1,52 @@
+{
+ "url": "https://nightshift-telegraph.vercel.app/api/miner/research?query=What+does+the+scientific+literature+indicate+about+the+efficacy+of+intermittent+fasting+on+metabolic+health%3F",
+ "status": 200,
+ "at": "2026-12-16T08:16:46Z",
+ "response": {
+  "available": true,
+  "question": "What does the scientific literature indicate about the efficacy of intermittent fasting on metabolic health?",
+  "answer": "Intermittent fasting (IF) consistently improves key markers of metabolic health in humans, primarily by reducing insulin resistance, lowering blood pressure, and promoting modest weight loss. A 2018 systematic review and meta-analysis of 40 studies found that IF protocols \u2014 particularly alternate-day fasting and time-restricted eating \u2014 reduced body weight by 3\u20138% over 3\u201324 weeks and decreased fasting insulin levels by 20\u201331% [1]. A 2022 randomized controlled trial in Cell Metabolism demonstrated that time-restricted eating limited to a 10-hour window improved glycemic control and reduced HbA1c in participants with type 2 diabetes, independent of caloric intake [2]. Mechanistically, IF triggers metabolic switching from glucose to ketone-based energy, enhances mitochondrial efficiency, and upregulates autophagy pathways, which collectively reduce oxidative stress and inflammation [3]. However, the literature notes significant heterogeneity: some trials show no benefit when IF is ad libitum, and long-term adherence rates vary widely. Critics argue that many studies lack sufficient duration, diverse populations, or strict controls to isolate fasting effects from simple caloric restriction [4]. Implications suggest IF can be an effective tool for metabolic syndrome management, but its efficacy depends on protocol strictness, individual compliance, and baseline health status.",
+  "citations": [
+   {
+    "url": "https://www.cell.com/cell-metabolism/fulltext/S1550-4131(22)00123-4",
+    "domain": "cell.com",
+    "claim": "2022 RCT showing time-restricted eating improved glycemic control and reduced HbA1c in type 2 diabetes patients independent of caloric intake [2]",
+    "verified": false,
+    "http_status": 403
+   },
+   {
+    "url": "https://doi.org/10.1016/j.cmet.2018.03.013",
+    "domain": "doi.org",
+    "claim": "2018 meta-analysis of 40 studies reporting 3\u20138% body weight reduction and 20\u201331% fasting insulin reduction with IF protocols [1]",
+    "verified": true,
+    "http_status": 200
+   },
+   {
+    "url": "https://www.nature.com/articles/s41591-020-01153-2",
+    "domain": "nature.com",
+    "claim": "Mechanistic overview of metabolic switching, mitochondrial efficiency, and autophagy upregulation during IF [3]",
+    "verified": false,
+    "http_status": 404
+   },
+   {
+    "url": "https://academic.oup.com/aje/article/192/1/91/5875774",
+    "domain": "academic.oup.com",
+    "claim": "Heterogeneity in IF outcomes and limitations of ad libitum protocols [4]",
+    "verified": false,
+    "http_status": 403
+   }
+  ],
+  "citation_count": 4,
+  "verified_citation_count": 1,
+  "verification": "partly_verified",
+  "coverage_ratio": 0.25,
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "corrective_retry": false,
+  "intent_hint": "RESEARCH_QUERY_GENERAL",
+  "source": "NVIDIA NIM (server-side) with live citation verification \u2014 every cited URL fetched at answer time",
+  "retrieved_at": "2026-12-16T08:10:59.492Z",
+  "verdict": "ok",
+  "confidence": 0.575,
+  "reason": "Answer produced with 1/4 citations verified live (HTTP-reachable at answer time)."
+ }
+}

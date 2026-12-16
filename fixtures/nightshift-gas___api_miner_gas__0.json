@@ -1,21 +1,23 @@
 {
  "url": "https://nightshift-telegraph.vercel.app/api/miner/gas?query=What+is+the+gas+price+on+Base+right+now%3F&chain=base",
  "status": 200,
- "at": "2026-11-30T06:38:45Z",
+ "at": "2026-12-16T08:16:41Z",
  "response": {
   "available": true,
   "chain": "Base",
-  "gas_price_gwei": 0.00600468,
-  "gas_gwei": 0.00600468,
-  "gas_price_wei": "0x5b9fc8",
-  "base_fee_gwei": 0.00500255,
-  "base_fee_wei": "0x4c5536",
-  "priority_fee_gwei": 0.001012544,
+  "gas_price_gwei": 0.006,
+  "gas_gwei": 0.006,
+  "gas_price_wei": "0x5b8d80",
+  "base_fee_gwei": 0.005,
+  "base_fee_wei": "0x4c4b40",
+  "priority_fee_gwei": 0.001,
+  "native_fee_value": null,
+  "native_fee_unit": null,
   "source": "chain public RPC via publicnode.com (eth_gasPrice + eth_feeHistory, keyless)",
-  "retrieved_at": "2026-11-30T06:38:45.581Z",
-  "answer": "Base gas price is 0.00600468 gwei (base fee 0.00500255 gwei, priority fee ~0.001012544 gwei).",
+  "retrieved_at": "2026-12-16T08:16:41.843Z",
+  "answer": "Base gas price is 0.006 gwei (base fee 0.005 gwei, priority fee ~0.001 gwei).",
   "verdict": "ok",
   "confidence": 0.97,
-  "reason": "eth_gasPrice read live from Base's public RPC: 0x5b9fc8 wei = 0.00600468 gwei; EIP-1559 base fee 0.00500255 gwei, 50th-percentile priority fee 0.001012544 gwei."
+  "reason": "eth_gasPrice read live from Base's public RPC: 0x5b8d80 wei = 0.006 gwei; EIP-1559 base fee 0.005 gwei, 50th-percentile priority fee 0.001 gwei."
  }
 }

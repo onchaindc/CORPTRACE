@@ -1,23 +1,23 @@
 {
- "url": "https://nightshift-telegraph.vercel.app/api/miner/fxconvert?query=Convert+100+USD+to+EUR&base=USD&symbols=EUR",
+ "url": "https://nightshift-telegraph.vercel.app/api/miner/fxconvert?query=How+much+is+100+US+dollars+in+JPY+right+now%3F",
  "status": 200,
- "at": "2026-11-30T06:38:41Z",
+ "at": "2026-12-16T08:16:36Z",
  "response": {
   "available": true,
   "from_currency": "USD",
-  "to_currency": "EUR",
+  "to_currency": "JPY",
   "amount": 100,
-  "converted_amount": 91.27,
-  "result": 91.27,
-  "value": 91.27,
-  "converted_value": 91.27,
-  "rate": 0.9127,
-  "rate_date": "2026-11-27",
+  "converted_amount": 16204,
+  "result": 16204,
+  "value": 16204,
+  "converted_value": 16204,
+  "rate": 162.04,
+  "rate_date": "2026-12-15",
   "source": "Frankfurter (ECB reference rates, api.frankfurter.dev)",
-  "retrieved_at": "2026-11-30T06:38:41.347Z",
-  "answer": "100 USD converts to 91.27 EUR at the ECB reference rate.",
+  "retrieved_at": "2026-12-16T08:10:32.476Z",
+  "answer": "100 USD converts to 16204 JPY at the ECB reference rate.",
   "verdict": "converted",
   "confidence": 0.97,
-  "reason": "100 USD = 91.27 EUR at the ECB reference rate (2026-11-27) via Frankfurter."
+  "reason": "100 USD = 16204 JPY at the ECB reference rate (2026-12-15) via Frankfurter."
  }
 }

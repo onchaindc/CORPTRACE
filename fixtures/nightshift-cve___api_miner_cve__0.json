@@ -1,24 +1,38 @@
 {
- "url": "https://nightshift-telegraph.vercel.app/api/miner/cve?query=What+is+the+CVSS+score+of+CVE-2021-44228%3F&cve_id=CVE-2021-44228",
+ "url": "https://nightshift-telegraph.vercel.app/api/miner/cve?query=What+is+the+CVSS+v3+base+score+of+CVE-2024-3094%3F+Also+supply+the+affected+products+and+a+short+description.",
  "status": 200,
- "at": "2026-11-30T06:38:30Z",
+ "at": "2026-12-16T08:16:24Z",
  "response": {
   "available": true,
-  "id": "CVE-2021-44228",
+  "id": "CVE-2024-3094",
   "score": 10,
   "base_score": 10,
   "cvss_score": 10,
   "severity": "CRITICAL",
   "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
   "metric_source": "CVSS v3.1 (NVD)",
-  "score_v2": 9.3,
-  "published": "2021-12-10T10:15:09.143",
-  "description": "Apache Log4j2 2.0-beta9 through 2.15.0 (excluding security releases 2.12.2, 2.12.3, and 2.3.1) JNDI features used in configuration, log messages, and parameters do not protect against attacker controlled LDAP and other JNDI related endpoints. An attacker who can control log messages or log message parameters can execute arbitrary code loaded from LDAP servers when message lookup substitution is enabled. From log4j 2.15.0, this behavior has been disabled by default. From version 2.16.0 (along with 2.12.2, 2.12.3, and 2.3.1), this functionality has been completely removed. Note that this vulnerability is specific to log4j-core and does not affect log4net, log4cxx, or other Apache Logging Services projects.",
-  "answer": "The CVSS v3 base score of CVE-2021-44228 is 10 (CRITICAL).",
+  "score_v2": null,
+  "published": "2024-03-29T17:15:21.150",
+  "last_modified": "2026-11-23T14:17:21.190",
+  "description": "Malicious code was discovered in the upstream tarballs of xz, starting with version 5.6.0. \r\nThrough a series of complex obfuscations, the liblzma build process extracts a prebuilt object file from a disguised test file existing in the source code, which is then used to modify specific functions in the liblzma code. This results in a modified liblzma library that can be used by any software linked against this library, intercepting and modifying the data interaction with this library.",
+  "affected_products": [
+   "tukaani xz"
+  ],
+  "cwe_ids": [
+   "CWE-506"
+  ],
+  "references": [
+   "https://access.redhat.com/security/cve/CVE-2024-3094",
+   "https://bugzilla.redhat.com/show_bug.cgi?id=2272210",
+   "https://www.openwall.com/lists/oss-security/2024/03/29/4",
+   "https://www.redhat.com/en/blog/urgent-security-alert-fedora-41-and-rawhide-users",
+   "http://www.openwall.com/lists/oss-security/2024/03/29/10"
+  ],
+  "answer": "The CVSS v3 base score of CVE-2024-3094 is 10 (CRITICAL). It affects tukaani xz. Summary: Malicious code was discovered in the upstream tarballs of xz, starting with version 5.6.0. Through a series of complex obfuscations, the liblzma build process extracts a prebuilt object file from a disguised test file ex",
   "source": "NVD API 2.0 (services.nvd.nist.gov)",
-  "retrieved_at": "2026-11-30T06:38:30.008Z",
+  "retrieved_at": "2026-12-16T08:16:24.537Z",
   "verdict": "known_cve",
   "confidence": 0.99,
-  "reason": "CVE-2021-44228 base score 10 (CRITICAL) read live from NVD CVSS v3.1 (NVD)."
+  "reason": "CVE-2024-3094 base score 10 (CRITICAL) read live from NVD CVSS v3.1 (NVD), 1 affected product(s) from NVD configurations."
  }
 }
