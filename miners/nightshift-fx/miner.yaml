@@ -46,7 +46,7 @@ endpoints:
         - '*'
         description: Quote currency, exactly 3 uppercase ISO 4217 letters, e.g. EUR, CAD, SEK. Defaults
           to EUR,CAD,SEK when absent.
-    optional:
+      optional:
       - name: query
         type: string
         intents:
