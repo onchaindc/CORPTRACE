@@ -1,0 +1,153 @@
+version: '1'
+kind: miner
+id: 914029
+slug: nightshift-hashprice
+protocol: generic
+name: Nightshift Hashprice (mempool.space)
+description: 'Bitcoin hashprice — expected daily revenue of one PH/s — computed from the chain itself via
+  mempool.space, keyless: the network hashrate and difficulty come from the 1-month mining window, the
+  per-block reward (subsidy + fees averaged over real recent blocks) from the block list, and the BTC/USD
+  price mirrors it into dollars. The scored field is hashprice_sats_per_ph_day, mirrored as
+  hashprice_sats_per_th_day and hashprice_usd_per_ph_day, with tip height and difficulty attached. Every
+  number is measured or derived; a failed chain read is upstream_error, never a stale feed quote.'
+base_url: https://nightshift-telegraph.vercel.app
+docs:
+  website: https://nightshift-telegraph.vercel.app
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-hashprice
+endpoints:
+- path: /api/miner/hashprice
+  external_path: /api/miner/hashprice
+  method: GET
+  description: 'MINING_HASHPRICE_VERIFY_GENERAL: what one PH/s of Bitcoin hashrate currently earns per day,
+    in sats and USD, at current difficulty and fee levels. The answer number in sats per PH/s per day is at
+    hashprice_sats_per_ph_day (hashprice_sats_per_th_day and hashprice_usd_per_ph_day carry the converted
+    values), with hashrate_eh_s, network_difficulty, block_height, avg_block_reward_sats and btc_price_usd
+    attached. verdict distinguishes ok and upstream_error.'
+  intents:
+  - MINING_HASHPRICE_VERIFY_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. MINING_HASHPRICE_VERIFY_GENERAL:
+          hashprice per PH/s per day. The scored number is at hashprice_sats_per_ph_day; USD and TH/s mirrors
+          alongside. verdict distinguishes ok and upstream_error.'
+      optional:
+      - name: block_height
+        type: string
+        intents:
+        - '*'
+        description: A block height the caller wants echoed as asked_block_height; the answer itself is
+          always computed at the current tip.
+input_schema:
+  type: object
+  required:
+  - query
+  properties:
+    query:
+      type: string
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
+        it needs from it.
+    block_height:
+      type: string
+      description: Optional block height to echo as asked_block_height.
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: verdict
+    reason_field: reason
+  supported_intents:
+  - MINING_HASHPRICE_VERIFY_GENERAL
+output_schema:
+  type: object
+  required:
+  - verdict
+  - confidence
+  - reason
+  - source
+  properties:
+    available:
+      description: True only when the chain reads succeeded.
+      type:
+      - boolean
+      - 'null'
+    verdict:
+      description: ok | upstream_error
+      type:
+      - string
+      - 'null'
+    block_height:
+      description: Current chain tip height used for the computation.
+      type:
+      - number
+      - 'null'
+    asked_block_height:
+      description: Caller-supplied height, echoed when given.
+      type:
+      - number
+      - 'null'
+    hashrate_eh_s:
+      description: Live network hashrate in exahash per second (1-month mining window).
+      type:
+      - number
+      - 'null'
+    network_difficulty:
+      description: Current network difficulty from the mining window.
+      type:
+      - number
+      - 'null'
+    avg_block_reward_sats:
+      description: Average total block reward (subsidy + fees) in sats over the most recent blocks listed.
+      type:
+      - number
+      - 'null'
+    daily_network_reward_sats:
+      description: 144 blocks per day multiplied by the average block reward.
+      type:
+      - number
+      - 'null'
+    hashprice_sats_per_ph_day:
+      description: 'SCORED FIELD: daily network reward spread over the live hashrate, in sats per PH/s per day.'
+      type:
+      - number
+      - 'null'
+    hashprice_sats_per_th_day:
+      description: Same value in sats per TH/s per day.
+      type:
+      - number
+      - 'null'
+    hashprice_usd_per_ph_day:
+      description: Same value in USD per PH/s per day at the live BTC price; null when the price read failed.
+      type:
+      - number
+      - 'null'
+    btc_price_usd:
+      description: Live BTC/USD price used for the USD mirror.
+      type:
+      - number
+      - 'null'
+    answer:
+      description: One-sentence natural-language answer.
+      type:
+      - string
+      - 'null'
+limitations:
+- code: MAX_PARAM_VALUE
+  message: The verbatim question; over 300 characters is rejected.
+  param: query
+  property: length
+  operator: lte
+  value_num: 300
+- code: RATE_LIMIT
+  message: Keep under the stated requests per second per client; the resolver caches at the edge.
+  property: rate
+  operator: lte
+  value_num: 8
+  window_seconds: 1
+cache_ttl_sec: 60
+rate_limit_per_sec: 8
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
