@@ -1,0 +1,156 @@
+version: '1'
+kind: miner
+id: 914030
+slug: nightshift-liquidity
+protocol: generic
+name: Nightshift Liquidity (DexScreener + GeckoTerminal)
+description: 'DEX pool liquidity — how much USD liquidity a pool, pair or token currently holds — read live
+  from the two keyless DEX data aggregators: DexScreener''s search first (it accepts a pool address, a token
+  address or a free-text pair name), GeckoTerminal''s pool endpoint second when a raw pool address and a
+  known network are both named. The scored field is liquidity_usd, mirrored under reserve_usd and liquidity,
+  with the pool address, chain, dex, pair label, price and 24h volume attached. A pool that cannot be
+  resolved is pool_not_identified or pool_not_found — never a guessed figure.'
+base_url: https://nightshift-telegraph.vercel.app
+docs:
+  website: https://nightshift-telegraph.vercel.app
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-liquidity
+endpoints:
+- path: /api/miner/liquidity
+  external_path: /api/miner/liquidity
+  method: GET
+  description: 'LIQUIDITY_DEPTH_VERIFY_GENERAL: how much liquidity is in a pool. The answer number in USD is
+    at liquidity_usd (reserve_usd and liquidity carry the same value), with pool_address, chain, dex,
+    pair_label, price_usd and volume_24h_usd attached. verdict distinguishes ok, pool_not_identified,
+    pool_not_found and upstream_error.'
+  intents:
+  - LIQUIDITY_DEPTH_VERIFY_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. LIQUIDITY_DEPTH_VERIFY_GENERAL:
+          pool liquidity in USD. The scored number is at liquidity_usd; pool_address, chain and dex identify
+          the pool. verdict distinguishes ok, pool_not_identified, pool_not_found and upstream_error.'
+      optional:
+      - name: pool
+        type: string
+        intents:
+        - '*'
+        description: Pool address, pair address or token address; wins over free text. Aliases are
+          pair, address and token.
+      - name: chain
+        type: string
+        intents:
+        - '*'
+        description: Chain or network hint, for example "base", "ethereum", "solana". Also accepts the
+          alias network.
+input_schema:
+  type: object
+  required:
+  - query
+  properties:
+    query:
+      type: string
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
+        it needs from it.
+    pool:
+      type: string
+      description: Pool, pair or token address (EVM 0x… or Solana base58).
+    chain:
+      type: string
+      description: Chain or network hint.
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: verdict
+    reason_field: reason
+  supported_intents:
+  - LIQUIDITY_DEPTH_VERIFY_GENERAL
+output_schema:
+  type: object
+  required:
+  - verdict
+  - confidence
+  - reason
+  - source
+  properties:
+    available:
+      description: True only when a pool with reported liquidity was resolved.
+      type:
+      - boolean
+      - 'null'
+    verdict:
+      description: ok | pool_not_identified | pool_not_found | upstream_error
+      type:
+      - string
+      - 'null'
+    liquidity_usd:
+      description: 'SCORED FIELD: pool liquidity in USD.'
+      type:
+      - number
+      - 'null'
+    reserve_usd:
+      description: Same value as liquidity_usd.
+      type:
+      - number
+      - 'null'
+    liquidity:
+      description: Same value as liquidity_usd.
+      type:
+      - number
+      - 'null'
+    pool_address:
+      description: Pair/pool contract address of the reported pool.
+      type:
+      - string
+      - 'null'
+    chain:
+      description: Chain the pool lives on.
+      type:
+      - string
+      - 'null'
+    dex:
+      description: DEX identifier the pool belongs to.
+      type:
+      - string
+      - 'null'
+    pair_label:
+      description: Token pair label, for example USDC/WETH.
+      type:
+      - string
+      - 'null'
+    price_usd:
+      description: Current price of the base token in USD.
+      type:
+      - number
+      - 'null'
+    volume_24h_usd:
+      description: 24h traded volume of the pool in USD.
+      type:
+      - number
+      - 'null'
+    answer:
+      description: One-sentence natural-language answer.
+      type:
+      - string
+      - 'null'
+limitations:
+- code: MAX_PARAM_VALUE
+  message: The verbatim question; over 300 characters is rejected.
+  param: query
+  property: length
+  operator: lte
+  value_num: 300
+- code: RATE_LIMIT
+  message: Keep under the stated requests per second per client; the resolver caches at the edge.
+  property: rate
+  operator: lte
+  value_num: 8
+  window_seconds: 1
+cache_ttl_sec: 30
+rate_limit_per_sec: 8
+circuit_threshold: 5
+circuit_cooldown_seconds: 30

@@ -1,10 +1,10 @@
 # CORPTRACE — live registration manifest and operations runbook
 
-**Last captured status: 16 December 2026.** CORPTRACE has 18 registered miners serving 22 intents on the Telegraph testnet, all `active` in the registry receipts. On 2026-12-16 five miners were upgraded on evidence from the node's own spot-check questions (gas chain coverage 8→25, sports head-to-head matching, CVE affected products, academic OpenAlex-first, fx live-rate contract; serving code in onchaindc/NIGHTSHIFT at `e0d4bf3` + `8d9abb1`, contracts in this repo at `2142c51…506caed`). Ten further specialists (config ids 914019-914028) are implemented, validated and live-verified with contracts in this repo; they are not registered on the node — registration is a separate governance action, and the node rejects the 914xxx namespace, so those config ids are never quoted as registration ids. This document is the operations and verification runbook; the initial registration checklist is historical.
+**Last captured status: 19 December 2026.** CORPTRACE has 20 registered miners, all `active` in the registry receipts: the original 18 plus nightshift-filing (id 6325) and nightshift-domain (id 6326), which passed node registration on 2026-12-19 and already carry epoch-229 leaderboard receipts (filing: REGULATORY_FILING_MONITOR_GENERAL rank 2, score 0.5003; domain: URL_SAFE_GENERAL rank 5, score 0.8408 — see [scores/leaderboard-epoch229-19dec2026.json](scores/leaderboard-epoch229-19dec2026.json)). On 2026-12-16 five miners were upgraded on evidence from the node's own spot-check questions (gas chain coverage 8→25, sports head-to-head matching, CVE affected products, academic OpenAlex-first, fx live-rate contract; serving code in onchaindc/NIGHTSHIFT at `e0d4bf3` + `8d9abb1`, contracts in this repo at `2142c51…506caed`). On 2026-12-19 the NIGHTSHIFT serving deployment was unblocked after the Vercel Pro trial lapse rejected every build (`*/15` cron on the Hobby plan — NIGHTSHIFT commit `496027d4` made all crons daily), and the fleet expansion of three further specialists merged to NIGHTSHIFT `main` at `37f9fa2` (PR #8). Eight specialist contracts (914019–914028) and the three new ones (914029–914031, section at the end) remain implemented, validated and live-verified with serving routes in production; they are not registered on the node — registration is a separate governance action, and the node rejects the 914xxx namespace, so those config ids are never quoted as registration ids.
 
 ## Important: two different ID namespaces
 
-- **YAML config ID:** `914001`–`914018`, stored in each `miners/<slug>/miner.yaml`.
+- **YAML config ID:** `914001`–`914031`, stored in each `miners/<slug>/miner.yaml`.
 - **Live Telegraph registration ID:** assigned by the network, shown in the table below.
 
 Do not call the YAML config ID the on-chain registration ID. Do not submit a second registration just because the two numbers differ.
@@ -31,17 +31,10 @@ Do not call the YAML config ID the on-chain registration ID. Do not submit a sec
 | nightshift-research | 6302 | 914016 | RESEARCH_QUERY_GENERAL, RESEARCH_SYNTHESIS_GENERAL | 0.9859; 0.9953 (epoch 200) |
 | nightshift-netmonitor | 6272 | 914017 | SERVER_UPTIME_MONITOR_GENERAL | 0.9965 (epoch 200) |
 | nightshift-validator | 6270 | 914018 | VALIDATOR_PERFORMANCE_VERIFY_GENERAL | 1.00 (epoch 200) |
+| nightshift-filing | 6325 | 914025 | REGULATORY_FILING_MONITOR_GENERAL | 0.5003, rank 2 (epoch 229) |
+| nightshift-domain | 6326 | 914020 | URL_SAFE_GENERAL | 0.8408, rank 5 (epoch 229) |
 
-The score values are per-intent receipts from different epochs; they are not a common cross-intent measure. See [scores/SCORE_RECEIPTS.md](scores/SCORE_RECEIPTS.md) for epoch, rank, pool size, scored timestamp and request count. Machine-readable data: [scores/score_receipts.json](scores/score_receipts.json).
-
-## Updating a miner
-
-Two layers change independently:
-
-1. **Serving code** (route logic, upstream fallbacks, response shaping) — edited in the [NIGHTSHIFT repository](https://github.com/onchaindc/NIGHTSHIFT); merges to its `main` deploy to production (verified per route after each push). The node needs no notification: spot-checks hit `https://nightshift-telegraph.vercel.app/api/miner/<route>` directly.
-2. **Registration contract** (`miners/<slug>/miner.yaml` here: scored fields, param map, limits, and the endpoint a `base_url` change re-points) — validated with `tools/validate_yaml.py` and committed here. The node fetched each YAML once at registration and does **not** re-fetch GitHub on change (verified 2026-12-16: registry `updated_at` and `yaml_hash` unchanged after contract commits; no update endpoint exists). Contract changes that alter what the node routes — a `base_url` change, new intents, new params — therefore require re-registration through the node's console (a governance action). Schema-side edits that only document what a route already returns keep the committed contract accurate for the next registration touch.
-
-After any change: refresh `fixtures/` from production and `scores/` from the node registry so the committed evidence matches the deployed fleet.
+The score values are per-intent receipts from different epochs; they are not a common cross-intent measure. See [scores/SCORE_RECEIPTS.md](scores/SCORE_RECEIPTS.md) for epoch, rank, pool size, scored timestamp and request count. Machine-readable data: [scores/score_receipts.json](scores/score_receipts.json) and [scores/leaderboard-epoch229-19dec2026.json](scores/leaderboard-epoch229-19dec2026.json).
 
 ## Verify current activation and scores
 
@@ -88,7 +81,14 @@ These checks validate the local YAML and upstream endpoint behavior. They do not
 
 ## Updating a miner
 
-Before any on-chain update:
+Two layers change independently:
+
+1. **Serving code** (route logic, upstream fallbacks, response shaping) — edited in the [NIGHTSHIFT repository](https://github.com/onchaindc/NIGHTSHIFT); merges to its `main` deploy to production (verified per route after each push). The node needs no notification: spot-checks hit `https://nightshift-telegraph.vercel.app/api/miner/<route>` directly.
+2. **Registration contract** (`miners/<slug>/miner.yaml` here: scored fields, param map, limits, and the endpoint a `base_url` change re-points) — validated with `tools/validate_yaml.py` and committed here. The node fetched each YAML once at registration and does **not** re-fetch GitHub on change (verified 2026-12-16: registry `updated_at` and `yaml_hash` unchanged after contract commits; no update endpoint exists). Contract changes that alter what the node routes — a `base_url` change, new intents, new params — therefore require re-registration through the node's console (a governance action). Schema-side edits that only document what a route already returns keep the committed contract accurate for the next registration touch.
+
+After any change: refresh `fixtures/` from production and `scores/` from the node registry so the committed evidence matches the deployed fleet.
+
+## Registration and update workflow (before signing)
 
 1. Confirm the exact miner slug and live registration ID from `/api/miners`.
 2. Inspect its current YAML and the corresponding intent-specific score receipts.
@@ -118,17 +118,29 @@ Check the actual response before diagnosing a score mismatch. A successful HTTP 
 
 ### Pending registration — the specialist expansion
 
-Implemented, YAML-validated and verified live at production on 3 December 2026. Registration assigns the live ids. Three of the ten are re-pointed to the network's canonical intents so registration validation can pass — nightshift-wallet serves `SANCTIONS_SCREENING_MATCH_GENERAL`, nightshift-filing serves `REGULATORY_FILING_MONITOR_GENERAL`, nightshift-domain serves `URL_SAFE_GENERAL` — with their serving routes deployed on NIGHTSHIFT at `c86264b` + `a93519f` (the SDN.CSV column-2 name fix, verified against the live file). One upstream caveat: SEC currently rate-blocks datacenter egress for EDGAR reads, so nightshift-filing fails closed with `upstream_error` until that window clears. The seven genuinely-new families below still go through governance and keep their declared intent names.
+Implemented, YAML-validated and verified live at production on 3 December 2026. Registration assigns the live ids. Three of the ten are re-pointed to the network's canonical intents so registration validation can pass — nightshift-wallet serves `SANCTIONS_SCREENING_MATCH_GENERAL`, nightshift-filing serves `REGULATORY_FILING_MONITOR_GENERAL`, nightshift-domain serves `URL_SAFE_GENERAL` — with their serving routes deployed on NIGHTSHIFT at `c86264b` + `a93519f` (the SDN.CSV column-2 name fix, verified against the live file). One upstream caveat: SEC currently rate-blocks datacenter egress for EDGAR reads, so nightshift-filing fails closed with `upstream_error` until that window clears. The seven genuinely-new families below still go through governance and keep their declared intent names. Status per the 2026-12-19 registry check: nightshift-filing (id 6325) and nightshift-domain (id 6326) are now registered; the other eight remain pending.
 
 | Miner | Live registration ID | YAML config ID | Intent(s) |
 |---|---:|---:|---|
 | nightshift-package | pending | 914019 | PACKAGE_SUPPLY_RISK_CHECK |
-| nightshift-domain | pending | 914020 | URL_SAFE_GENERAL |
+| nightshift-domain | 6326 (registered 2026-12-19) | 914020 | URL_SAFE_GENERAL |
 | nightshift-wallet | pending | 914021 | SANCTIONS_SCREENING_MATCH_GENERAL |
 | nightshift-site | pending | 914022 | SITE_STRUCTURE_VERIFY |
 | nightshift-event | pending | 914023 | EVENT_HAZARD_VERIFY |
 | nightshift-fleet | pending | 914024 | AIRCRAFT_MOVEMENT_CHECK |
-| nightshift-filing | pending | 914025 | REGULATORY_FILING_MONITOR_GENERAL |
+| nightshift-filing | 6325 (registered 2026-12-19) | 914025 | REGULATORY_FILING_MONITOR_GENERAL |
 | nightshift-recall | pending | 914026 | PRODUCT_RECALL_CHECK |
 | nightshift-review | pending | 914027 | APP_REVIEW_SIGNAL_CHECK |
 | nightshift-patent | pending | 914028 | PATENT_STATUS_VERIFY |
+
+### Pending registration — the fleet expansion (19 December 2026)
+
+Three keyless specialists for canonical intents the fleet did not cover, merged to NIGHTSHIFT `main` at `37f9fa2` (PR #8) and serving at production once that deployment goes green. Pool sizes at epoch 229 and their scoreboard state are recorded in [scores/leaderboard-epoch229-19dec2026.json](scores/leaderboard-epoch229-19dec2026.json): MINING_HASHPRICE_VERIFY_GENERAL (34 miners in pool, none scored yet) and LIQUIDITY_DEPTH_VERIFY_GENERAL (48 in pool, none scored yet) have no published scores at all, and WEATHER_FORECAST_VERIFY_GENERAL's published top score is 0.8066. Per the organizer guidance these pools were chosen for competition, not avoidance — the differential is the evidence-first, fail-closed contract: every number measured from a named keyless upstream, and an honest `pool_not_found` / `no_observation_for_date` / `upstream_error` when a read fails, never a guessed figure.
+
+| Miner | Live registration ID | YAML config ID | Intent(s) |
+|---|---:|---:|---|
+| nightshift-hashprice | pending | 914029 | MINING_HASHPRICE_VERIFY_GENERAL |
+| nightshift-liquidity | pending | 914030 | LIQUIDITY_DEPTH_VERIFY_GENERAL |
+| nightshift-forecast | pending | 914031 | WEATHER_FORECAST_VERIFY_GENERAL |
+
+All three YAMLs pass `tools/validate_yaml.py` (V2 closed-set checks) as of this commit.

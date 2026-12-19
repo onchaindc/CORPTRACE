@@ -1,0 +1,52 @@
+{
+  "source": "https://devnode.telegraphprotocol.com/leaderboard/miners (epoch 229) and https://devnode.telegraphprotocol.com/api/miners (registry), fetched 2026-12-19T20:1x-20:2xZ",
+  "what": "Nightshift fleet standing snapshot: leaderboard rows for all nightshift-* slugs, plus pool composition for the three intents the fleet expansion (config ids 914029-914031) targets.",
+  "registration_state": {
+    "nightshift_registered": 20,
+    "network_miners_total": 2358,
+    "registered_this_window": [
+      {"slug": "nightshift-filing", "id": 6325, "status": "active"},
+      {"slug": "nightshift-domain", "id": 6326, "status": "active"}
+    ],
+    "still_unregistered_specialists": ["nightshift-package", "nightshift-wallet", "nightshift-site", "nightshift-event", "nightshift-fleet", "nightshift-recall", "nightshift-review", "nightshift-patent", "nightshift-hashprice", "nightshift-liquidity", "nightshift-forecast"]
+  },
+  "leaderboard_epoch": 229,
+  "nightshift_leaderboard_rows": [
+    {"intent": "ACADEMIC_SEARCH_GENERAL", "slug": "nightshift-academic", "rank": 7, "score": 0.9964, "activation_status": "active"},
+    {"intent": "CRYPTO_PRICE_USD", "slug": "nightshift-crypto", "rank": 8, "score": 0.991666, "activation_status": "active"},
+    {"intent": "CURRENCY_EXCHANGE_CONVERT", "slug": "nightshift-fx-convert", "rank": 11, "score": 0.5, "activation_status": "active"},
+    {"intent": "DNS_RECORD_LOOKUP_GENERAL", "slug": "nightshift-dns", "rank": 15, "score": 0.9998, "activation_status": "active"},
+    {"intent": "FX_NOW_CAD", "slug": "nightshift-fx", "rank": 8, "score": 1, "activation_status": "active"},
+    {"intent": "FX_NOW_EUR", "slug": "nightshift-fx", "rank": 8, "score": 1, "activation_status": "active"},
+    {"intent": "FX_NOW_SEK", "slug": "nightshift-fx", "rank": 15, "score": 1, "activation_status": "active"},
+    {"intent": "GAS_PRICE_GENERAL", "slug": "nightshift-gas", "rank": 8, "score": 0.9464, "activation_status": "active"},
+    {"intent": "GRAMMAR_SPELL_CHECK_GENERAL", "slug": "nightshift-grammar", "rank": 11, "score": 0.329, "activation_status": "active"},
+    {"intent": "IP_GEOLOCATION_GENERAL", "slug": "nightshift-ipgeo", "rank": 10, "score": 0.9485, "activation_status": "active"},
+    {"intent": "REGULATORY_FILING_MONITOR_GENERAL", "slug": "nightshift-filing", "rank": 2, "score": 0.5003, "activation_status": "active"},
+    {"intent": "RESEARCH_SYNTHESIS_GENERAL", "slug": "nightshift-research", "rank": 1, "score": 0.9447, "activation_status": "active"},
+    {"intent": "SERVER_UPTIME_MONITOR_GENERAL", "slug": "nightshift-netmonitor", "rank": 6, "score": 0.9767, "activation_status": "active"},
+    {"intent": "SPORTS_SCORE_GENERAL", "slug": "nightshift-sports", "rank": 2, "score": 0.0365, "activation_status": "active"},
+    {"intent": "SSL_VERIFICATION_CERT", "slug": "nightshift-ssl", "rank": 9, "score": 1, "activation_status": "active"},
+    {"intent": "TVL_LOOKUP_GENERAL", "slug": "nightshift-tvl", "rank": 8, "score": 0.0778, "activation_status": "active"},
+    {"intent": "URL_SAFE_GENERAL", "slug": "nightshift-domain", "rank": 5, "score": 0.8408, "activation_status": "active"},
+    {"intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL", "slug": "nightshift-validator", "rank": 12, "score": 0.0014, "activation_status": "active"},
+    {"intent": "WEATHER_CHECK_TEMPERATURE", "slug": "nightshift-weather", "rank": 15, "score": 0.7, "activation_status": "active"}
+  ],
+  "expansion_target_pools": {
+    "MINING_HASHPRICE_VERIFY_GENERAL": {"pool_miners": 34, "leaderboard_scored": 0, "note": "pool exists, no scores published at epoch 229 — unscored field"},
+    "LIQUIDITY_DEPTH_VERIFY_GENERAL": {"pool_miners": 48, "leaderboard_scored": 0, "note": "pool exists, no scores published at epoch 229 — unscored field"},
+    "WEATHER_FORECAST_VERIFY_GENERAL": {"pool_miners": 32, "leaderboard_scored": 24, "top5": [
+      {"rank": 1, "miner_slug": "zk-wxobs", "score": 0.8066},
+      {"rank": 2, "miner_slug": "weather-verify-openmeteo", "score": 0.755},
+      {"rank": 3, "miner_slug": "weather-record", "score": 0.7258},
+      {"rank": 4, "miner_slug": "counterproof-weather-verify", "score": 0.5579},
+      {"rank": 5, "miner_slug": "pinpoint-weather", "score": 0.4728}
+    ]}
+  },
+  "coverage_context": {
+    "canonical_intents": 136,
+    "intents_with_miners": 136,
+    "pool_size_distribution": {"10-29": 105, "30+": 31},
+    "note": "Every canonical intent already carries at least 10 registered miners; competition is on scored quality, not pool absence. Per the organizer guidance, existing providers are not a reason to avoid an intent — independent competition is encouraged."
+  }
+}

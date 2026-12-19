@@ -1,0 +1,221 @@
+version: '1'
+kind: miner
+id: 914031
+slug: nightshift-forecast
+protocol: generic
+name: Nightshift Forecast Verify (Open-Meteo observations)
+description: '"Yesterday''s forecast called for 12 mm of rain in Lisbon — did it verify?" The checkable half
+  is what stations actually measured. This specialist returns the MEASURED daily values (max/min temperature,
+  precipitation total, WMO-dominant condition) for a resolved location and date, from Open-Meteo''s
+  recent-observations window (last 7 days) or its historical archive (older dates), keyless. The scored
+  fields are temp_max_c, temp_min_c and precipitation_mm with the location and date resolved; when the caller
+  supplies the claimed numbers (claimed_temp_max_c, claimed_temp_min_c, claimed_precipitation_mm) the
+  verification verdicts are computed against documented tolerances (±1.0 °C on temperature; precipitation
+  within max(5 mm, 50 %) of the claim). It never invents an observation — a date outside the archive window
+  or a failed read says so. Complements nightshift-weather (current temperature) without duplicating it.'
+base_url: https://nightshift-telegraph.vercel.app
+docs:
+  website: https://nightshift-telegraph.vercel.app
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-forecast
+endpoints:
+- path: /api/miner/forecast
+  external_path: /api/miner/forecast
+  method: GET
+  description: 'WEATHER_FORECAST_VERIFY_GENERAL: what was actually measured at a place on a date, to check a
+    forecast claim against. The scored numbers are at temp_max_c, temp_min_c and precipitation_mm with
+    location and date resolved and condition in plain language; when claimed values ride the request the
+    verification booleans (temp_max_verified, temp_min_verified, precipitation_verified) are computed against
+    documented tolerances. verdict distinguishes ok, no_observation_for_date, place_not_identified,
+    date_not_identified and upstream_error.'
+  intents:
+  - WEATHER_FORECAST_VERIFY_GENERAL
+  params:
+    query:
+      required:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. WEATHER_FORECAST_VERIFY_GENERAL:
+          measured weather values for a place and date. temp_max_c, temp_min_c and precipitation_mm carry the
+          station-measured numbers; verification booleans appear when claimed values are supplied. verdict
+          distinguishes ok, no_observation_for_date, place_not_identified, date_not_identified and
+          upstream_error.'
+      optional:
+      - name: location
+        type: string
+        intents:
+        - '*'
+        description: Place or city name, for example "Lisbon". Also accepts the alias place.
+      - name: date
+        type: string
+        intents:
+        - '*'
+        description: The date to verify, YYYY-MM-DD; "yesterday" and "today" are also understood.
+      - name: claimed_temp_max_c
+        type: string
+        intents:
+        - '*'
+        description: Claimed daily maximum temperature in Celsius to verify against the measured value.
+      - name: claimed_temp_min_c
+        type: string
+        intents:
+        - '*'
+        description: Claimed daily minimum temperature in Celsius to verify against the measured value.
+      - name: claimed_precipitation_mm
+        type: string
+        intents:
+        - '*'
+        description: Claimed precipitation total in mm to verify against the measured value.
+input_schema:
+  type: object
+  required:
+  - query
+  properties:
+    query:
+      type: string
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
+        it needs from it.
+    location:
+      type: string
+      description: Place or city name.
+    date:
+      type: string
+      description: Date to verify, YYYY-MM-DD (yesterday/today understood).
+    claimed_temp_max_c:
+      type: string
+      description: Claimed daily max temperature in Celsius.
+    claimed_temp_min_c:
+      type: string
+      description: Claimed daily min temperature in Celsius.
+    claimed_precipitation_mm:
+      type: string
+      description: Claimed precipitation total in mm.
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: verdict
+    reason_field: reason
+  supported_intents:
+  - WEATHER_FORECAST_VERIFY_GENERAL
+output_schema:
+  type: object
+  required:
+  - verdict
+  - confidence
+  - reason
+  - source
+  properties:
+    available:
+      description: True only when a station measurement was read.
+      type:
+      - boolean
+      - 'null'
+    verdict:
+      description: ok | no_observation_for_date | place_not_identified | date_not_identified | upstream_error
+      type:
+      - string
+      - 'null'
+    location:
+      description: Resolved place, as city, region, country.
+      type:
+      - string
+      - 'null'
+    date:
+      description: The verified date, YYYY-MM-DD.
+      type:
+      - string
+      - 'null'
+    latitude:
+      description: Latitude of the resolved point.
+      type:
+      - number
+      - 'null'
+    longitude:
+      description: Longitude of the resolved point.
+      type:
+      - number
+      - 'null'
+    temp_max_c:
+      description: 'SCORED FIELD: measured daily maximum temperature in degrees Celsius.'
+      type:
+      - number
+      - 'null'
+    temp_min_c:
+      description: 'SCORED FIELD: measured daily minimum temperature in degrees Celsius.'
+      type:
+      - number
+      - 'null'
+    precipitation_mm:
+      description: 'SCORED FIELD: measured daily precipitation total in mm.'
+      type:
+      - number
+      - 'null'
+    condition:
+      description: WMO-dominant daily condition in plain language.
+      type:
+      - string
+      - 'null'
+    observed:
+      description: True when station measurements exist for the date.
+      type:
+      - boolean
+      - 'null'
+    claimed_temp_max_c:
+      description: Caller-supplied claimed max temperature, echoed.
+      type:
+      - number
+      - 'null'
+    claimed_temp_min_c:
+      description: Caller-supplied claimed min temperature, echoed.
+      type:
+      - number
+      - 'null'
+    claimed_precipitation_mm:
+      description: Caller-supplied claimed precipitation, echoed.
+      type:
+      - number
+      - 'null'
+    temp_max_verified:
+      description: True when |claimed - measured| <= 1.0 °C; null when no claim or no measurement.
+      type:
+      - boolean
+      - 'null'
+    temp_min_verified:
+      description: True when |claimed - measured| <= 1.0 °C; null when no claim or no measurement.
+      type:
+      - boolean
+      - 'null'
+    precipitation_verified:
+      description: True when |claimed - measured| <= max(5 mm, 50 % of claim); null when no claim or no
+        measurement.
+      type:
+      - boolean
+      - 'null'
+    data_source:
+      description: Which Open-Meteo window supplied the measurement (recent observations or archive).
+      type:
+      - string
+      - 'null'
+    answer:
+      description: One-sentence natural-language answer.
+      type:
+      - string
+      - 'null'
+limitations:
+- code: MAX_PARAM_VALUE
+  message: The verbatim question; over 300 characters is rejected.
+  param: query
+  property: length
+  operator: lte
+  value_num: 300
+- code: RATE_LIMIT
+  message: Keep under the stated requests per second per client; the resolver caches at the edge.
+  property: rate
+  operator: lte
+  value_num: 8
+  window_seconds: 1
+cache_ttl_sec: 600
+rate_limit_per_sec: 8
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
