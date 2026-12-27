@@ -1,0 +1,191 @@
+version: '1'
+kind: miner
+id: 914033
+slug: nightshift-registry
+protocol: generic
+name: Nightshift Corporate Registry (SEC EDGAR, Wikidata)
+description: >-
+  Corporate registry lookup for a company name, answered live from two keyless public sources: SEC
+  EDGAR's company-tickers file (every SEC registrant with CIK and ticker, read with the
+  contact-declaring User-Agent EDGAR's access policy requires) and, when EDGAR has nothing, Wikidata's
+  entity search - the public knowledge graph carries registry-style facts for companies worldwide,
+  always labelled as a knowledge graph rather than an official registry. registry_match, registry_id,
+  jurisdiction, status and registry_url carry the facts; matches lists up to five candidates so a
+  near-name never silently wins. No record found is answered no_registry_match - an absent record is a
+  finding, not an error; a failed read is upstream_error and no incorporation is ever guessed.
+base_url: https://nightshift-telegraph.vercel.app
+docs:
+  website: https://nightshift-telegraph.vercel.app
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-registry
+endpoints:
+- path: /api/miner/registry
+  external_path: /api/miner/registry
+  method: GET
+  description: >-
+    CORPORATE_REGISTRY_LOOKUP_GENERAL: registry facts for one company name, read live. registry_match
+    and registry_id carry the canonical signals; entity_name, jurisdiction, status and registry_url
+    keep the registry-side facts; the source (SEC EDGAR vs Wikidata) is always stated.
+  intents:
+  - CORPORATE_REGISTRY_LOOKUP_GENERAL
+  params:
+    query:
+      required:
+      - name: name
+        type: string
+        intents:
+        - '*'
+        description: >-
+          The company name to look up (a name in a longer question - quoted spans or "is X registered"
+          - is recovered from it). Read from SEC EDGAR, then the Wikidata knowledge graph.
+      optional:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question, kept verbatim; a company name in it is recovered from it.'
+input_schema:
+  type: object
+  required:
+  - name
+  properties:
+    name:
+      type: string
+      description: 'The company name to look up.'
+    query:
+      type: string
+      description: 'The full question, kept verbatim.'
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: registry_match
+    reason_field: reason
+  supported_intents:
+  - CORPORATE_REGISTRY_LOOKUP_GENERAL
+output_schema:
+  type: object
+  required:
+  - verdict
+  - registry_match
+  - matches
+  - matches_count
+  - registry_id
+  - summary
+  - source
+  - as_of
+  properties:
+    available:
+      description: True only when a live upstream read succeeded.
+      type:
+      - boolean
+      - 'null'
+    verified:
+      description: True when the registry facts come from a successful read.
+      type:
+      - boolean
+      - 'null'
+    verdict:
+      description: 'found | no_registry_match | registry_not_identified | upstream_error'
+      type:
+      - string
+      - 'null'
+    query_name:
+      description: 'The company name the read ran against.'
+      type:
+      - string
+      - 'null'
+    registry_match:
+      description: 'SCORED FIELD: true when a registry record was found for the name.'
+      type:
+      - boolean
+      - 'null'
+    matches:
+      description: 'Up to five candidate records: name, registry, registry_id, jurisdiction, status, incorporated, url.'
+      type:
+      - array
+      - 'null'
+    matches_count:
+      description: 'Number of candidate records returned.'
+      type:
+      - number
+      - 'null'
+    entity_name:
+      description: 'The top candidate''s registered name.'
+      type:
+      - string
+      - 'null'
+    registry_source:
+      description: 'Which source produced the record (SEC EDGAR, or the Wikidata knowledge graph).'
+      type:
+      - string
+      - 'null'
+    registry_id:
+      description: 'SCORED FIELD: the registry identifier (CIK for SEC registrants; the Wikidata QID for knowledge-graph records).'
+      type:
+      - string
+      - 'null'
+    jurisdiction:
+      description: 'Jurisdiction when the source states one.'
+      type:
+      - string
+      - 'null'
+    status:
+      description: 'Registry status when the source states one.'
+      type:
+      - string
+      - 'null'
+    registry_url:
+      description: 'Link to the record at the source.'
+      type:
+      - string
+      - 'null'
+    source:
+      description: 'The upstream source the read came from.'
+      type:
+      - string
+      - 'null'
+    sources:
+      description: 'Names of the sources consulted.'
+      type:
+      - array
+    summary:
+      description: 'SCORED FIELD: one-sentence registry answer with the evidence behind it.'
+      type:
+      - string
+      - 'null'
+    answer:
+      description: 'One-sentence natural-language answer (same text as summary).'
+      type:
+      - string
+      - 'null'
+    as_of:
+      description: 'ISO timestamp of the answer.'
+      type:
+      - string
+      - 'null'
+    confidence:
+      description: 'Fleet-side confidence in the read, 0-1.'
+      type:
+      - number
+      - 'null'
+    reason:
+      description: 'Factual explanation citing the source.'
+      type:
+      - string
+      - 'null'
+limitations:
+- code: MAX_PARAM_VALUE
+  message: The company name to look up; over 200 characters is rejected.
+  param: name
+  property: length
+  operator: lte
+  value_num: 200
+- code: RATE_LIMIT
+  message: Keep under the stated requests per second per client.
+  property: rate
+  operator: lte
+  value_num: 2
+  window_seconds: 1
+cache_ttl_sec: 300
+rate_limit_per_sec: 2
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
