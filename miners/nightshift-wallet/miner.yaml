@@ -169,6 +169,24 @@ output_schema:
       type:
       - string
       - 'null'
+intent_mapping:
+  SANCTIONS_SCREENING_MATCH_GENERAL:
+    endpoint: /api/miner/wallet
+    input:
+      name:
+        from: name
+        how: Person, company, or wallet address to screen against OFAC SDN
+    output:
+      name:
+        path: name
+      matched:
+        path: matched
+      matches:
+        path: matches
+      lists:
+        path: lists
+      match_score:
+        path: match_score
 limitations:
 - code: MAX_PARAM_VALUE
   message: The name or question to screen; over 256 characters is rejected.
