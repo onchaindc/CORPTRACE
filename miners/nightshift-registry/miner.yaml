@@ -1,0 +1,118 @@
+version: '1'
+kind: miner
+id: 914033
+slug: nightshift-registry
+protocol: generic
+name: Nightshift Corporate Registry (SEC EDGAR, Wikidata)
+description: >-
+  Corporate registry lookup for a company name or identifier, answered from keyless public sources:
+  SEC EDGAR company filings (with a contact-declared User-Agent) and Wikidata as a fallback knowledge
+  graph. Returns candidate legal names, registry ids, jurisdiction and status when published. A miss is
+  unknown, never a clearance.
+base_url: https://nightshift-telegraph.vercel.app
+docs:
+  website: https://nightshift-telegraph.vercel.app
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-registry
+endpoints:
+- path: /api/miner/registry
+  external_path: /api/miner/registry
+  method: GET
+  description: >-
+    CORPORATE_REGISTRY_LOOKUP_GENERAL: registry candidates for a company name, read live at question
+    time. registry_match and matches carry the canonical signals.
+  intents:
+  - CORPORATE_REGISTRY_LOOKUP_GENERAL
+  params:
+    query:
+      required:
+      - name: name
+        type: string
+        intents:
+        - '*'
+        description: >-
+          Company name or registry identifier to look up.
+      optional:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question, kept verbatim.'
+      - name: company
+        type: string
+        intents:
+        - '*'
+        description: 'Company name (alias of name).'
+input_schema:
+  type: object
+  required:
+  - name
+  properties:
+    name:
+      type: string
+      description: Company name or registry identifier.
+    company:
+      type: string
+      description: Company name (alias of name).
+    query:
+      type: string
+      description: The full question, kept verbatim.
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: verdict
+    reason_field: reason
+  supported_intents:
+  - CORPORATE_REGISTRY_LOOKUP_GENERAL
+output_schema:
+  type: object
+  required:
+  - verdict
+  - registry_match
+  - summary
+  - source
+  - as_of
+  properties:
+    available:
+      type: [boolean, 'null']
+    verified:
+      type: [boolean, 'null']
+    verdict:
+      type: [string, 'null']
+    query_name:
+      type: [string, 'null']
+    registry_match:
+      type: [boolean, 'null']
+    matches:
+      type: [array]
+    source:
+      type: [string, 'null']
+    sources:
+      type: [array]
+    summary:
+      type: [string, 'null']
+    answer:
+      type: [string, 'null']
+    as_of:
+      type: [string, 'null']
+    confidence:
+      type: [number, 'null']
+    reason:
+      type: [string, 'null']
+intent_mapping:
+  CORPORATE_REGISTRY_LOOKUP_GENERAL:
+    endpoint: /api/miner/registry
+    input:
+      name:
+        from: company
+        how: Company name or registry identifier
+    output:
+      legal_name:
+        path: matches.0.name
+      registration_id:
+        path: matches.0.registry_id
+      jurisdiction:
+        path: matches.0.jurisdiction
+cache_ttl_sec: 300
+rate_limit_per_sec: 2
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
