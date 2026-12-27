@@ -50,10 +50,13 @@ input_schema:
   properties:
     cve:
       type: string
-      description: 'The CVE id to triage, e.g. CVE-2021-44228; an id embedded in a longer question is recovered from it.'
+      description: The CVE id to triage, e.g. CVE-2021-44228; an id embedded in a longer question is recovered from it.
+    cve_id:
+      type: string
+      description: CVE identifier (alias of cve).
     query:
       type: string
-      description: 'The full question, kept verbatim.'
+      description: The full question, kept verbatim.
 semantics:
   signal_mapping:
     confidence_field: epss_score
@@ -75,122 +78,120 @@ output_schema:
   - as_of
   properties:
     available:
-      description: True only when a live upstream read succeeded.
+      description: True when a live source answered.
       type:
       - boolean
       - 'null'
     verified:
-      description: True when the triage facts come from a successful read.
+      description: True when triage is grounded in a published record.
       type:
       - boolean
       - 'null'
     verdict:
-      description: 'triaged | cve_not_identified | unknown_cve | upstream_error'
+      description: triaged | unknown_cve | upstream_error
       type:
       - string
       - 'null'
     cve_id:
-      description: 'The triaged CVE id.'
+      description: The normalised CVE id.
       type:
       - string
       - 'null'
     triage:
-      description: 'SCORED FIELD: verdict tier - actively_exploited when KEV-listed, else the CVSS band (critical/high/medium/low), else unknown.'
+      description: 'SCORED FIELD: actively_exploited | critical | high | medium | low | none | unknown_cve | upstream_error'
       type:
       - string
       - 'null'
     severity:
-      description: 'SCORED FIELD: CVSS severity band as published (e.g. CRITICAL).'
+      description: CVSS severity band when published.
       type:
       - string
       - 'null'
     cvss_base_score:
-      description: 'SCORED FIELD: CVSS base score, 0-10.'
+      description: 'SCORED FIELD: CVSS v3.x base score 0-10 when published.'
       type:
       - number
       - 'null'
     cvss_vector:
-      description: 'The CVSS vector string.'
+      description: CVSS vector string when published.
       type:
       - string
       - 'null'
     epss_score:
-      description: 'SCORED FIELD: FIRST EPSS exploitation probability, 0-1.'
+      description: 'SCORED FIELD: FIRST EPSS probability 0-1 when published.'
       type:
       - number
       - 'null'
     epss_percentile:
-      description: 'FIRST EPSS percentile.'
+      description: EPSS percentile when published.
       type:
       - string
       - 'null'
     kev_listed:
-      description: 'SCORED FIELD: true when the CVE is on CISA''s Known Exploited Vulnerabilities list.'
+      description: 'SCORED FIELD: true when the CVE is on CISA KEV.'
       type:
       - boolean
       - 'null'
     kev_via:
-      description: 'Where the KEV fact came from: CISA KEV feed, or NVD''s mirrored CISA enrichment when the feed is unreachable.'
+      description: Source of the KEV signal (feed or NVD mirror).
       type:
       - string
       - 'null'
     kev_date_added:
-      description: 'KEV dateAdded.'
+      description: Date the CVE was added to KEV when known.
       type:
       - string
       - 'null'
     kev_due_date:
-      description: 'KEV federal remediation due date.'
+      description: KEV due date when known.
       type:
       - string
       - 'null'
     known_ransomware:
-      description: 'KEV knownRansomwareCampaignUse, when stated.'
+      description: KEV known ransomware use flag when published.
       type:
       - string
       - 'null'
     affected_count:
-      description: 'Affected product/version records.'
+      description: Count of affected product strings when published.
       type:
       - number
       - 'null'
     affected_products:
-      description: 'Affected vendor/product pairs (up to twelve).'
+      description: Sample of affected product identifiers.
       type:
       - array
-      - 'null'
     patch_refs:
-      description: 'Patch-tagged reference URLs (up to five).'
+      description: Patch or advisory references when published.
       type:
       - array
-      - 'null'
     references_count:
-      description: 'Total references in the record.'
+      description: Count of references when published.
       type:
       - number
       - 'null'
     published:
-      description: 'CVE published timestamp.'
+      description: CVE published date when known.
       type:
       - string
       - 'null'
     last_modified:
-      description: 'CVE last-modified timestamp.'
+      description: CVE last-modified date when known.
       type:
       - string
       - 'null'
     description:
-      description: 'The CVE''s English description.'
+      description: Short description from the primary source.
       type:
       - string
       - 'null'
     source:
-      description: 'The upstream source the read came from.'
+      description: Primary source name for this answer.
       type:
       - string
       - 'null'
     sources:
-      description: 'Names of the sources consulted.'
+      description: Names of the sources consulted.
       type:
       - array
     summary:
@@ -199,25 +200,36 @@ output_schema:
       - string
       - 'null'
     answer:
-      description: 'One-sentence natural-language answer (same text as summary).'
+      description: One-sentence natural-language answer (same text as summary).
       type:
       - string
       - 'null'
     as_of:
-      description: 'ISO timestamp of the answer.'
+      description: ISO timestamp of the answer.
       type:
       - string
       - 'null'
     confidence:
-      description: 'Fleet-side confidence in the read, 0-1.'
+      description: Fleet-side confidence in the read, 0-1.
       type:
       - number
       - 'null'
     reason:
-      description: 'Factual explanation citing the sources.'
+      description: Factual explanation citing the sources.
       type:
       - string
       - 'null'
+intent_mapping:
+  VULNERABILITY_TRIAGE_GENERAL:
+    endpoint: /api/miner/vulntriage
+    input:
+      cve:
+        from: cve_id
+        how: CVE id, form CVE-YYYY-NNNNN
+    output:
+      cvss_base_score:
+        path: cvss_base_score
+        unit: CVSS score (0-10)
 limitations:
 - code: MAX_PARAM_VALUE
   message: The CVE id to triage; over 64 characters is rejected.
