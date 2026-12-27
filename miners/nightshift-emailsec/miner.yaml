@@ -1,0 +1,110 @@
+version: '1'
+kind: miner
+id: 914034
+slug: nightshift-emailsec
+protocol: generic
+name: Nightshift Email Security (public DNS MX/SPF/DKIM/DMARC)
+description: >-
+  Email spoofing posture for a domain, read from public DNS (MX, SPF, DKIM selectors, DMARC). Keyless.
+  Reports whether the domain publishes mail-auth records and a coarse protected/unprotected label from
+  the published policy. Never a clearance that mail cannot be spoofed.
+base_url: https://nightshift-telegraph.vercel.app
+docs:
+  website: https://nightshift-telegraph.vercel.app
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-emailsec
+endpoints:
+- path: /api/miner/emailsec
+  external_path: /api/miner/emailsec
+  method: GET
+  description: >-
+    EMAIL_SECURITY_GENERAL: MX/SPF/DKIM/DMARC posture for one domain, read live from public DNS.
+  intents:
+  - EMAIL_SECURITY_GENERAL
+  params:
+    query:
+      required:
+      - name: domain
+        type: string
+        intents:
+        - '*'
+        description: >-
+          Email domain to check, e.g. gmail.com.
+      optional:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question, kept verbatim.'
+input_schema:
+  type: object
+  required:
+  - domain
+  properties:
+    domain:
+      type: string
+      description: Email domain to check, e.g. gmail.com.
+    query:
+      type: string
+      description: The full question, kept verbatim.
+semantics:
+  signal_mapping:
+    confidence_field: confidence
+    label_field: verdict
+    reason_field: reason
+  supported_intents:
+  - EMAIL_SECURITY_GENERAL
+output_schema:
+  type: object
+  required:
+  - verdict
+  - domain
+  - summary
+  - source
+  - as_of
+  properties:
+    available:
+      type: [boolean, 'null']
+    verified:
+      type: [boolean, 'null']
+    verdict:
+      type: [string, 'null']
+    domain:
+      type: [string, 'null']
+    registered:
+      type: [boolean, 'null']
+    mx_present:
+      type: [boolean, 'null']
+    spf_present:
+      type: [boolean, 'null']
+    dmarc_present:
+      type: [boolean, 'null']
+    dmarc_policy:
+      type: [string, 'null']
+    source:
+      type: [string, 'null']
+    sources:
+      type: [array]
+    summary:
+      type: [string, 'null']
+    answer:
+      type: [string, 'null']
+    as_of:
+      type: [string, 'null']
+    confidence:
+      type: [number, 'null']
+    reason:
+      type: [string, 'null']
+intent_mapping:
+  EMAIL_SECURITY_GENERAL:
+    endpoint: /api/miner/emailsec
+    input:
+      domain:
+        from: domain
+        how: Email domain, e.g. gmail.com
+    output:
+      lookup_ok:
+        path: registered
+cache_ttl_sec: 300
+rate_limit_per_sec: 2
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
