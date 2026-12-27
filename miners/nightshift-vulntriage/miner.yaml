@@ -1,0 +1,237 @@
+version: '1'
+kind: miner
+id: 914032
+slug: nightshift-vulntriage
+protocol: generic
+name: Nightshift CVE Triage (NVD, cvelistV5, KEV, EPSS)
+description: >-
+  Vulnerability triage for a CVE id, answered from four keyless public sources: NVD's 2.0 API (CVSS
+  score/vector/severity, description, affected CPE products, patch-tagged references, and its mirrored
+  CISA KEV enrichment), the CVE Program's own cvelistV5 records when NVD rate-limits, OSV.dev as the
+  last resolver, CISA's Known Exploited Vulnerabilities feed, and FIRST's EPSS exploitation
+  probability. The scored fields carry the facts (severity, cvss_base_score, cvss_vector, epss_score,
+  kev_listed, affected_products); triage is the verdict tier - actively_exploited when the CVE is on
+  the KEV list (that outranks the score band), else the CVSS band. An id no source publishes is
+  answered unknown_cve, never guessed; a failed read is upstream_error, never a clearance.
+base_url: https://nightshift-telegraph.vercel.app
+docs:
+  website: https://nightshift-telegraph.vercel.app
+  repository: https://github.com/onchaindc/CORPTRACE/tree/main/miners/nightshift-vulntriage
+endpoints:
+- path: /api/miner/vulntriage
+  external_path: /api/miner/vulntriage
+  method: GET
+  description: >-
+    VULNERABILITY_TRIAGE_GENERAL: severity, exploitation and scope facts for one CVE id, read live at
+    question time. triage, severity, cvss_base_score, epss_score and kev_listed carry the canonical
+    signals; a KEV listing is stated with its source (feed or NVD's mirrored enrichment).
+  intents:
+  - VULNERABILITY_TRIAGE_GENERAL
+  params:
+    query:
+      required:
+      - name: cve
+        type: string
+        intents:
+        - '*'
+        description: >-
+          The CVE id to triage, e.g. CVE-2021-44228 (an id embedded in a longer question is recovered
+          from it). Read from NVD 2.0, the cvelistV5 record, CISA KEV and FIRST EPSS.
+      optional:
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question, kept verbatim; a CVE id in it is recovered from it.'
+input_schema:
+  type: object
+  required:
+  - cve
+  properties:
+    cve:
+      type: string
+      description: 'The CVE id to triage, e.g. CVE-2021-44228; an id embedded in a longer question is recovered from it.'
+    query:
+      type: string
+      description: 'The full question, kept verbatim.'
+semantics:
+  signal_mapping:
+    confidence_field: epss_score
+    label_field: triage
+    reason_field: reason
+  supported_intents:
+  - VULNERABILITY_TRIAGE_GENERAL
+output_schema:
+  type: object
+  required:
+  - verdict
+  - triage
+  - severity
+  - cvss_base_score
+  - epss_score
+  - kev_listed
+  - summary
+  - source
+  - as_of
+  properties:
+    available:
+      description: True only when a live upstream read succeeded.
+      type:
+      - boolean
+      - 'null'
+    verified:
+      description: True when the triage facts come from a successful read.
+      type:
+      - boolean
+      - 'null'
+    verdict:
+      description: 'triaged | cve_not_identified | unknown_cve | upstream_error'
+      type:
+      - string
+      - 'null'
+    cve_id:
+      description: 'The triaged CVE id.'
+      type:
+      - string
+      - 'null'
+    triage:
+      description: 'SCORED FIELD: verdict tier - actively_exploited when KEV-listed, else the CVSS band (critical/high/medium/low), else unknown.'
+      type:
+      - string
+      - 'null'
+    severity:
+      description: 'SCORED FIELD: CVSS severity band as published (e.g. CRITICAL).'
+      type:
+      - string
+      - 'null'
+    cvss_base_score:
+      description: 'SCORED FIELD: CVSS base score, 0-10.'
+      type:
+      - number
+      - 'null'
+    cvss_vector:
+      description: 'The CVSS vector string.'
+      type:
+      - string
+      - 'null'
+    epss_score:
+      description: 'SCORED FIELD: FIRST EPSS exploitation probability, 0-1.'
+      type:
+      - number
+      - 'null'
+    epss_percentile:
+      description: 'FIRST EPSS percentile.'
+      type:
+      - string
+      - 'null'
+    kev_listed:
+      description: 'SCORED FIELD: true when the CVE is on CISA''s Known Exploited Vulnerabilities list.'
+      type:
+      - boolean
+      - 'null'
+    kev_via:
+      description: 'Where the KEV fact came from: CISA KEV feed, or NVD''s mirrored CISA enrichment when the feed is unreachable.'
+      type:
+      - string
+      - 'null'
+    kev_date_added:
+      description: 'KEV dateAdded.'
+      type:
+      - string
+      - 'null'
+    kev_due_date:
+      description: 'KEV federal remediation due date.'
+      type:
+      - string
+      - 'null'
+    known_ransomware:
+      description: 'KEV knownRansomwareCampaignUse, when stated.'
+      type:
+      - string
+      - 'null'
+    affected_count:
+      description: 'Affected product/version records.'
+      type:
+      - number
+      - 'null'
+    affected_products:
+      description: 'Affected vendor/product pairs (up to twelve).'
+      type:
+      - array
+      - 'null'
+    patch_refs:
+      description: 'Patch-tagged reference URLs (up to five).'
+      type:
+      - array
+      - 'null'
+    references_count:
+      description: 'Total references in the record.'
+      type:
+      - number
+      - 'null'
+    published:
+      description: 'CVE published timestamp.'
+      type:
+      - string
+      - 'null'
+    last_modified:
+      description: 'CVE last-modified timestamp.'
+      type:
+      - string
+      - 'null'
+    description:
+      description: 'The CVE''s English description.'
+      type:
+      - string
+      - 'null'
+    source:
+      description: 'The upstream source the read came from.'
+      type:
+      - string
+      - 'null'
+    sources:
+      description: 'Names of the sources consulted.'
+      type:
+      - array
+    summary:
+      description: 'SCORED FIELD: one-sentence triage with the evidence behind it.'
+      type:
+      - string
+      - 'null'
+    answer:
+      description: 'One-sentence natural-language answer (same text as summary).'
+      type:
+      - string
+      - 'null'
+    as_of:
+      description: 'ISO timestamp of the answer.'
+      type:
+      - string
+      - 'null'
+    confidence:
+      description: 'Fleet-side confidence in the read, 0-1.'
+      type:
+      - number
+      - 'null'
+    reason:
+      description: 'Factual explanation citing the sources.'
+      type:
+      - string
+      - 'null'
+limitations:
+- code: MAX_PARAM_VALUE
+  message: The CVE id to triage; over 64 characters is rejected.
+  param: cve
+  property: length
+  operator: lte
+  value_num: 64
+- code: RATE_LIMIT
+  message: Keep under the stated requests per second per client.
+  property: rate
+  operator: lte
+  value_num: 2
+  window_seconds: 1
+cache_ttl_sec: 300
+rate_limit_per_sec: 2
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
