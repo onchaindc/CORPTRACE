@@ -4,15 +4,10 @@ id: 914002
 slug: nightshift-cve
 protocol: generic
 name: Nightshift CVE Intelligence
-description: 'CVSS severity for any CVE identifier, read live from the NVD API 2.0 at question time (with
-  a retry, the CIRCL CVE mirror as a fallback when NVD throttles, and edge caching because published CVSS
-  records are stable) and returned as a shaped, sourced answer: base score, severity rating, CVSS vector,
-  publication date, the English description, the affected products parsed from NVD''s CPE configurations,
-  CWE weakness ids and NVD references, with the CVSS v2 score as a secondary fact. Unknown or
-  reserved ids are answered honestly as "not found in NVD" — never guessed. The endpoint takes the question
-  verbatim and recovers the CVE-YYYY-NNNN identifier from it.
-
-  '
+description: >-
+  CVSS severity for any CVE identifier, read live from the NVD API 2.0 at question time (with a retry,
+  the CIRCL CVE mirror as a fallback when NVD throttles, and edge caching because published CVSS records
+  are stable) and returned as a shaped, sourced answer. Accepts query, cve_id, or cve params.
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -21,14 +16,9 @@ endpoints:
 - path: /api/miner/cve
   external_path: /api/miner/cve
   method: GET
-  description: 'Vulnerability details for a CVE identifier: CVSS base score and severity (v3.1 preferred,
-    v3.0/v2 fallback), vector string, publication date and English description, read live from the NVD
-    API 2.0. For CVE_LOOKUP_CVSS questions send query set to the full question verbatim (for example "What
-    is the CVSS score of CVE-2021-44228?") or cve_id set to the bare identifier. The answer number is
-    at score (aliases base_score and cvss_score carry the same value); available is true only when a CVSS
-    metric exists, and verdict distinguishes known_cve, no_cvss_recorded and not_found_in_nvd.
-
-    '
+  description: >-
+    Vulnerability details for a CVE identifier. Send query (full question), cve_id, or cve (bare id or
+    text containing a CVE). Answer score at score/base_score/cvss_score.
   intents:
   - CVE_LOOKUP_CVSS
   params:
@@ -38,16 +28,18 @@ endpoints:
         type: string
         intents:
         - '*'
-        description: 'The full question in plain language, kept verbatim, for example "What is the CVSS
-          score of CVE-2021-44228?".
-
-          '
+        description: Full question in plain language, e.g. What is the CVSS score of CVE-2021-44228?
       optional:
       - name: cve_id
         type: string
         intents:
         - '*'
         description: CVE identifier such as CVE-2021-44228.
+      - name: cve
+        type: string
+        intents:
+        - '*'
+        description: CVE identifier or text containing one; alias of cve_id/query.
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -55,6 +47,20 @@ semantics:
     reason_field: reason
   supported_intents:
   - CVE_LOOKUP_CVSS
+intent_mapping:
+  CVE_LOOKUP_CVSS:
+    endpoint: /api/miner/cve
+    input:
+      query:
+        from: query
+        how: Full question containing a CVE id
+      cve_id:
+        from: cve_id
+        how: Bare CVE-YYYY-NNNN identifier
+    output:
+      cvss_base_score:
+        path: cvss_score
+        unit: CVSS score (0-10)
 output_schema:
   type: object
   required:
@@ -65,99 +71,37 @@ output_schema:
   properties:
     available:
       type: boolean
-      description: True only when a CVSS metric was read for the id.
     verdict:
       type: string
-      description: known_cve | no_cvss_recorded | not_found_in_nvd | no_cve_identified | upstream_error.
     id:
-      type:
-      - string
-      - 'null'
-      description: The canonical CVE id the answer is about.
+      type: [string, 'null']
     score:
-      type:
-      - number
-      - 'null'
-      description: CVSS base score (v3.1 primary, v3.0 fallback, v2 last resort).
+      type: [number, 'null']
     base_score:
-      type:
-      - number
-      - 'null'
-      description: Same value as score.
+      type: [number, 'null']
     cvss_score:
-      type:
-      - number
-      - 'null'
-      description: Same value as score.
+      type: [number, 'null']
     severity:
-      type:
-      - string
-      - 'null'
-      description: baseSeverity as recorded by NVD, e.g. CRITICAL, HIGH.
-    vector_string:
-      type:
-      - string
-      - 'null'
-      description: Full CVSS vector, e.g. CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H.
-    metric_source:
-      type:
-      - string
-      - 'null'
-      description: Which NVD metric version supplied the score.
-    score_v2:
-      type:
-      - number
-      - 'null'
-      description: The CVSS v2 base score when NVD carries one.
-    published:
-      type:
-      - string
-      - 'null'
-      description: NVD publication date, ISO.
-    description:
-      type:
-      - string
-      - 'null'
-      description: English CVE description from NVD.
-    last_modified:
-      type:
-      - string
-      - 'null'
-      description: NVD last-modified date, ISO.
-    affected_products:
-      type: array
-      description: Vendor-product pairs affected (parsed from NVD CPE configurations, deduped, up to 12).
-    cwe_ids:
-      type: array
-      description: CWE weakness ids recorded by NVD (up to 5).
-    references:
-      type: array
-      description: NVD reference URLs (up to 5).
+      type: [string, 'null']
     source:
       type: string
-      description: Always names the upstream (NVD API 2.0).
-    retrieved_at:
-      type: string
-      description: ISO timestamp of the upstream read.
     confidence:
       type: number
-      description: 0-1 signal confidence per the signal mapping.
     reason:
       type: string
-      description: One-line reason the answer is what it is.
+input_schema:
+  type: object
+  properties:
+    query:
+      type: string
+      description: Full question in plain language.
+    cve_id:
+      type: string
+      description: CVE identifier such as CVE-2021-44228.
+    cve:
+      type: string
+      description: CVE identifier or text containing a CVE id.
 rate_limit_per_sec: 10
 cache_ttl_sec: 300
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
-input_schema:
-  type: object
-  required:
-  - query
-  properties:
-    query:
-      type: string
-      description: The full question in plain language, kept verbatim, for example "What is the CVSS score
-        of CVE-2021-44228?".
-    cve_id:
-      type: string
-      description: CVE identifier such as CVE-2021-44228.
