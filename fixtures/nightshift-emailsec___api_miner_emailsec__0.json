@@ -1,19 +1,21 @@
 {
  "url": "https://nightshift-telegraph.vercel.app/api/miner/emailsec?domain=gmail.com.&record_type=MX",
  "status": 200,
- "at": "2026-12-28T12:47:00Z",
+ "at": "2026-12-28T13:15:55Z",
  "response": {
   "available": true,
   "verified": true,
   "domain": "gmail.com",
+  "record_type": "MX",
+  "lookup_ok": true,
   "registered": true,
   "mx_present": true,
   "mx_hosts": [
-   "alt3.gmail-smtp-in.l.google.com",
-   "gmail-smtp-in.l.google.com",
    "alt1.gmail-smtp-in.l.google.com",
+   "alt4.gmail-smtp-in.l.google.com",
+   "alt3.gmail-smtp-in.l.google.com",
    "alt2.gmail-smtp-in.l.google.com",
-   "alt4.gmail-smtp-in.l.google.com"
+   "gmail-smtp-in.l.google.com"
   ],
   "spf_present": true,
   "spf_record": "v=spf1 redirect=_spf.google.com",
@@ -25,12 +27,12 @@
   "spoofable": true,
   "label": "unprotected",
   "source": "Public DNS via system recursive resolvers (node:dns, keyless)",
-  "retrieved_at": "2026-12-28T12:46:53.543Z",
-  "as_of": "2026-12-28T12:46:53.543Z",
-  "summary": "Email-security posture of \"gmail.com\", read live from public DNS: MX \u2192 alt3.gmail-smtp-in.l.google.com, gmail-smtp-in.l.google.com, alt1.gmail-smtp-in.l.google.com; SPF present (all-qualifier absent); DMARC p=none; no DKIM selector found among the common names \u2014 spoofable posture.",
-  "answer": "Email-security posture of \"gmail.com\", read live from public DNS: MX \u2192 alt3.gmail-smtp-in.l.google.com, gmail-smtp-in.l.google.com, alt1.gmail-smtp-in.l.google.com; SPF present (all-qualifier absent); DMARC p=none; no DKIM selector found among the common names \u2014 spoofable posture.",
+  "retrieved_at": "2026-12-28T13:15:50.793Z",
+  "as_of": "2026-12-28T13:15:50.793Z",
+  "summary": "Email-security posture of \"gmail.com\", read live from public DNS: MX \u2192 alt1.gmail-smtp-in.l.google.com, alt4.gmail-smtp-in.l.google.com, alt3.gmail-smtp-in.l.google.com; SPF present (all-qualifier absent); DMARC p=none; no DKIM selector found among the common names \u2014 spoofable posture.",
+  "answer": "Email-security posture of \"gmail.com\", read live from public DNS: MX \u2192 alt1.gmail-smtp-in.l.google.com, alt4.gmail-smtp-in.l.google.com, alt3.gmail-smtp-in.l.google.com; SPF present (all-qualifier absent); DMARC p=none; no DKIM selector found among the common names \u2014 spoofable posture.",
   "verdict": "assessed",
   "confidence": 0.93,
-  "reason": "Email-security posture of \"gmail.com\", read live from public DNS: MX \u2192 alt3.gmail-smtp-in.l.google.com, gmail-smtp-in.l.google.com, alt1.gmail-smtp-in.l.google.com; SPF present (all-qualifier absent); DMARC p=none; no DKIM selector found among the common names \u2014 spoofable posture."
+  "reason": "Email-security posture of \"gmail.com\", read live from public DNS: MX \u2192 alt1.gmail-smtp-in.l.google.com, alt4.gmail-smtp-in.l.google.com, alt3.gmail-smtp-in.l.google.com; SPF present (all-qualifier absent); DMARC p=none; no DKIM selector found among the common names \u2014 spoofable posture."
  }
 }
