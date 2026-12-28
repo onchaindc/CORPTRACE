@@ -67,6 +67,21 @@ output_schema:
   - reason
   - source
   properties:
+    protocol_or_chain:
+      type:
+      - 'string'
+      - 'null'
+      description: 'SCORED FIELD: the protocol, pool or chain the value locked is for.'
+    chain_tvl_usd:
+      type:
+      - 'number'
+      - 'null'
+      description: "The protocol's value locked on the named chain only, when the answer gives it."
+    as_of:
+      type:
+      - 'string'
+      - 'null'
+      description: 'Timestamp of the reading.'
     available:
       description: True only when a live TVL was read.
       type:
@@ -120,6 +135,16 @@ output_schema:
       type:
       - string
       - 'null'
+intent_mapping:
+  TVL_LOOKUP_GENERAL:
+    endpoint: "/api/miner/tvl"
+    input:
+      protocol: { from: protocol }
+    output:
+      protocol_or_chain: { path: protocol_or_chain }
+      tvl_usd: { path: tvl_usd }
+      chain_tvl_usd: { path: chain_tvl_usd }
+      as_of: { path: as_of }
 limitations:
 - code: MAX_PARAM_VALUE
   message: The verbatim question; over 300 characters is rejected.

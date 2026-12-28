@@ -5,15 +5,9 @@ slug: nightshift-emailsec
 protocol: generic
 name: Nightshift Email Security (public DNS MX/SPF/DKIM/DMARC)
 description: >-
-  Email spoofing posture for a domain, read live from public DNS through the system recursive
-  resolvers (node:dns, keyless): MX hosts, the apex TXT SPF record with its all-mechanism qualifier
-  (-all/~all strict, +all/?all weak), the _dmarc record with its policy (reject/quarantine/none), and
-  DKIM presence across the common selector names. spoofable and the label (protected / partial /
-  unprotected / no_mail_records) carry the verdict; each fact is a scored field of its own. "Protected"
-  gates on the published policies alone - DMARC reject with a strict SPF qualifier is spoof-resistant
-  on its own, and a DKIM miss among the probed selectors is never evidence of absence. A name with no
-  NS at all is answered domain_not_resolving; nothing is guessed from a failed read - that is
-  upstream_error.
+  Email spoofing posture for a domain, read from public DNS (MX, SPF, DKIM selectors, DMARC). Keyless.
+  Reports whether the domain publishes mail-auth records and a coarse protected/unprotected label from
+  the published policy. Never a clearance that mail cannot be spoofed.
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -23,9 +17,7 @@ endpoints:
   external_path: /api/miner/emailsec
   method: GET
   description: >-
-    EMAIL_SECURITY_GENERAL: the domain's published mail-security posture, read live from public DNS.
-    spoofable and label carry the canonical signals; mx_present, spf_record, spf_all_qualifier,
-    dmarc_policy and dkim_selectors_found keep each fact.
+    EMAIL_SECURITY_GENERAL: MX/SPF/DKIM/DMARC posture for one domain, read live from public DNS.
   intents:
   - EMAIL_SECURITY_GENERAL
   params:
@@ -36,19 +28,18 @@ endpoints:
         intents:
         - '*'
         description: >-
-          The domain to assess (an email address's domain or a domain in a longer question is
-          recovered from it). MX, SPF, DMARC and common-selector DKIM read live from public DNS.
+          Email domain to check, e.g. gmail.com.
       optional:
-      - name: email
-        type: string
-        intents:
-        - '*'
-        description: 'An email address; its domain after the @ is assessed.'
       - name: query
         type: string
         intents:
         - '*'
-        description: 'The full question, kept verbatim; a domain in it is recovered from it.'
+        description: 'The full question, kept verbatim.'
+      - name: record_type
+        type: string
+        intents:
+        - '*'
+        description: "DNS record type to look up, e.g. MX or TXT (EMAIL_SECURITY_GENERAL's request builder sends it)"
 input_schema:
   type: object
   required:
@@ -56,17 +47,14 @@ input_schema:
   properties:
     domain:
       type: string
-      description: 'The domain to assess.'
-    email:
-      type: string
-      description: 'An email address; its domain is assessed.'
+      description: Email domain to check, e.g. gmail.com.
     query:
       type: string
-      description: 'The full question, kept verbatim.'
+      description: The full question, kept verbatim.
 semantics:
   signal_mapping:
     confidence_field: confidence
-    label_field: label
+    label_field: verdict
     reason_field: reason
   supported_intents:
   - EMAIL_SECURITY_GENERAL
@@ -74,141 +62,61 @@ output_schema:
   type: object
   required:
   - verdict
-  - label
-  - spoofable
-  - mx_present
-  - dmarc_policy
+  - domain
   - summary
   - source
   - as_of
   properties:
+    record_type:
+      type:
+      - 'string'
+      - 'null'
+      description: 'SCORED FIELD: the DNS record type the request asked to look up.'
+    lookup_ok:
+      type:
+      - 'boolean'
+      - 'null'
+      description: 'SCORED FIELD: true when the requested DNS lookup answered NOERROR; any other DNS status is false.'
     available:
-      description: True only when the DNS reads succeeded.
-      type:
-      - boolean
-      - 'null'
+      type: [boolean, 'null']
     verified:
-      description: True when the posture facts come from successful reads.
-      type:
-      - boolean
-      - 'null'
+      type: [boolean, 'null']
     verdict:
-      description: 'assessed | domain_not_identified | domain_not_resolving | upstream_error'
-      type:
-      - string
-      - 'null'
+      type: [string, 'null']
     domain:
-      description: 'The assessed domain.'
-      type:
-      - string
-      - 'null'
+      type: [string, 'null']
     registered:
-      description: 'True when the domain has NS records.'
-      type:
-      - boolean
-      - 'null'
+      type: [boolean, 'null']
     mx_present:
-      description: 'SCORED FIELD: true when MX records exist.'
-      type:
-      - boolean
-      - 'null'
-    mx_hosts:
-      description: 'The MX hosts, in DNS order.'
-      type:
-      - array
-      - 'null'
+      type: [boolean, 'null']
     spf_present:
-      description: 'True when an apex TXT record starts with v=spf1.'
-      type:
-      - boolean
-      - 'null'
-    spf_record:
-      description: 'The SPF record, verbatim.'
-      type:
-      - string
-      - 'null'
-    spf_all_qualifier:
-      description: 'SCORED FIELD: the all-mechanism qualifier - -all (hardfail), ~all (softfail), +all (allow-any), ?all (neutral); null when absent.'
-      type:
-      - string
-      - 'null'
+      type: [boolean, 'null']
     dmarc_present:
-      description: 'True when a _dmarc TXT record starts with v=DMARC1.'
-      type:
-      - boolean
-      - 'null'
+      type: [boolean, 'null']
     dmarc_policy:
-      description: 'SCORED FIELD: the DMARC p= value - reject, quarantine, or none.'
-      type:
-      - string
-      - 'null'
-    dmarc_record:
-      description: 'The DMARC record, verbatim.'
-      type:
-      - string
-      - 'null'
-    dkim_selectors_found:
-      description: 'Common selector names where a v=DKIM1 record was found (absence among them is not proof of no DKIM).'
-      type:
-      - array
-      - 'null'
-    spoofable:
-      description: 'SCORED FIELD: true when the published policies allow sender spoofing (missing/weak SPF, missing DMARC, or p=none).'
-      type:
-      - boolean
-      - 'null'
-    label:
-      description: 'SCORED FIELD: protected (DMARC reject + strict SPF), partial, unprotected, or no_mail_records.'
-      type:
-      - string
-      - 'null'
+      type: [string, 'null']
     source:
-      description: 'The upstream source the read came from.'
-      type:
-      - string
-      - 'null'
+      type: [string, 'null']
     sources:
-      description: 'Names of the sources consulted.'
-      type:
-      - array
+      type: [array]
     summary:
-      description: 'SCORED FIELD: one-sentence posture with the evidence behind it.'
-      type:
-      - string
-      - 'null'
+      type: [string, 'null']
     answer:
-      description: 'One-sentence natural-language answer (same text as summary).'
-      type:
-      - string
-      - 'null'
+      type: [string, 'null']
     as_of:
-      description: 'ISO timestamp of the answer.'
-      type:
-      - string
-      - 'null'
+      type: [string, 'null']
     confidence:
-      description: 'Fleet-side confidence in the read, 0-1.'
-      type:
-      - number
-      - 'null'
+      type: [number, 'null']
     reason:
-      description: 'Factual explanation citing the DNS reads.'
-      type:
-      - string
-      - 'null'
-limitations:
-- code: MAX_PARAM_VALUE
-  message: The domain to assess; over 253 characters is rejected.
-  param: domain
-  property: length
-  operator: lte
-  value_num: 253
-- code: RATE_LIMIT
-  message: Keep under the stated requests per second per client.
-  property: rate
-  operator: lte
-  value_num: 2
-  window_seconds: 1
+      type: [string, 'null']
+intent_mapping:
+  EMAIL_SECURITY_GENERAL:
+    endpoint: "/api/miner/emailsec"
+    input:
+      domain: { from: domain }
+      record_type: { from: record_type }
+    output:
+      lookup_ok: { path: lookup_ok }
 cache_ttl_sec: 300
 rate_limit_per_sec: 2
 circuit_threshold: 5

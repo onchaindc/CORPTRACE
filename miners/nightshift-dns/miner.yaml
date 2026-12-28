@@ -39,6 +39,16 @@ endpoints:
         intents:
         - '*'
         description: Domain name, for example "gmail.com".
+      - name: name
+        type: string
+        intents:
+        - '*'
+        description: "Domain name to look up (alias of domain; the intent's request builder sends name)"
+      - name: record_type
+        type: string
+        intents:
+        - '*'
+        description: 'DNS record type to look up, e.g. MX or TXT'
 input_schema:
   type: object
   required:
@@ -66,6 +76,16 @@ output_schema:
   - reason
   - source
   properties:
+    has_record:
+      type:
+      - 'boolean'
+      - 'null'
+      description: 'SCORED FIELD: true when the domain carries at least one record of the requested type.'
+    record_type:
+      type:
+      - 'string'
+      - 'null'
+      description: 'The DNS record type the request asked to check.'
     available:
       description: True when at least one record type resolved.
       type:
@@ -120,6 +140,14 @@ output_schema:
       type:
       - string
       - 'null'
+intent_mapping:
+  DNS_RECORD_LOOKUP_GENERAL:
+    endpoint: "/api/miner/dns"
+    input:
+      name: { from: name }
+      record_type: { from: record_type }
+    output:
+      has_record: { path: has_record }
 limitations:
 - code: MAX_PARAM_VALUE
   message: The verbatim question; over 300 characters is rejected.

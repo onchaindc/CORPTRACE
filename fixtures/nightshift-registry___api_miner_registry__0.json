@@ -1,0 +1,31 @@
+{
+ "url": "https://nightshift-telegraph.vercel.app/api/miner/registry?jurisdiction=United",
+ "status": 200,
+ "at": "2026-12-28T12:47:00Z",
+ "response": {
+  "available": false,
+  "verified": false,
+  "query_name": null,
+  "registry_match": null,
+  "matches": null,
+  "matches_count": null,
+  "entity_name": null,
+  "registry_source": null,
+  "registry_id": null,
+  "jurisdiction": null,
+  "status": null,
+  "registry_url": null,
+  "sources": [
+   "SEC EDGAR company tickers (keyless, contact-declared UA)",
+   "Wikidata entity search (keyless knowledge graph)"
+  ],
+  "source": "SEC EDGAR + Wikidata, keyless, read live",
+  "retrieved_at": "2026-12-28T12:46:52.998Z",
+  "as_of": null,
+  "summary": "No company name in the request \u2014 nothing is looked up or guessed.",
+  "answer": "No company name in the request \u2014 nothing is looked up or guessed.",
+  "verdict": "registry_not_identified",
+  "confidence": 0.01,
+  "reason": "No company name in the request \u2014 nothing is looked up or guessed."
+ }
+}

@@ -48,6 +48,21 @@ endpoints:
         intents:
         - '*'
         description: Quote currency code, for example "EUR".
+      - name: from_currency
+        type: string
+        intents:
+        - '*'
+        description: "Currency code to convert from, e.g. USD (the intent's request builder sends it)"
+      - name: to_currency
+        type: string
+        intents:
+        - '*'
+        description: "Currency code to convert into, e.g. EUR (the intent's request builder sends it)"
+      - name: amount
+        type: number
+        intents:
+        - '*'
+        description: 'Amount to convert, in the source currency (default 1)'
 input_schema:
   type: object
   required:
@@ -138,6 +153,15 @@ output_schema:
       type:
       - string
       - 'null'
+intent_mapping:
+  CURRENCY_EXCHANGE_CONVERT:
+    endpoint: "/api/miner/fxconvert"
+    input:
+      from_currency: { from: from_currency }
+      to_currency: { from: to_currency }
+      amount: { from: amount }
+    output:
+      converted_amount: { path: converted_amount }
 limitations:
 - code: MAX_PARAM_VALUE
   message: The verbatim question; over 300 characters is rejected.

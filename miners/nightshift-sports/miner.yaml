@@ -60,6 +60,11 @@ endpoints:
         intents:
         - '*'
         description: Game date as YYYYMMDD or YYYY-MM-DD, for example "20261129".
+      - name: game
+        type: string
+        intents:
+        - '*'
+        description: "Teams or fixture, e.g. Lakers vs Celtics (the intent's request builder sends game)"
 input_schema:
   type: object
   required:
@@ -164,6 +169,18 @@ output_schema:
       type:
       - string
       - 'null'
+intent_mapping:
+  SPORTS_SCORE_GENERAL:
+    endpoint: "/api/miner/sports"
+    input:
+      game: { from: game }
+    output:
+      home_team: { path: home_team }
+      away_team: { path: away_team }
+      home_score: { path: home_score }
+      away_score: { path: away_score }
+      status: { path: status }
+      date: { path: date }
 limitations:
 - code: MAX_PARAM_VALUE
   message: The verbatim question; over 300 characters is rejected.

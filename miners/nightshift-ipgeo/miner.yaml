@@ -147,6 +147,18 @@ output_schema:
       type:
       - string
       - 'null'
+intent_mapping:
+  IP_GEOLOCATION_GENERAL:
+    endpoint: "/api/miner/ipgeo"
+    input:
+      ip: { from: ip }
+    output:
+      ip: { path: ip }
+      country: { path: country }
+      city: { path: city }
+      latitude: { path: latitude }
+      longitude: { path: longitude }
+      isp: { path: isp }
 limitations:
 - code: MAX_PARAM_VALUE
   message: The verbatim question; over 300 characters is rejected.

@@ -30,6 +30,11 @@ endpoints:
         intents:
         - '*'
         description: 'Validator index, BLS pubkey (0x + 96 hex) or eth1 withdrawal address (0x + 40 hex).'
+      - name: validator_index
+        type: integer
+        intents:
+        - '*'
+        description: "Ethereum beacon-chain validator index (the intent's request builder sends it)"
 input_schema:
   type: object
   required:
@@ -56,6 +61,11 @@ output_schema:
   - reason
   - source
   properties:
+    effective_balance_gwei:
+      type:
+      - 'number'
+      - 'null'
+      description: 'SCORED FIELD: effective balance in gwei (1 ETH = 1e9 gwei).'
     available:
       description: True when chain state was read.
       type:
@@ -116,6 +126,13 @@ output_schema:
       type:
       - string
       - 'null'
+intent_mapping:
+  VALIDATOR_PERFORMANCE_VERIFY_GENERAL:
+    endpoint: "/api/miner/validator"
+    input:
+      validator_index: { from: validator_index }
+    output:
+      effective_balance: { path: effective_balance_gwei }
 limitations:
 - code: MAX_PARAM_VALUE
   message: The verbatim question; over 300 characters is rejected.

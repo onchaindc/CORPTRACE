@@ -25,6 +25,12 @@ endpoints:
         intents:
         - '*'
         description: 'The research question in plain language, kept verbatim. RESEARCH_QUERY_GENERAL: a researched, citation-backed answer from Tencent Hunyuan with every cited URL fetched live; citations[] lists url/domain/claim/verified/http_status and coverage_ratio says how many check out. verdict distinguishes ok, query_not_identified, model_unavailable and upstream_error.'
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: "The research question (alias of query; the intent's request builder sends question)"
 input_schema:
   type: object
   required:
@@ -49,6 +55,20 @@ output_schema:
   - reason
   - source
   properties:
+    source_count:
+      type:
+      - 'number'
+      - 'null'
+      description: 'SCORED FIELD: number of cited sources.'
+    sources:
+      type:
+      - 'array'
+      description: 'SCORED FIELD: the cited source URLs.'
+    brief:
+      type:
+      - 'string'
+      - 'null'
+      description: 'SCORED FIELD: one-line summary of the answer.'
     available:
       description: True when an answer was produced.
       type:
@@ -103,6 +123,25 @@ output_schema:
       type:
       - number
       - 'null'
+intent_mapping:
+  RESEARCH_QUERY_GENERAL:
+    endpoint: "/api/miner/research"
+    input:
+      question: { from: question }
+    output:
+      answer: { path: answer }
+      source_count: { path: source_count }
+      sources: { path: sources }
+      brief: { path: brief }
+  RESEARCH_SYNTHESIS_GENERAL:
+    endpoint: "/api/miner/research"
+    input:
+      question: { from: question }
+    output:
+      answer: { path: answer }
+      source_count: { path: source_count }
+      sources: { path: sources }
+      brief: { path: brief }
 limitations:
 - code: RATE_LIMIT
   message: Keep under the stated requests per second per client; each answer runs a model call plus citation fetches.
