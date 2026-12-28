@@ -53,6 +53,11 @@ endpoints:
         intents:
         - '*'
         description: 'The full question, kept verbatim; used when entity is absent.'
+      - name: period
+        type: string
+        intents:
+        - '*'
+        description: "Time window to cover, e.g. last 30 days (the intent's request builder sends period)"
 input_schema:
   type: object
   required:
@@ -200,6 +205,17 @@ output_schema:
       type:
       - string
       - 'null'
+intent_mapping:
+  REGULATORY_FILING_MONITOR_GENERAL:
+    endpoint: "/api/miner/filing"
+    input:
+      entity: { from: entity }
+      period: { from: period }
+    output:
+      entity: { path: entity }
+      filing_count: { path: filing_count }
+      filings: { path: filings }
+      urls: { path: urls }
 limitations:
 - code: MAX_PARAM_VALUE
   message: The entity, question or form filter; over 300 characters is rejected.

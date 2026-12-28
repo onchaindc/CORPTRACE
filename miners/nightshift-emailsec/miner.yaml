@@ -35,6 +35,11 @@ endpoints:
         intents:
         - '*'
         description: 'The full question, kept verbatim.'
+      - name: record_type
+        type: string
+        intents:
+        - '*'
+        description: "DNS record type to look up, e.g. MX or TXT (EMAIL_SECURITY_GENERAL's request builder sends it)"
 input_schema:
   type: object
   required:
@@ -62,6 +67,16 @@ output_schema:
   - source
   - as_of
   properties:
+    record_type:
+      type:
+      - 'string'
+      - 'null'
+      description: 'SCORED FIELD: the DNS record type the request asked to look up.'
+    lookup_ok:
+      type:
+      - 'boolean'
+      - 'null'
+      description: 'SCORED FIELD: true when the requested DNS lookup answered NOERROR; any other DNS status is false.'
     available:
       type: [boolean, 'null']
     verified:
@@ -96,14 +111,12 @@ output_schema:
       type: [string, 'null']
 intent_mapping:
   EMAIL_SECURITY_GENERAL:
-    endpoint: /api/miner/emailsec
+    endpoint: "/api/miner/emailsec"
     input:
-      domain:
-        from: domain
-        how: Email domain, e.g. gmail.com
+      domain: { from: domain }
+      record_type: { from: record_type }
     output:
-      lookup_ok:
-        path: registered
+      lookup_ok: { path: lookup_ok }
 cache_ttl_sec: 300
 rate_limit_per_sec: 2
 circuit_threshold: 5

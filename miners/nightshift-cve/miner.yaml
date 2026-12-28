@@ -161,3 +161,10 @@ input_schema:
     cve_id:
       type: string
       description: CVE identifier such as CVE-2021-44228.
+intent_mapping:
+  CVE_LOOKUP_CVSS:
+    endpoint: "/api/miner/cve"
+    input:
+      cve_id: { from: cve_id }
+    output:
+      cvss_score: { path: cvss_score }

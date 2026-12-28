@@ -42,6 +42,11 @@ endpoints:
         intents:
         - '*'
         description: 'Company name (alias of name).'
+      - name: jurisdiction
+        type: string
+        intents:
+        - '*'
+        description: 'Country or jurisdiction of registration, e.g. United States or US (SEC)'
 input_schema:
   type: object
   required:
@@ -72,6 +77,36 @@ output_schema:
   - source
   - as_of
   properties:
+    legal_name:
+      type:
+      - 'string'
+      - 'null'
+      description: 'SCORED FIELD: registered legal name of the matched company.'
+    registration_id:
+      type:
+      - 'string'
+      - 'null'
+      description: 'SCORED FIELD: registry identifier (CIK for SEC registrants, Q-id for Wikidata).'
+    active:
+      type:
+      - 'boolean'
+      - 'null'
+      description: 'SCORED FIELD: whether the company is active / in good standing, derived from the live record read.'
+    registered_address:
+      type:
+      - 'string'
+      - 'null'
+      description: 'Registered address when published (currently null — an honest gap, never guessed).'
+    requested_jurisdiction:
+      type:
+      - 'string'
+      - 'null'
+      description: 'The jurisdiction the request named.'
+    active_basis:
+      type:
+      - 'string'
+      - 'null'
+      description: 'The recorded basis for the active status.'
     available:
       type: [boolean, 'null']
     verified:
@@ -100,18 +135,17 @@ output_schema:
       type: [string, 'null']
 intent_mapping:
   CORPORATE_REGISTRY_LOOKUP_GENERAL:
-    endpoint: /api/miner/registry
+    endpoint: "/api/miner/registry"
     input:
-      name:
-        from: company
-        how: Company name or registry identifier
+      company: { from: company }
+      jurisdiction: { from: jurisdiction }
     output:
-      legal_name:
-        path: matches.0.name
-      registration_id:
-        path: matches.0.registry_id
-      jurisdiction:
-        path: matches.0.jurisdiction
+      legal_name: { path: legal_name }
+      registration_id: { path: registration_id }
+      active: { path: active }
+      jurisdiction: { path: jurisdiction }
+      registered_address: { path: registered_address }
+      incorporated: { path: incorporated }
 cache_ttl_sec: 300
 rate_limit_per_sec: 2
 circuit_threshold: 5

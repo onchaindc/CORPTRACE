@@ -48,6 +48,11 @@ endpoints:
         intents:
         - '*'
         description: TLS port, default 443.
+      - name: host
+        type: string
+        intents:
+        - '*'
+        description: "Hostname to verify (alias of domain; the intent's request builder sends host)"
 input_schema:
   type: object
   required:
@@ -161,6 +166,13 @@ output_schema:
       type:
       - string
       - 'null'
+intent_mapping:
+  SSL_VERIFICATION_CERT:
+    endpoint: "/api/miner/ssl"
+    input:
+      host: { from: host }
+    output:
+      certificate_valid: { path: certificate_valid }
 limitations:
 - code: MAX_PARAM_VALUE
   message: The verbatim question; over 300 characters is rejected.
