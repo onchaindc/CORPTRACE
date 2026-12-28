@@ -1,31 +1,56 @@
 {
- "url": "https://nightshift-telegraph.vercel.app/api/miner/registry?jurisdiction=United",
+ "url": "https://nightshift-telegraph.vercel.app/api/miner/registry?name=Apple.&company=Apple.&jurisdiction=US",
  "status": 200,
- "at": "2026-12-28T12:47:00Z",
+ "at": "2026-12-28T13:16:50Z",
  "response": {
-  "available": false,
-  "verified": false,
-  "query_name": null,
-  "registry_match": null,
-  "matches": null,
-  "matches_count": null,
-  "entity_name": null,
-  "registry_source": null,
-  "registry_id": null,
-  "jurisdiction": null,
+  "available": true,
+  "verified": true,
+  "query_name": "Apple.",
+  "registry_match": true,
+  "matches": [
+   {
+    "name": "Apple Inc.",
+    "registry": "SEC EDGAR",
+    "registry_id": "0000320193",
+    "jurisdiction": "US (SEC registrant)",
+    "status": null,
+    "incorporated": null,
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320193"
+   },
+   {
+    "name": "Apple Hospitality REIT, Inc.",
+    "registry": "SEC EDGAR",
+    "registry_id": "0001418121",
+    "jurisdiction": "US (SEC registrant)",
+    "status": null,
+    "incorporated": null,
+    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001418121"
+   }
+  ],
+  "matches_count": 2,
+  "entity_name": "Apple Inc.",
+  "registry_source": "SEC EDGAR",
+  "registry_id": "0000320193",
+  "jurisdiction": "US (SEC registrant)",
   "status": null,
-  "registry_url": null,
+  "registry_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320193",
+  "legal_name": "Apple Inc.",
+  "registration_id": "0000320193",
+  "requested_jurisdiction": "US",
+  "active": true,
+  "active_basis": "SEC registrant present in EDGAR's live company-tickers file \u2014 an active reporting company",
+  "registered_address": null,
   "sources": [
    "SEC EDGAR company tickers (keyless, contact-declared UA)",
    "Wikidata entity search (keyless knowledge graph)"
   ],
-  "source": "SEC EDGAR + Wikidata, keyless, read live",
-  "retrieved_at": "2026-12-28T12:46:52.998Z",
-  "as_of": null,
-  "summary": "No company name in the request \u2014 nothing is looked up or guessed.",
-  "answer": "No company name in the request \u2014 nothing is looked up or guessed.",
-  "verdict": "registry_not_identified",
-  "confidence": 0.01,
-  "reason": "No company name in the request \u2014 nothing is looked up or guessed."
+  "source": "SEC EDGAR company tickers (keyless)",
+  "retrieved_at": "2026-12-28T13:16:47.301Z",
+  "as_of": "2026-12-28T13:16:47.301Z",
+  "summary": "\"Apple Inc.\" found via SEC EDGAR, registry id 0000320193 (US (SEC registrant)) \u2014 active (read live). 1 further candidate in matches.",
+  "answer": "\"Apple Inc.\" found via SEC EDGAR, registry id 0000320193 (US (SEC registrant)) \u2014 active (read live). 1 further candidate in matches.",
+  "verdict": "found",
+  "confidence": 0.92,
+  "reason": "\"Apple Inc.\" found via SEC EDGAR, registry id 0000320193 (US (SEC registrant)) \u2014 active (read live). 1 further candidate in matches."
  }
 }

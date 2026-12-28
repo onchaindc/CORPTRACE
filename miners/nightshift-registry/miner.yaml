@@ -30,7 +30,7 @@ endpoints:
         intents:
         - '*'
         description: >-
-          Company name or registry identifier to look up.
+          Company name or registry identifier to look up, e.g. Apple.
       optional:
       - name: query
         type: string
@@ -41,12 +41,12 @@ endpoints:
         type: string
         intents:
         - '*'
-        description: 'Company name (alias of name).'
+        description: 'Company name (alias of name), e.g. Apple.'
       - name: jurisdiction
         type: string
         intents:
         - '*'
-        description: 'Country or jurisdiction of registration, e.g. United States or US (SEC)'
+        description: 'Country or jurisdiction of registration, e.g. US'
 input_schema:
   type: object
   required:

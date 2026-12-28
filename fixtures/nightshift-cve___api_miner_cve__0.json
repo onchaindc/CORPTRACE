@@ -1,7 +1,7 @@
 {
  "url": "https://nightshift-telegraph.vercel.app/api/miner/cve?query=What+is+the+CVSS+score+of+CVE-2021-44228%3F&cve_id=CVE-2021-44228",
  "status": 200,
- "at": "2026-12-28T12:47:00Z",
+ "at": "2026-12-28T13:15:55Z",
  "response": {
   "available": true,
   "id": "CVE-2021-44228",
@@ -60,7 +60,7 @@
   "elapsed_ms": null,
   "answer": "The CVSS v3 base score of CVE-2021-44228 is 10 (CRITICAL). NVD also carries: 10 (Secondary, 134c704f-9b21-4f2e-91b3-4a467353bcc0). It affects siemens 6bk1602-0aa12-0tp0_firmware, siemens 6bk1602-0aa22-0tp0_firmware, siemens 6bk1602-0aa32-0tp0_firmware, siemens 6bk1602-0aa42-0tp0_firmware, siemens 6bk1602-0aa52-0tp0_firmware, apache log4j. Summary: Apache Log4j2 2.0-beta9 through 2.15.0 (excluding security releases 2.12.2, 2.12.3, and 2.3.1) JNDI features used in configuration, log messages, and parameters do not protect against attacker controlled LDAP and other J",
   "source": "NVD API 2.0 (services.nvd.nist.gov)",
-  "retrieved_at": "2026-12-28T12:46:54.111Z",
+  "retrieved_at": "2026-12-28T13:15:51.177Z",
   "verdict": "known_cve",
   "alternative_metrics": [
    {

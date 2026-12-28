@@ -1,16 +1,16 @@
 {
  "url": "https://nightshift-telegraph.vercel.app/api/miner/tvl?query=What+is+the+TVL+of+Aave%3F&protocol=Aave",
  "status": 200,
- "at": "2026-12-28T12:47:00Z",
+ "at": "2026-12-28T13:15:55Z",
  "response": {
   "available": true,
   "protocol": "Aave V3",
   "protocol_or_chain": "Aave V3",
   "slug": "aave-v3",
-  "tvl_usd": 12744714470.11203,
-  "tvl": 12744714470.11203,
-  "total_value_locked_usd": 12744714470.11203,
-  "total_tvl_usd": 12744714470.11203,
+  "tvl_usd": 12710682342.043709,
+  "tvl": 12710682342.043709,
+  "total_value_locked_usd": 12710682342.043709,
+  "total_tvl_usd": 12710682342.043709,
   "category": "Lending",
   "chains": [
    "Ethereum",
@@ -27,11 +27,11 @@
    "Mantle"
   ],
   "source": "DefiLlama (api.llama.fi/tvl + lite catalog, keyless)",
-  "retrieved_at": "2026-12-28T12:46:54.744Z",
-  "as_of": "2026-12-28T12:46:54.744Z",
-  "answer": "Aave V3 currently holds $12,744,714,470 in total value locked (Lending), per DefiLlama.",
+  "retrieved_at": "2026-12-28T13:15:51.884Z",
+  "as_of": "2026-12-28T13:15:51.884Z",
+  "answer": "Aave V3 currently holds $12,710,682,342 in total value locked (Lending), per DefiLlama.",
   "verdict": "ok",
   "confidence": 0.96,
-  "reason": "TVL $12,744,714,470 read live from api.llama.fi/tvl/aave-v3."
+  "reason": "TVL $12,710,682,342 read live from api.llama.fi/tvl/aave-v3."
  }
 }
