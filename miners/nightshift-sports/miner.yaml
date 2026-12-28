@@ -28,7 +28,6 @@ endpoints:
     upstream_error.'
   intents:
   - SPORTS_SCORE_GENERAL
-  - GAME_RESULT_GENERAL
   params:
     query:
       required:
@@ -90,7 +89,6 @@ semantics:
     reason_field: reason
   supported_intents:
   - SPORTS_SCORE_GENERAL
-  - GAME_RESULT_GENERAL
 output_schema:
   type: object
   required:
