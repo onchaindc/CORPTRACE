@@ -132,3 +132,16 @@ cache_ttl_sec: 60
 rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+
+intent_mapping:
+  WEATHER_CHECK_TEMPERATURE:
+    endpoint: /api/miner/weather
+    input:
+      location:
+        from: location
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      temperature_c:
+        path: temperature_c

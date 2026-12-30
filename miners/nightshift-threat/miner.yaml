@@ -97,7 +97,7 @@ output_schema:
       - boolean
       - 'null'
     riot:
-      description: 'GreyNoise RIOT: known-benign infrastructure.'
+      description: GreyNoise RIOT: known-benign infrastructure.
       type:
       - boolean
       - 'null'
@@ -154,3 +154,22 @@ cache_ttl_sec: 300
 rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+
+intent_mapping:
+  THREAT_INTELLIGENCE_INDICATOR:
+    endpoint: /api/miner/threat
+    input:
+      indicator:
+        from: indicator
+      ip:
+        from: indicator
+        how: The IP address, when the indicator is an IP.
+      domain:
+        from: indicator
+        how: The domain, when the indicator is a domain.
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      malicious:
+        path: malicious

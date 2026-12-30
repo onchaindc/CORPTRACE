@@ -171,3 +171,25 @@ cache_ttl_sec: 3600
 rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+
+intent_mapping:
+  SANCTIONS_SCREENING_MATCH_GENERAL:
+    endpoint: /api/miner/wallet
+    input:
+      name:
+        from: name
+        how: Person, company, or wallet address to screen against OFAC SDN
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      name:
+        path: name
+      matched:
+        path: matched
+      matches:
+        path: matches
+      lists:
+        path: lists
+      match_score:
+        path: match_score
