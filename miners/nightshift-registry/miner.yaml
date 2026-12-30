@@ -4,11 +4,7 @@ id: 914033
 slug: nightshift-registry
 protocol: generic
 name: Nightshift Corporate Registry (SEC EDGAR, Wikidata)
-description: >-
-  Corporate registry lookup for a company name or identifier, answered from keyless public sources:
-  SEC EDGAR company filings (with a contact-declared User-Agent) and Wikidata as a fallback knowledge
-  graph. Returns candidate legal names, registry ids, jurisdiction and status when published. A miss is
-  unknown, never a clearance.
+description: 'Corporate registry lookup for a company name or identifier, answered from keyless public sources: SEC EDGAR company filings (with a contact-declared User-Agent) and Wikidata as a fallback knowledge graph. Returns candidate legal names, registry ids, jurisdiction and status when published. A miss is unknown, never a clearance.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -17,40 +13,34 @@ endpoints:
 - path: /api/miner/registry
   external_path: /api/miner/registry
   method: GET
-  description: >-
-    CORPORATE_REGISTRY_LOOKUP_GENERAL: registry candidates for a company name, read live at question
-    time. registry_match and matches carry the canonical signals.
+  description: 'CORPORATE_REGISTRY_LOOKUP_GENERAL: registry candidates for a company name, read live at question time. registry_match and matches carry the canonical signals.'
   intents:
   - CORPORATE_REGISTRY_LOOKUP_GENERAL
   params:
     query:
-      required:
-      - name: name
-        type: string
-        intents:
-        - '*'
-        description: >-
-          Company name or registry identifier to look up, e.g. Apple.
       optional:
       - name: query
         type: string
         intents:
         - '*'
-        description: 'The full question, kept verbatim.'
+        description: The full question, kept verbatim.
       - name: company
         type: string
         intents:
         - '*'
-        description: 'Company name (alias of name), e.g. Apple.'
+        description: Company name (alias of name), e.g. Apple.
       - name: jurisdiction
         type: string
         intents:
         - '*'
-        description: 'Country or jurisdiction of registration, e.g. US'
+        description: Country or jurisdiction of registration, e.g. US
+      - name: name
+        type: string
+        intents:
+        - '*'
+        description: Company name or registry identifier to look up, e.g. Apple.
 input_schema:
   type: object
-  required:
-  - name
   properties:
     name:
       type: string
@@ -61,6 +51,8 @@ input_schema:
     query:
       type: string
       description: The full question, kept verbatim.
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -79,73 +71,105 @@ output_schema:
   properties:
     legal_name:
       type:
-      - 'string'
+      - string
       - 'null'
       description: 'SCORED FIELD: registered legal name of the matched company.'
     registration_id:
       type:
-      - 'string'
+      - string
       - 'null'
       description: 'SCORED FIELD: registry identifier (CIK for SEC registrants, Q-id for Wikidata).'
     active:
       type:
-      - 'boolean'
+      - boolean
       - 'null'
       description: 'SCORED FIELD: whether the company is active / in good standing, derived from the live record read.'
     registered_address:
       type:
-      - 'string'
+      - string
       - 'null'
-      description: 'Registered address when published (currently null — an honest gap, never guessed).'
+      description: Registered address when published (currently null — an honest gap, never guessed).
     requested_jurisdiction:
       type:
-      - 'string'
+      - string
       - 'null'
-      description: 'The jurisdiction the request named.'
+      description: The jurisdiction the request named.
     active_basis:
       type:
-      - 'string'
+      - string
       - 'null'
-      description: 'The recorded basis for the active status.'
+      description: The recorded basis for the active status.
     available:
-      type: [boolean, 'null']
+      type:
+      - boolean
+      - 'null'
     verified:
-      type: [boolean, 'null']
+      type:
+      - boolean
+      - 'null'
     verdict:
-      type: [string, 'null']
+      type:
+      - string
+      - 'null'
     query_name:
-      type: [string, 'null']
+      type:
+      - string
+      - 'null'
     registry_match:
-      type: [boolean, 'null']
+      type:
+      - boolean
+      - 'null'
     matches:
-      type: [array]
+      type:
+      - array
     source:
-      type: [string, 'null']
+      type:
+      - string
+      - 'null'
     sources:
-      type: [array]
+      type:
+      - array
     summary:
-      type: [string, 'null']
+      type:
+      - string
+      - 'null'
     answer:
-      type: [string, 'null']
+      type:
+      - string
+      - 'null'
     as_of:
-      type: [string, 'null']
+      type:
+      - string
+      - 'null'
     confidence:
-      type: [number, 'null']
+      type:
+      - number
+      - 'null'
     reason:
-      type: [string, 'null']
+      type:
+      - string
+      - 'null'
 intent_mapping:
   CORPORATE_REGISTRY_LOOKUP_GENERAL:
-    endpoint: "/api/miner/registry"
+    endpoint: /api/miner/registry
     input:
-      company: { from: company }
-      jurisdiction: { from: jurisdiction }
+      company:
+        from: company
+      jurisdiction:
+        from: jurisdiction
     output:
-      legal_name: { path: legal_name }
-      registration_id: { path: registration_id }
-      active: { path: active }
-      jurisdiction: { path: jurisdiction }
-      registered_address: { path: registered_address }
-      incorporated: { path: incorporated }
+      legal_name:
+        path: legal_name
+      registration_id:
+        path: registration_id
+      active:
+        path: active
+      jurisdiction:
+        path: jurisdiction
+      registered_address:
+        path: registered_address
+      incorporated:
+        path: incorporated
 cache_ttl_sec: 300
 rate_limit_per_sec: 2
 circuit_threshold: 5

@@ -4,10 +4,7 @@ id: 914011
 slug: nightshift-grammar
 protocol: generic
 name: Nightshift Grammar & Spell Check (LanguageTool)
-description: 'Grammar and spelling correction from LanguageTool''s public API — a real rule-based engine,
-  not an LLM guess: every issue carries its rule category, a human message and concrete replacement(s),
-  and corrected_text applies each non-overlapping first suggestion. The scored fields are has_errors (boolean)
-  and error_count (number), with the full issues array beside them. Supports 30+ languages.'
+description: 'Grammar and spelling correction from LanguageTool''s public API — a real rule-based engine, not an LLM guess: every issue carries its rule category, a human message and concrete replacement(s), and corrected_text applies each non-overlapping first suggestion. The scored fields are has_errors (boolean) and error_count (number), with the full issues array beside them. Supports 30+ languages.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -16,24 +13,11 @@ endpoints:
 - path: /api/miner/grammar
   external_path: /api/miner/grammar
   method: GET
-  description: 'GRAMMAR_SPELL_CHECK_GENERAL: check a sentence for grammar and spelling errors, for example
-    "Check this sentence: I has went to the store.". has_errors is the scored boolean, error_count/issue_count/issues_found
-    the scored number, corrected_text the corrected sentence, and issues[] lists every rule hit with message
-    and suggestion. verdict distinguishes ok, text_not_provided and upstream_error.'
+  description: 'GRAMMAR_SPELL_CHECK_GENERAL: check a sentence for grammar and spelling errors, for example "Check this sentence: I has went to the store.". has_errors is the scored boolean, error_count/issue_count/issues_found the scored number, corrected_text the corrected sentence, and issues[] lists every rule hit with message and suggestion. verdict distinguishes ok, text_not_provided and upstream_error.'
   intents:
   - GRAMMAR_SPELL_CHECK_GENERAL
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The full question in plain language, kept verbatim. GRAMMAR_SPELL_CHECK_GENERAL:
-          check a sentence for grammar and spelling errors, for example "Check this sentence: I has went
-          to the store.". has_errors is the scored boolean, error_count/issue_count/issues_found the scored
-          number, corrected_text the corrected sentence, and issues[] lists every rule hit with message
-          and suggestion. verdict distinguishes ok, text_not_provided and upstream_error.'
       optional:
       - name: text
         type: string
@@ -45,21 +29,25 @@ endpoints:
         intents:
         - '*'
         description: BCP-47 code, for example "en-US" (default en-US).
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. GRAMMAR_SPELL_CHECK_GENERAL: check a sentence for grammar and spelling errors, for example "Check this sentence: I has went to the store.". has_errors is the scored boolean, error_count/issue_count/issues_found the scored number, corrected_text the corrected sentence, and issues[] lists every rule hit with message and suggestion. verdict distinguishes ok, text_not_provided and upstream_error.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
-      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
-        it needs from it.
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter it needs from it.
     text:
       type: string
       description: The sentence to check.
     language:
       type: string
       description: BCP-47 code, for example "en-US" (default en-US).
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence

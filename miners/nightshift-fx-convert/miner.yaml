@@ -4,11 +4,7 @@ id: 914005
 slug: nightshift-fx-convert
 protocol: generic
 name: Nightshift FX Convert (Frankfurter ECB)
-description: 'Amount-preserving currency conversion (CURRENCY_EXCHANGE_CONVERT) from the ECB-referenced
-  Frankfurter service, read live at question time: "convert 100 USD to EUR" returns the exact converted
-  amount in the scored field converted_amount (mirrored under result and converted_value), plus the mid-market
-  rate used and the inverse rate. Unsupported currencies or malformed amounts are answered honestly as
-  not convertible, never guessed.'
+description: 'Amount-preserving currency conversion (CURRENCY_EXCHANGE_CONVERT) from the ECB-referenced Frankfurter service, read live at question time: "convert 100 USD to EUR" returns the exact converted amount in the scored field converted_amount (mirrored under result and converted_value), plus the mid-market rate used and the inverse rate. Unsupported currencies or malformed amounts are answered honestly as not convertible, never guessed.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -17,26 +13,11 @@ endpoints:
 - path: /api/miner/fxconvert
   external_path: /api/miner/fxconvert
   method: GET
-  description: 'CURRENCY_EXCHANGE_CONVERT: convert an amount between two fiat currencies, for example
-    "Convert 100 USD to EUR". The converted number is at converted_amount (result/converted_value carry
-    the same value); rate holds the mid-market rate used (quote per base) and inverse_rate its reciprocal;
-    available is true only when the conversion succeeded; verdict distinguishes converted, unsupported_currency,
-    no_pairs_identified and upstream_error.'
+  description: 'CURRENCY_EXCHANGE_CONVERT: convert an amount between two fiat currencies, for example "Convert 100 USD to EUR". The converted number is at converted_amount (result/converted_value carry the same value); rate holds the mid-market rate used (quote per base) and inverse_rate its reciprocal; available is true only when the conversion succeeded; verdict distinguishes converted, unsupported_currency, no_pairs_identified and upstream_error.'
   intents:
   - CURRENCY_EXCHANGE_CONVERT
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The full question in plain language, kept verbatim. CURRENCY_EXCHANGE_CONVERT: convert
-          an amount between two fiat currencies, for example "Convert 100 USD to EUR". The converted number
-          is at converted_amount (result/converted_value carry the same value); rate holds the mid-market
-          rate used (quote per base) and inverse_rate its reciprocal; available is true only when the
-          conversion succeeded; verdict distinguishes converted, unsupported_currency, no_pairs_identified
-          and upstream_error.'
       optional:
       - name: base
         type: string
@@ -52,32 +33,36 @@ endpoints:
         type: string
         intents:
         - '*'
-        description: "Currency code to convert from, e.g. USD (the intent's request builder sends it)"
+        description: Currency code to convert from, e.g. USD (the intent's request builder sends it)
       - name: to_currency
         type: string
         intents:
         - '*'
-        description: "Currency code to convert into, e.g. EUR (the intent's request builder sends it)"
+        description: Currency code to convert into, e.g. EUR (the intent's request builder sends it)
       - name: amount
         type: number
         intents:
         - '*'
-        description: 'Amount to convert, in the source currency (default 1)'
+        description: Amount to convert, in the source currency (default 1)
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. CURRENCY_EXCHANGE_CONVERT: convert an amount between two fiat currencies, for example "Convert 100 USD to EUR". The converted number is at converted_amount (result/converted_value carry the same value); rate holds the mid-market rate used (quote per base) and inverse_rate its reciprocal; available is true only when the conversion succeeded; verdict distinguishes converted, unsupported_currency, no_pairs_identified and upstream_error.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
-      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
-        it needs from it.
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter it needs from it.
     base:
       type: string
       description: Base currency code, for example "USD".
     symbols:
       type: string
       description: Quote currency code, for example "EUR".
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -155,13 +140,17 @@ output_schema:
       - 'null'
 intent_mapping:
   CURRENCY_EXCHANGE_CONVERT:
-    endpoint: "/api/miner/fxconvert"
+    endpoint: /api/miner/fxconvert
     input:
-      from_currency: { from: from_currency }
-      to_currency: { from: to_currency }
-      amount: { from: amount }
+      from_currency:
+        from: from_currency
+      to_currency:
+        from: to_currency
+      amount:
+        from: amount
     output:
-      converted_amount: { path: converted_amount }
+      converted_amount:
+        path: converted_amount
 limitations:
 - code: MAX_PARAM_VALUE
   message: The verbatim question; over 300 characters is rejected.

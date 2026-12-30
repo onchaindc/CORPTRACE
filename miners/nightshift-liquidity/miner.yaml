@@ -4,12 +4,7 @@ id: 914030
 slug: nightshift-liquidity
 protocol: generic
 name: Nightshift Liquidity (DexScreener + GeckoTerminal)
-description: 'DEX pool liquidity — how much USD liquidity a pool, pair or token currently holds — read live
-  from the two keyless DEX data aggregators: DexScreener''s search first (it accepts a pool address, a token
-  address or a free-text pair name), GeckoTerminal''s pool endpoint second when a raw pool address and a
-  known network are both named. The scored field is liquidity_usd, mirrored under reserve_usd and liquidity,
-  with the pool address, chain, dex, pair label, price and 24h volume attached. A pool that cannot be
-  resolved is pool_not_identified or pool_not_found — never a guessed figure.'
+description: 'DEX pool liquidity — how much USD liquidity a pool, pair or token currently holds — read live from the two keyless DEX data aggregators: DexScreener''s search first (it accepts a pool address, a token address or a free-text pair name), GeckoTerminal''s pool endpoint second when a raw pool address and a known network are both named. The scored field is liquidity_usd, mirrored under reserve_usd and liquidity, with the pool address, chain, dex, pair label, price and 24h volume attached. A pool that cannot be resolved is pool_not_identified or pool_not_found — never a guessed figure.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -18,50 +13,41 @@ endpoints:
 - path: /api/miner/liquidity
   external_path: /api/miner/liquidity
   method: GET
-  description: 'LIQUIDITY_DEPTH_VERIFY_GENERAL: how much liquidity is in a pool. The answer number in USD is
-    at liquidity_usd (reserve_usd and liquidity carry the same value), with pool_address, chain, dex,
-    pair_label, price_usd and volume_24h_usd attached. verdict distinguishes ok, pool_not_identified,
-    pool_not_found and upstream_error.'
+  description: 'LIQUIDITY_DEPTH_VERIFY_GENERAL: how much liquidity is in a pool. The answer number in USD is at liquidity_usd (reserve_usd and liquidity carry the same value), with pool_address, chain, dex, pair_label, price_usd and volume_24h_usd attached. verdict distinguishes ok, pool_not_identified, pool_not_found and upstream_error.'
   intents:
   - LIQUIDITY_DEPTH_VERIFY_GENERAL
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The full question in plain language, kept verbatim. LIQUIDITY_DEPTH_VERIFY_GENERAL:
-          pool liquidity in USD. The scored number is at liquidity_usd; pool_address, chain and dex identify
-          the pool. verdict distinguishes ok, pool_not_identified, pool_not_found and upstream_error.'
       optional:
       - name: pool
         type: string
         intents:
         - '*'
-        description: Pool address, pair address or token address; wins over free text. Aliases are
-          pair, address and token.
+        description: Pool address, pair address or token address; wins over free text. Aliases are pair, address and token.
       - name: chain
         type: string
         intents:
         - '*'
-        description: Chain or network hint, for example "base", "ethereum", "solana". Also accepts the
-          alias network.
+        description: Chain or network hint, for example "base", "ethereum", "solana". Also accepts the alias network.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. LIQUIDITY_DEPTH_VERIFY_GENERAL: pool liquidity in USD. The scored number is at liquidity_usd; pool_address, chain and dex identify the pool. verdict distinguishes ok, pool_not_identified, pool_not_found and upstream_error.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
-      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
-        it needs from it.
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter it needs from it.
     pool:
       type: string
       description: Pool, pair or token address (EVM 0x… or Solana base58).
     chain:
       type: string
       description: Chain or network hint.
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence

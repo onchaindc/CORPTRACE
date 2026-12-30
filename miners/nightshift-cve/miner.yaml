@@ -4,13 +4,7 @@ id: 914002
 slug: nightshift-cve
 protocol: generic
 name: Nightshift CVE Intelligence
-description: 'CVSS severity for any CVE identifier, read live from the NVD API 2.0 at question time (with
-  a retry, the CIRCL CVE mirror as a fallback when NVD throttles, and edge caching because published CVSS
-  records are stable) and returned as a shaped, sourced answer: base score, severity rating, CVSS vector,
-  publication date, the English description, the affected products parsed from NVD''s CPE configurations,
-  CWE weakness ids and NVD references, with the CVSS v2 score as a secondary fact. Unknown or
-  reserved ids are answered honestly as "not found in NVD" — never guessed. The endpoint takes the question
-  verbatim and recovers the CVE-YYYY-NNNN identifier from it.
+description: 'CVSS severity for any CVE identifier, read live from the NVD API 2.0 at question time (with a retry, the CIRCL CVE mirror as a fallback when NVD throttles, and edge caching because published CVSS records are stable) and returned as a shaped, sourced answer: base score, severity rating, CVSS vector, publication date, the English description, the affected products parsed from NVD''s CPE configurations, CWE weakness ids and NVD references, with the CVSS v2 score as a secondary fact. Unknown or reserved ids are answered honestly as "not found in NVD" — never guessed. The endpoint takes the question verbatim and recovers the CVE-YYYY-NNNN identifier from it.
 
   '
 base_url: https://nightshift-telegraph.vercel.app
@@ -21,33 +15,26 @@ endpoints:
 - path: /api/miner/cve
   external_path: /api/miner/cve
   method: GET
-  description: 'Vulnerability details for a CVE identifier: CVSS base score and severity (v3.1 preferred,
-    v3.0/v2 fallback), vector string, publication date and English description, read live from the NVD
-    API 2.0. For CVE_LOOKUP_CVSS questions send query set to the full question verbatim (for example "What
-    is the CVSS score of CVE-2021-44228?") or cve_id set to the bare identifier. The answer number is
-    at score (aliases base_score and cvss_score carry the same value); available is true only when a CVSS
-    metric exists, and verdict distinguishes known_cve, no_cvss_recorded and not_found_in_nvd.
+  description: 'Vulnerability details for a CVE identifier: CVSS base score and severity (v3.1 preferred, v3.0/v2 fallback), vector string, publication date and English description, read live from the NVD API 2.0. For CVE_LOOKUP_CVSS questions send query set to the full question verbatim (for example "What is the CVSS score of CVE-2021-44228?") or cve_id set to the bare identifier. The answer number is at score (aliases base_score and cvss_score carry the same value); available is true only when a CVSS metric exists, and verdict distinguishes known_cve, no_cvss_recorded and not_found_in_nvd.
 
     '
   intents:
   - CVE_LOOKUP_CVSS
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The full question in plain language, kept verbatim, for example "What is the CVSS
-          score of CVE-2021-44228?".
-
-          '
       optional:
       - name: cve_id
         type: string
         intents:
         - '*'
         description: CVE identifier such as CVE-2021-44228.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim, for example "What is the CVSS score of CVE-2021-44228?".
+
+          '
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -151,20 +138,21 @@ circuit_threshold: 5
 circuit_cooldown_seconds: 30
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
-      description: The full question in plain language, kept verbatim, for example "What is the CVSS score
-        of CVE-2021-44228?".
+      description: The full question in plain language, kept verbatim, for example "What is the CVSS score of CVE-2021-44228?".
     cve_id:
       type: string
       description: CVE identifier such as CVE-2021-44228.
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 intent_mapping:
   CVE_LOOKUP_CVSS:
-    endpoint: "/api/miner/cve"
+    endpoint: /api/miner/cve
     input:
-      cve_id: { from: cve_id }
+      cve_id:
+        from: cve_id
     output:
-      cvss_score: { path: cvss_score }
+      cvss_score:
+        path: cvss_score

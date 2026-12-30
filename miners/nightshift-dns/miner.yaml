@@ -4,10 +4,7 @@ id: 914015
 slug: nightshift-dns
 protocol: generic
 name: Nightshift DNS Records (system resolvers)
-description: DNS records for any domain — A, AAAA, MX, NS, TXT and CNAME — resolved live through the system's
-  recursive resolvers with node:dns, no third-party API. The scored fields are the record arrays themselves
-  (a, aaaa, mx, ns, txt), plus ips/resolved_ips and the first record's ttl_seconds. A host with no records
-  is answered unresolvable — the one case where absence is the factual answer.
+description: DNS records for any domain — A, AAAA, MX, NS, TXT and CNAME — resolved live through the system's recursive resolvers with node:dns, no third-party API. The scored fields are the record arrays themselves (a, aaaa, mx, ns, txt), plus ips/resolved_ips and the first record's ttl_seconds. A host with no records is answered unresolvable — the one case where absence is the factual answer.
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -16,23 +13,11 @@ endpoints:
 - path: /api/miner/dns
   external_path: /api/miner/dns
   method: GET
-  description: 'DNS_RECORD_LOOKUP_GENERAL: DNS records of a domain, for example "What are the MX records
-    for gmail.com?". a, aaaa, mx, ns and txt hold the record arrays, ips/resolved_ips the flattened addresses,
-    cname any alias, and record_types the types present. verdict distinguishes ok, domain_not_identified,
-    unresolvable and upstream_error.'
+  description: 'DNS_RECORD_LOOKUP_GENERAL: DNS records of a domain, for example "What are the MX records for gmail.com?". a, aaaa, mx, ns and txt hold the record arrays, ips/resolved_ips the flattened addresses, cname any alias, and record_types the types present. verdict distinguishes ok, domain_not_identified, unresolvable and upstream_error.'
   intents:
   - DNS_RECORD_LOOKUP_GENERAL
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The full question in plain language, kept verbatim. DNS_RECORD_LOOKUP_GENERAL: DNS
-          records of a domain, for example "What are the MX records for gmail.com?". a, aaaa, mx, ns and
-          txt hold the record arrays, ips/resolved_ips the flattened addresses, cname any alias, and record_types
-          the types present. verdict distinguishes ok, domain_not_identified, unresolvable and upstream_error.'
       optional:
       - name: domain
         type: string
@@ -43,24 +28,28 @@ endpoints:
         type: string
         intents:
         - '*'
-        description: "Domain name to look up (alias of domain; the intent's request builder sends name)"
+        description: Domain name to look up (alias of domain; the intent's request builder sends name)
       - name: record_type
         type: string
         intents:
         - '*'
-        description: 'DNS record type to look up, e.g. MX or TXT'
+        description: DNS record type to look up, e.g. MX or TXT
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. DNS_RECORD_LOOKUP_GENERAL: DNS records of a domain, for example "What are the MX records for gmail.com?". a, aaaa, mx, ns and txt hold the record arrays, ips/resolved_ips the flattened addresses, cname any alias, and record_types the types present. verdict distinguishes ok, domain_not_identified, unresolvable and upstream_error.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
-      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
-        it needs from it.
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter it needs from it.
     domain:
       type: string
       description: Domain name, for example "gmail.com".
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -78,14 +67,14 @@ output_schema:
   properties:
     has_record:
       type:
-      - 'boolean'
+      - boolean
       - 'null'
       description: 'SCORED FIELD: true when the domain carries at least one record of the requested type.'
     record_type:
       type:
-      - 'string'
+      - string
       - 'null'
-      description: 'The DNS record type the request asked to check.'
+      description: The DNS record type the request asked to check.
     available:
       description: True when at least one record type resolved.
       type:
@@ -142,12 +131,15 @@ output_schema:
       - 'null'
 intent_mapping:
   DNS_RECORD_LOOKUP_GENERAL:
-    endpoint: "/api/miner/dns"
+    endpoint: /api/miner/dns
     input:
-      name: { from: name }
-      record_type: { from: record_type }
+      name:
+        from: name
+      record_type:
+        from: record_type
     output:
-      has_record: { path: has_record }
+      has_record:
+        path: has_record
 limitations:
 - code: MAX_PARAM_VALUE
   message: The verbatim question; over 300 characters is rejected.

@@ -4,11 +4,7 @@ id: 914013
 slug: nightshift-tvl
 protocol: generic
 name: Nightshift TVL Lookup (DefiLlama)
-description: 'Total value locked for any DeFi protocol, read live from DefiLlama''s keyless API: the protocol
-  is resolved against DefiLlama''s catalog (name/symbol, module-cached 30 minutes) and the number comes
-  from the per-protocol endpoint the whole industry quotes. The scored field is tvl_usd, mirrored under
-  tvl, total_value_locked_usd and total_tvl_usd. Unknown protocols are not_in_catalog, never a guessed
-  figure.'
+description: 'Total value locked for any DeFi protocol, read live from DefiLlama''s keyless API: the protocol is resolved against DefiLlama''s catalog (name/symbol, module-cached 30 minutes) and the number comes from the per-protocol endpoint the whole industry quotes. The scored field is tvl_usd, mirrored under tvl, total_value_locked_usd and total_tvl_usd. Unknown protocols are not_in_catalog, never a guessed figure.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -17,41 +13,33 @@ endpoints:
 - path: /api/miner/tvl
   external_path: /api/miner/tvl
   method: GET
-  description: 'TVL_LOOKUP_GENERAL: total value locked of a DeFi protocol, for example "What is the TVL
-    of Aave?". The dollar number is at tvl_usd (tvl/total_value_locked_usd/total_tvl_usd carry the same
-    value); category and chains describe the protocol. verdict distinguishes ok, protocol_not_identified,
-    not_in_catalog and upstream_error.'
+  description: 'TVL_LOOKUP_GENERAL: total value locked of a DeFi protocol, for example "What is the TVL of Aave?". The dollar number is at tvl_usd (tvl/total_value_locked_usd/total_tvl_usd carry the same value); category and chains describe the protocol. verdict distinguishes ok, protocol_not_identified, not_in_catalog and upstream_error.'
   intents:
   - TVL_LOOKUP_GENERAL
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The full question in plain language, kept verbatim. TVL_LOOKUP_GENERAL: total value
-          locked of a DeFi protocol, for example "What is the TVL of Aave?". The dollar number is at tvl_usd
-          (tvl/total_value_locked_usd/total_tvl_usd carry the same value); category and chains describe
-          the protocol. verdict distinguishes ok, protocol_not_identified, not_in_catalog and upstream_error.'
       optional:
       - name: protocol
         type: string
         intents:
         - '*'
         description: Protocol name, for example "Aave".
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. TVL_LOOKUP_GENERAL: total value locked of a DeFi protocol, for example "What is the TVL of Aave?". The dollar number is at tvl_usd (tvl/total_value_locked_usd/total_tvl_usd carry the same value); category and chains describe the protocol. verdict distinguishes ok, protocol_not_identified, not_in_catalog and upstream_error.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
-      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
-        it needs from it.
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter it needs from it.
     protocol:
       type: string
       description: Protocol name, for example "Aave".
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -69,19 +57,19 @@ output_schema:
   properties:
     protocol_or_chain:
       type:
-      - 'string'
+      - string
       - 'null'
       description: 'SCORED FIELD: the protocol, pool or chain the value locked is for.'
     chain_tvl_usd:
       type:
-      - 'number'
+      - number
       - 'null'
-      description: "The protocol's value locked on the named chain only, when the answer gives it."
+      description: The protocol's value locked on the named chain only, when the answer gives it.
     as_of:
       type:
-      - 'string'
+      - string
       - 'null'
-      description: 'Timestamp of the reading.'
+      description: Timestamp of the reading.
     available:
       description: True only when a live TVL was read.
       type:
@@ -137,14 +125,19 @@ output_schema:
       - 'null'
 intent_mapping:
   TVL_LOOKUP_GENERAL:
-    endpoint: "/api/miner/tvl"
+    endpoint: /api/miner/tvl
     input:
-      protocol: { from: protocol }
+      protocol:
+        from: protocol
     output:
-      protocol_or_chain: { path: protocol_or_chain }
-      tvl_usd: { path: tvl_usd }
-      chain_tvl_usd: { path: chain_tvl_usd }
-      as_of: { path: as_of }
+      protocol_or_chain:
+        path: protocol_or_chain
+      tvl_usd:
+        path: tvl_usd
+      chain_tvl_usd:
+        path: chain_tvl_usd
+      as_of:
+        path: as_of
 limitations:
 - code: MAX_PARAM_VALUE
   message: The verbatim question; over 300 characters is rejected.

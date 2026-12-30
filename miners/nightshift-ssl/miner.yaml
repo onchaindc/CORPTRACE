@@ -4,11 +4,7 @@ id: 914007
 slug: nightshift-ssl
 protocol: generic
 name: Nightshift SSL Certificate Verifier (direct TLS)
-description: 'TLS certificate facts for any hostname, read by opening a real TLS connection to the host
-  at question time — no reputation API, the answer is the certificate itself: chain-validity verdict against
-  the Node.js trust store, issuer, subject, SANs, and notBefore/notAfter with days remaining. The scored
-  fields are valid (boolean), not_after (ISO) and days_remaining (number). A host that serves no TLS is
-  answered unreachable, never guessed.'
+description: 'TLS certificate facts for any hostname, read by opening a real TLS connection to the host at question time — no reputation API, the answer is the certificate itself: chain-validity verdict against the Node.js trust store, issuer, subject, SANs, and notBefore/notAfter with days remaining. The scored fields are valid (boolean), not_after (ISO) and days_remaining (number). A host that serves no TLS is answered unreachable, never guessed.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -17,26 +13,11 @@ endpoints:
 - path: /api/miner/ssl
   external_path: /api/miner/ssl
   method: GET
-  description: 'SSL_VERIFICATION_CERT: is the TLS certificate of a host valid and when does it expire,
-    for example "Is the certificate on github.com valid?". valid/chain_valid/is_valid/certificate_valid
-    carry the chain-verification boolean; not_after/valid_to/expires_at carry the expiry (ISO 8601) and
-    days_remaining its day count; issuer, common_name and subject_alt_names name the certificate. verdict
-    distinguishes ok, unreachable and domain_not_identified.'
+  description: 'SSL_VERIFICATION_CERT: is the TLS certificate of a host valid and when does it expire, for example "Is the certificate on github.com valid?". valid/chain_valid/is_valid/certificate_valid carry the chain-verification boolean; not_after/valid_to/expires_at carry the expiry (ISO 8601) and days_remaining its day count; issuer, common_name and subject_alt_names name the certificate. verdict distinguishes ok, unreachable and domain_not_identified.'
   intents:
   - SSL_VERIFICATION_CERT
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The full question in plain language, kept verbatim. SSL_VERIFICATION_CERT: is the
-          TLS certificate of a host valid and when does it expire, for example "Is the certificate on
-          github.com valid?". valid/chain_valid/is_valid/certificate_valid carry the chain-verification
-          boolean; not_after/valid_to/expires_at carry the expiry (ISO 8601) and days_remaining its day
-          count; issuer, common_name and subject_alt_names name the certificate. verdict distinguishes
-          ok, unreachable and domain_not_identified.'
       optional:
       - name: domain
         type: string
@@ -52,22 +33,26 @@ endpoints:
         type: string
         intents:
         - '*'
-        description: "Hostname to verify (alias of domain; the intent's request builder sends host)"
+        description: Hostname to verify (alias of domain; the intent's request builder sends host)
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. SSL_VERIFICATION_CERT: is the TLS certificate of a host valid and when does it expire, for example "Is the certificate on github.com valid?". valid/chain_valid/is_valid/certificate_valid carry the chain-verification boolean; not_after/valid_to/expires_at carry the expiry (ISO 8601) and days_remaining its day count; issuer, common_name and subject_alt_names name the certificate. verdict distinguishes ok, unreachable and domain_not_identified.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
-      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
-        it needs from it.
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter it needs from it.
     domain:
       type: string
       description: Hostname to probe, for example "github.com".
     port:
       type: number
       description: TLS port, default 443.
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -168,11 +153,13 @@ output_schema:
       - 'null'
 intent_mapping:
   SSL_VERIFICATION_CERT:
-    endpoint: "/api/miner/ssl"
+    endpoint: /api/miner/ssl
     input:
-      host: { from: host }
+      host:
+        from: host
     output:
-      certificate_valid: { path: certificate_valid }
+      certificate_valid:
+        path: certificate_valid
 limitations:
 - code: MAX_PARAM_VALUE
   message: The verbatim question; over 300 characters is rejected.

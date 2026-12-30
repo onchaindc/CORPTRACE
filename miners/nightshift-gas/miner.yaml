@@ -4,16 +4,7 @@ id: 914014
 slug: nightshift-gas
 protocol: generic
 name: Nightshift Gas Price (chain RPCs via publicnode)
-description: 'Current gas/fee price for 22 EVM chains (Ethereum, Base, Arbitrum One, OP Mainnet, Polygon
-  PoS, BNB Smart Chain, Avalanche C-Chain, Gnosis, Linea, Scroll, Mantle, opBNB, Unichain, Sonic, Soneium,
-  Taiko, Fraxtal, Ink, Metis, Celo, PulseChain, Berachain) read live from each chain''s public node RPC —
-  eth_gasPrice plus eth_feeHistory for the EIP-1559 base and priority fees, converted to gwei — plus the
-  three non-EVM majors with their own honest adapters: Solana (5000 lamports per signature base fee and
-  the live median prioritization fee), TRON (getEnergyFee in SUN from the chain parameters) and Bitcoin
-  (sat/vB from estimatesmartfee). The scored field is gas_price_gwei (gas_gwei mirror), with gas_price_wei
-  and base_fee_gwei beside it; non-EVM answers carry the native number at native_fee_value with its unit
-  and leave gas_price_gwei null rather than inventing a gwei figure. Chain names match on word boundaries
-  ("solution" is never Solana). An unknown chain is chain_not_supported, never a guessed number.'
+description: 'Current gas/fee price for 22 EVM chains (Ethereum, Base, Arbitrum One, OP Mainnet, Polygon PoS, BNB Smart Chain, Avalanche C-Chain, Gnosis, Linea, Scroll, Mantle, opBNB, Unichain, Sonic, Soneium, Taiko, Fraxtal, Ink, Metis, Celo, PulseChain, Berachain) read live from each chain''s public node RPC — eth_gasPrice plus eth_feeHistory for the EIP-1559 base and priority fees, converted to gwei — plus the three non-EVM majors with their own honest adapters: Solana (5000 lamports per signature base fee and the live median prioritization fee), TRON (getEnergyFee in SUN from the chain parameters) and Bitcoin (sat/vB from estimatesmartfee). The scored field is gas_price_gwei (gas_gwei mirror), with gas_price_wei and base_fee_gwei beside it; non-EVM answers carry the native number at native_fee_value with its unit and leave gas_price_gwei null rather than inventing a gwei figure. Chain names match on word boundaries ("solution" is never Solana). An unknown chain is chain_not_supported, never a guessed number.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -22,43 +13,33 @@ endpoints:
 - path: /api/miner/gas
   external_path: /api/miner/gas
   method: GET
-  description: 'GAS_PRICE_GENERAL: current gas price on a chain, for example "What is the gas price on
-    Base right now?" (chains: ethereum, base, arbitrum, optimism, polygon, bsc, avalanche, gnosis). The
-    gwei number is at gas_price_gwei (gas_gwei carries the same value); gas_price_wei is the raw wei hex,
-    base_fee_gwei and priority_fee_gwei the EIP-1559 components. verdict distinguishes ok, chain_not_supported
-    and upstream_error.'
+  description: 'GAS_PRICE_GENERAL: current gas price on a chain, for example "What is the gas price on Base right now?" (chains: ethereum, base, arbitrum, optimism, polygon, bsc, avalanche, gnosis). The gwei number is at gas_price_gwei (gas_gwei carries the same value); gas_price_wei is the raw wei hex, base_fee_gwei and priority_fee_gwei the EIP-1559 components. verdict distinguishes ok, chain_not_supported and upstream_error.'
   intents:
   - GAS_PRICE_GENERAL
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The full question in plain language, kept verbatim. GAS_PRICE_GENERAL: current gas
-          price on a chain, for example "What is the gas price on Base right now?" (chains: ethereum,
-          base, arbitrum, optimism, polygon, bsc, avalanche, gnosis). The gwei number is at gas_price_gwei
-          (gas_gwei carries the same value); gas_price_wei is the raw wei hex, base_fee_gwei and priority_fee_gwei
-          the EIP-1559 components. verdict distinguishes ok, chain_not_supported and upstream_error.'
       optional:
       - name: chain
         type: string
         intents:
         - '*'
         description: Chain name, for example "base".
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. GAS_PRICE_GENERAL: current gas price on a chain, for example "What is the gas price on Base right now?" (chains: ethereum, base, arbitrum, optimism, polygon, bsc, avalanche, gnosis). The gwei number is at gas_price_gwei (gas_gwei carries the same value); gas_price_wei is the raw wei hex, base_fee_gwei and priority_fee_gwei the EIP-1559 components. verdict distinguishes ok, chain_not_supported and upstream_error.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
-      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
-        it needs from it.
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter it needs from it.
     chain:
       type: string
       description: Chain name, for example "base".
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence

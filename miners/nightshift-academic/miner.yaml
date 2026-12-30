@@ -4,12 +4,7 @@ id: 914012
 slug: nightshift-academic
 protocol: generic
 name: Nightshift Academic Search (OpenAlex / Crossref / DBLP / Europe PMC)
-description: 'Real scholarly papers for any research topic, read live from OpenAlex''s keyless works index
-  (250M+ records, relevance-ranked, journal articles only — the peer-reviewed proxy the questions ask for)
-  with Crossref, DBLP and Europe PMC as fallbacks. Every result is a real indexed record — title, authors,
-  year, venue, DOI and citation count — so the miner cannot invent a reference: it relays what the index
-  returned or answers no_results honestly. The answer names every returned paper with its venue, year and
-  DOI, not only the top hit; recency noise in the question ("right now (2026)") is stripped before search.'
+description: 'Real scholarly papers for any research topic, read live from OpenAlex''s keyless works index (250M+ records, relevance-ranked, journal articles only — the peer-reviewed proxy the questions ask for) with Crossref, DBLP and Europe PMC as fallbacks. Every result is a real indexed record — title, authors, year, venue, DOI and citation count — so the miner cannot invent a reference: it relays what the index returned or answers no_results honestly. The answer names every returned paper with its venue, year and DOI, not only the top hit; recency noise in the question ("right now (2026)") is stripped before search.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -18,42 +13,33 @@ endpoints:
 - path: /api/miner/academic
   external_path: /api/miner/academic
   method: GET
-  description: 'ACADEMIC_SEARCH_GENERAL: search scholarly literature, for example "Find papers on CRISPR
-    gene editing". The scored fields are count (result_count) and the results array; each result carries
-    title, authors, year, venue, citations, doi and url; top_result_title/top_result_year/top_result_doi
-    summarize the lead hit. verdict distinguishes ok, query_not_provided, no_results and upstream_error.'
+  description: 'ACADEMIC_SEARCH_GENERAL: search scholarly literature, for example "Find papers on CRISPR gene editing". The scored fields are count (result_count) and the results array; each result carries title, authors, year, venue, citations, doi and url; top_result_title/top_result_year/top_result_doi summarize the lead hit. verdict distinguishes ok, query_not_provided, no_results and upstream_error.'
   intents:
   - ACADEMIC_SEARCH_GENERAL
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The full question in plain language, kept verbatim. ACADEMIC_SEARCH_GENERAL: search
-          scholarly literature, for example "Find papers on CRISPR gene editing". The scored fields are
-          count (result_count) and the results array; each result carries title, authors, year, venue,
-          citations, doi and url; top_result_title/top_result_year/top_result_doi summarize the lead hit.
-          verdict distinguishes ok, query_not_provided, no_results and upstream_error.'
       optional:
       - name: search
         type: string
         intents:
         - '*'
         description: Topic keywords, for example "CRISPR gene editing".
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. ACADEMIC_SEARCH_GENERAL: search scholarly literature, for example "Find papers on CRISPR gene editing". The scored fields are count (result_count) and the results array; each result carries title, authors, year, venue, citations, doi and url; top_result_title/top_result_year/top_result_doi summarize the lead hit. verdict distinguishes ok, query_not_provided, no_results and upstream_error.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
-      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
-        it needs from it.
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter it needs from it.
     search:
       type: string
       description: Topic keywords, for example "CRISPR gene editing".
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence

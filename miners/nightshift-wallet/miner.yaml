@@ -4,13 +4,7 @@ id: 914021
 slug: nightshift-wallet
 protocol: generic
 name: Nightshift Wallet Trace (OFAC SDN)
-description: >-
-  Sanctions screening for a published wallet address or a person/company name, answered from OFAC's own
-  published lists, keyless: SDN.CSV is fetched and parsed (entry names plus every digital-currency address
-  embedded in remarks) and ALT.CSV adds known aliases. A 0x address takes the verbatim-membership path with
-  the snapshot time; a name takes normalized screening with bounded fuzzy matching and is always labelled a
-  candidate for identity review, never a confirmed identity. A clear result states which list was checked
-  and when - never a clearance or a legal opinion.
+description: 'Sanctions screening for a published wallet address or a person/company name, answered from OFAC''s own published lists, keyless: SDN.CSV is fetched and parsed (entry names plus every digital-currency address embedded in remarks) and ALT.CSV adds known aliases. A 0x address takes the verbatim-membership path with the snapshot time; a name takes normalized screening with bounded fuzzy matching and is always labelled a candidate for identity review, never a confirmed identity. A clear result states which list was checked and when - never a clearance or a legal opinion.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -19,50 +13,41 @@ endpoints:
 - path: /api/miner/wallet
   external_path: /api/miner/wallet
   method: GET
-  description: >-
-    SANCTIONS_SCREENING_MATCH_GENERAL: OFAC SDN screening for a wallet address or name. matched and
-    match_score carry the canonical signals; ofac_listed and list_checked_at keep the address-path facts
-    (snapshot time, entries scanned); a candidate name match is a review item, not an identity proof.
+  description: 'SANCTIONS_SCREENING_MATCH_GENERAL: OFAC SDN screening for a wallet address or name. matched and match_score carry the canonical signals; ofac_listed and list_checked_at keep the address-path facts (snapshot time, entries scanned); a candidate name match is a review item, not an identity proof.'
   intents:
   - SANCTIONS_SCREENING_MATCH_GENERAL
   params:
     query:
-      required:
-      - name: name
-        type: string
-        intents:
-        - '*'
-        description: >-
-          The person or company name to screen, or a published 0x wallet address (the address may also be
-          embedded in a longer question and is recovered from it). Screening runs against OFAC SDN primary
-          entries and aliases.
       optional:
       - name: address
         type: string
         intents:
         - '*'
-        description: 'EVM address stated explicitly.'
+        description: EVM address stated explicitly.
       - name: query
         type: string
         intents:
         - '*'
-        description: 'The full question, kept verbatim; an embedded 0x address is recovered from it.'
+        description: The full question, kept verbatim; an embedded 0x address is recovered from it.
+      - name: name
+        type: string
+        intents:
+        - '*'
+        description: The person or company name to screen, or a published 0x wallet address (the address may also be embedded in a longer question and is recovered from it). Screening runs against OFAC SDN primary entries and aliases.
 input_schema:
   type: object
-  required:
-  - name
   properties:
     name:
       type: string
-      description: >-
-        The person or company name to screen, or a published 0x wallet address (an address embedded in a
-        longer question is recovered from it). Screened against OFAC SDN primary entries and aliases.
+      description: The person or company name to screen, or a published 0x wallet address (an address embedded in a longer question is recovered from it). Screened against OFAC SDN primary entries and aliases.
     address:
       type: string
-      description: 'EVM address stated explicitly.'
+      description: EVM address stated explicitly.
     query:
       type: string
-      description: 'The full question, kept verbatim; an embedded 0x address is recovered from it.'
+      description: The full question, kept verbatim; an embedded 0x address is recovered from it.
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: match_score
@@ -88,17 +73,17 @@ output_schema:
       - boolean
       - 'null'
     verdict:
-      description: 'sanctions_match | possible_match | clear | address_not_identified | invalid_address | upstream_error'
+      description: sanctions_match | possible_match | clear | address_not_identified | invalid_address | upstream_error
       type:
       - string
       - 'null'
     address:
-      description: 'The checked address, when the request carried one.'
+      description: The checked address, when the request carried one.
       type:
       - string
       - 'null'
     name:
-      description: 'The screened name, when the request carried one.'
+      description: The screened name, when the request carried one.
       type:
       - string
       - 'null'
@@ -112,7 +97,7 @@ output_schema:
       type:
       - array
     lists:
-      description: 'Lists that produced a candidate, e.g. OFAC SDN; empty when clear.'
+      description: Lists that produced a candidate, e.g. OFAC SDN; empty when clear.
       type:
       - array
     match_score:
@@ -126,21 +111,21 @@ output_schema:
       - boolean
       - 'null'
     list_checked_at:
-      description: 'Snapshot read time.'
+      description: Snapshot read time.
       type:
       - string
       - 'null'
     list_entries_scanned:
-      description: 'Number of SDN lines parsed in the snapshot.'
+      description: Number of SDN lines parsed in the snapshot.
       type:
       - number
       - 'null'
     sources:
-      description: 'Names of the lists consulted.'
+      description: Names of the lists consulted.
       type:
       - array
     note:
-      description: 'Candidate-not-identity scope statement.'
+      description: Candidate-not-identity scope statement.
       type:
       - string
       - 'null'
@@ -150,22 +135,22 @@ output_schema:
       - string
       - 'null'
     answer:
-      description: 'One-sentence natural-language answer (same text as summary).'
+      description: One-sentence natural-language answer (same text as summary).
       type:
       - string
       - 'null'
     as_of:
-      description: 'ISO timestamp of the answer.'
+      description: ISO timestamp of the answer.
       type:
       - string
       - 'null'
     confidence:
-      description: 'Fleet-side confidence in the read, 0-1.'
+      description: Fleet-side confidence in the read, 0-1.
       type:
       - number
       - 'null'
     reason:
-      description: 'Factual explanation citing the snapshot.'
+      description: Factual explanation citing the snapshot.
       type:
       - string
       - 'null'

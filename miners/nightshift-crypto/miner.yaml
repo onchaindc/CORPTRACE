@@ -4,11 +4,7 @@ id: 914004
 slug: nightshift-crypto
 protocol: generic
 name: Nightshift Crypto Price (Yahoo + Coinbase + Binance.US)
-description: Spot USD price for any crypto asset, read live at question time from Yahoo Finance's keyless
-  chart API, with Coinbase spot and Binance.US ticker as fallbacks. The scored field is price_usd, mirrored
-  under usd_price, price, current_price and last_price. The asset is recovered from the question verbatim
-  (symbol, $TICKER or well-known name); unknown names are answered as symbol_not_identified, never a guessed
-  price.
+description: Spot USD price for any crypto asset, read live at question time from Yahoo Finance's keyless chart API, with Coinbase spot and Binance.US ticker as fallbacks. The scored field is price_usd, mirrored under usd_price, price, current_price and last_price. The asset is recovered from the question verbatim (symbol, $TICKER or well-known name); unknown names are answered as symbol_not_identified, never a guessed price.
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -17,42 +13,33 @@ endpoints:
 - path: /api/miner/crypto
   external_path: /api/miner/crypto
   method: GET
-  description: 'CRYPTO_PRICE_USD: current USD price of a crypto asset, for example "What is the current
-    price of BTC in dollars?" or "ethereum price". The answer number is at price_usd (usd_price/price/current_price/last_price
-    carry the same value); available is true only when a live quote was read, and verdict distinguishes
-    quoted, symbol_not_identified, not_found_on_yahoo and upstream_error.'
+  description: 'CRYPTO_PRICE_USD: current USD price of a crypto asset, for example "What is the current price of BTC in dollars?" or "ethereum price". The answer number is at price_usd (usd_price/price/current_price/last_price carry the same value); available is true only when a live quote was read, and verdict distinguishes quoted, symbol_not_identified, not_found_on_yahoo and upstream_error.'
   intents:
   - CRYPTO_PRICE_USD
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The full question in plain language, kept verbatim. CRYPTO_PRICE_USD: current USD
-          price of a crypto asset, for example "What is the current price of BTC in dollars?" or "ethereum
-          price". The answer number is at price_usd (usd_price/price/current_price/last_price carry the
-          same value); available is true only when a live quote was read, and verdict distinguishes quoted,
-          symbol_not_identified, not_found_on_yahoo and upstream_error.'
       optional:
       - name: symbol
         type: string
         intents:
         - '*'
         description: Bare asset ticker, for example "BTC".
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. CRYPTO_PRICE_USD: current USD price of a crypto asset, for example "What is the current price of BTC in dollars?" or "ethereum price". The answer number is at price_usd (usd_price/price/current_price/last_price carry the same value); available is true only when a live quote was read, and verdict distinguishes quoted, symbol_not_identified, not_found_on_yahoo and upstream_error.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
-      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
-        it needs from it.
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter it needs from it.
     symbol:
       type: string
       description: Bare asset ticker, for example "BTC".
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence

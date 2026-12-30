@@ -4,15 +4,7 @@ id: 914031
 slug: nightshift-forecast
 protocol: generic
 name: Nightshift Forecast Verify (Open-Meteo observations)
-description: '"Yesterday''s forecast called for 12 mm of rain in Lisbon — did it verify?" The checkable half
-  is what stations actually measured. This specialist returns the MEASURED daily values (max/min temperature,
-  precipitation total, WMO-dominant condition) for a resolved location and date, from Open-Meteo''s
-  recent-observations window (last 7 days) or its historical archive (older dates), keyless. The scored
-  fields are temp_max_c, temp_min_c and precipitation_mm with the location and date resolved; when the caller
-  supplies the claimed numbers (claimed_temp_max_c, claimed_temp_min_c, claimed_precipitation_mm) the
-  verification verdicts are computed against documented tolerances (±1.0 °C on temperature; precipitation
-  within max(5 mm, 50 %) of the claim). It never invents an observation — a date outside the archive window
-  or a failed read says so. Complements nightshift-weather (current temperature) without duplicating it.'
+description: '"Yesterday''s forecast called for 12 mm of rain in Lisbon — did it verify?" The checkable half is what stations actually measured. This specialist returns the MEASURED daily values (max/min temperature, precipitation total, WMO-dominant condition) for a resolved location and date, from Open-Meteo''s recent-observations window (last 7 days) or its historical archive (older dates), keyless. The scored fields are temp_max_c, temp_min_c and precipitation_mm with the location and date resolved; when the caller supplies the claimed numbers (claimed_temp_max_c, claimed_temp_min_c, claimed_precipitation_mm) the verification verdicts are computed against documented tolerances (±1.0 °C on temperature; precipitation within max(5 mm, 50 %) of the claim). It never invents an observation — a date outside the archive window or a failed read says so. Complements nightshift-weather (current temperature) without duplicating it.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -21,26 +13,11 @@ endpoints:
 - path: /api/miner/forecast
   external_path: /api/miner/forecast
   method: GET
-  description: 'WEATHER_FORECAST_VERIFY_GENERAL: what was actually measured at a place on a date, to check a
-    forecast claim against. The scored numbers are at temp_max_c, temp_min_c and precipitation_mm with
-    location and date resolved and condition in plain language; when claimed values ride the request the
-    verification booleans (temp_max_verified, temp_min_verified, precipitation_verified) are computed against
-    documented tolerances. verdict distinguishes ok, no_observation_for_date, place_not_identified,
-    date_not_identified and upstream_error.'
+  description: 'WEATHER_FORECAST_VERIFY_GENERAL: what was actually measured at a place on a date, to check a forecast claim against. The scored numbers are at temp_max_c, temp_min_c and precipitation_mm with location and date resolved and condition in plain language; when claimed values ride the request the verification booleans (temp_max_verified, temp_min_verified, precipitation_verified) are computed against documented tolerances. verdict distinguishes ok, no_observation_for_date, place_not_identified, date_not_identified and upstream_error.'
   intents:
   - WEATHER_FORECAST_VERIFY_GENERAL
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The full question in plain language, kept verbatim. WEATHER_FORECAST_VERIFY_GENERAL:
-          measured weather values for a place and date. temp_max_c, temp_min_c and precipitation_mm carry the
-          station-measured numbers; verification booleans appear when claimed values are supplied. verdict
-          distinguishes ok, no_observation_for_date, place_not_identified, date_not_identified and
-          upstream_error.'
       optional:
       - name: location
         type: string
@@ -67,15 +44,17 @@ endpoints:
         intents:
         - '*'
         description: Claimed precipitation total in mm to verify against the measured value.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. WEATHER_FORECAST_VERIFY_GENERAL: measured weather values for a place and date. temp_max_c, temp_min_c and precipitation_mm carry the station-measured numbers; verification booleans appear when claimed values are supplied. verdict distinguishes ok, no_observation_for_date, place_not_identified, date_not_identified and upstream_error.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
-      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
-        it needs from it.
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter it needs from it.
     location:
       type: string
       description: Place or city name.
@@ -91,6 +70,8 @@ input_schema:
     claimed_precipitation_mm:
       type: string
       description: Claimed precipitation total in mm.
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -187,8 +168,7 @@ output_schema:
       - boolean
       - 'null'
     precipitation_verified:
-      description: True when |claimed - measured| <= max(5 mm, 50 % of claim); null when no claim or no
-        measurement.
+      description: True when |claimed - measured| <= max(5 mm, 50 % of claim); null when no claim or no measurement.
       type:
       - boolean
       - 'null'

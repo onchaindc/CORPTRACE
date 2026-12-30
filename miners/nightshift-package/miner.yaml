@@ -4,12 +4,7 @@ id: 914019
 slug: nightshift-package
 protocol: generic
 name: Nightshift Package Watch (npm/PyPI + OSV)
-description: >-
-  Supply-chain risk facts for an npm or PyPI package, read live from the registries themselves and OSV.dev,
-  keyless: existence, latest version, maintainers, last publish and dependency count from the registry, plus
-  the known-vulnerability set from OSV.dev. The scored field is latest_version (mirrored under version), with
-  known_vulnerabilities carrying the OSV count. Nonexistent packages are package_not_found, never a guessed
-  verdict.
+description: 'Supply-chain risk facts for an npm or PyPI package, read live from the registries themselves and OSV.dev, keyless: existence, latest version, maintainers, last publish and dependency count from the registry, plus the known-vulnerability set from OSV.dev. The scored field is latest_version (mirrored under version), with known_vulnerabilities carrying the OSV count. Nonexistent packages are package_not_found, never a guessed verdict.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -18,47 +13,41 @@ endpoints:
 - path: /api/miner/package
   external_path: /api/miner/package
   method: GET
-  description: >-
-    PACKAGE_SUPPLY_RISK_CHECK: registry facts and OSV vulnerability count for a package, for example 'Is
-    left-pad safe to depend on?'. The answer version is at latest_version (version carries the same value);
-    known_vulnerabilities is the OSV.dev count; maintainers, last_published_at and dependency_count carry
-    registry facts; risk_notes lists measurable flags only.
+  description: 'PACKAGE_SUPPLY_RISK_CHECK: registry facts and OSV vulnerability count for a package, for example ''Is left-pad safe to depend on?''. The answer version is at latest_version (version carries the same value); known_vulnerabilities is the OSV.dev count; maintainers, last_published_at and dependency_count carry registry facts; risk_notes lists measurable flags only.'
   intents:
   - PACKAGE_SUPPLY_RISK_CHECK
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: >-
-          The full question or package name in plain language, kept verbatim. PACKAGE_SUPPLY_RISK_CHECK: registry
-          facts and the OSV vulnerability count for the package.
       optional:
       - name: package
         type: string
         intents:
         - '*'
-        description: 'Package name stated explicitly.'
+        description: Package name stated explicitly.
       - name: ecosystem
         type: string
         intents:
         - '*'
-        description: 'npm (default) or pypi; detected from the name when omitted.'
+        description: npm (default) or pypi; detected from the name when omitted.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question or package name in plain language, kept verbatim. PACKAGE_SUPPLY_RISK_CHECK: registry facts and the OSV vulnerability count for the package.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     package:
       type: string
-      description: >-
-        The full question or package name in plain language, kept verbatim. PACKAGE_SUPPLY_RISK_CHECK: registry
-        facts and the OSV vulnerability count for the package.
+      description: 'The full question or package name in plain language, kept verbatim. PACKAGE_SUPPLY_RISK_CHECK: registry facts and the OSV vulnerability count for the package.'
     ecosystem:
       type: string
-      description: 'npm (default) or pypi; detected from the name when omitted.'
+      description: npm (default) or pypi; detected from the name when omitted.
+    query:
+      type: string
+      description: The full question, verbatim. Accepted by every endpoint; anything the named parameters miss is recovered from it.
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -80,17 +69,17 @@ output_schema:
       - boolean
       - 'null'
     verdict:
-      description: 'ok | package_not_found | package_not_identified | ecosystem_unsupported | upstream_error'
+      description: ok | package_not_found | package_not_identified | ecosystem_unsupported | upstream_error
       type:
       - string
       - 'null'
     package:
-      description: 'Package name as read.'
+      description: Package name as read.
       type:
       - string
       - 'null'
     ecosystem:
-      description: 'npm or pypi.'
+      description: npm or pypi.
       type:
       - string
       - 'null'
@@ -100,40 +89,40 @@ output_schema:
       - string
       - 'null'
     version:
-      description: 'Same value as latest_version.'
+      description: Same value as latest_version.
       type:
       - string
       - 'null'
     maintainers:
-      description: 'Maintainer count (npm only).'
+      description: Maintainer count (npm only).
       type:
       - number
       - 'null'
     last_published_at:
-      description: 'Publish time of the latest version.'
+      description: Publish time of the latest version.
       type:
       - string
       - 'null'
     dependency_count:
-      description: 'Runtime dependencies of the latest version.'
+      description: Runtime dependencies of the latest version.
       type:
       - number
       - 'null'
     known_vulnerabilities:
-      description: 'Count of OSV.dev vulnerabilities; null when the OSV feed was unavailable.'
+      description: Count of OSV.dev vulnerabilities; null when the OSV feed was unavailable.
       type:
       - number
       - 'null'
     vulnerability_ids:
-      description: 'Up to ten OSV vulnerability ids.'
+      description: Up to ten OSV vulnerability ids.
       type:
       - array
     risk_notes:
-      description: 'Measurable flags only (single maintainer, publish staleness).'
+      description: Measurable flags only (single maintainer, publish staleness).
       type:
       - array
     answer:
-      description: 'One-sentence natural-language answer.'
+      description: One-sentence natural-language answer.
       type:
       - string
       - 'null'
