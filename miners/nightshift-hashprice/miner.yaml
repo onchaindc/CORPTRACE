@@ -137,3 +137,23 @@ cache_ttl_sec: 60
 rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+
+intent_mapping:
+  MINING_HASHPRICE_VERIFY_GENERAL:
+    endpoint: /api/miner/hashprice
+    input:
+      block_height:
+        from: block_height
+        how: The block height, an integer.
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      hashprice_sats_per_ph_day:
+        path: hashprice_sats_per_ph_day
+      block_height:
+        path: block_height
+      hashrate_eh_s:
+        path: hashrate_eh_s
+      hashprice_usd_per_ph_day:
+        path: hashprice_usd_per_ph_day

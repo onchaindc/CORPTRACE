@@ -140,3 +140,18 @@ cache_ttl_sec: 30
 rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+
+intent_mapping:
+  LIQUIDITY_DEPTH_VERIFY_GENERAL:
+    endpoint: /api/miner/liquidity
+    input:
+      pool:
+        from: pool
+      chain:
+        from: chain
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      liquidity_usd:
+        path: liquidity_usd

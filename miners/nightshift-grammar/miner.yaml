@@ -133,3 +133,26 @@ cache_ttl_sec: 300
 rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+
+intent_mapping:
+  GRAMMAR_SPELL_CHECK_GENERAL:
+    endpoint: /api/miner/grammar
+    input:
+      text:
+        from: text
+        how: The passage to proofread.
+      language:
+        from: language
+        how: Optional language code, for example en-US.
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      error_count:
+        path: error_count
+      corrected_text:
+        path: corrected_text
+      issues:
+        path: issues
+      answer:
+        path: answer

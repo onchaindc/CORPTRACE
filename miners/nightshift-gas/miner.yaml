@@ -132,3 +132,18 @@ cache_ttl_sec: 10
 rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+
+intent_mapping:
+  GAS_PRICE_GENERAL:
+    endpoint: /api/miner/gas
+    input:
+      chain:
+        from: chain
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      chain:
+        path: chain
+      gas_price_gwei:
+        path: gas_price_gwei
