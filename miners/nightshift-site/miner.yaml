@@ -137,3 +137,19 @@ cache_ttl_sec: 3600
 rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+
+intent_mapping:
+  SITE_STRUCTURE_VERIFY:
+    endpoint: /api/miner/site
+    input:
+      site:
+        from: site
+        how: The site or place to verify.
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      verdict:
+        path: verdict
+      answer:
+        path: answer

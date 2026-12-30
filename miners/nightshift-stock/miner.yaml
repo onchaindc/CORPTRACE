@@ -146,3 +146,20 @@ input_schema:
       description: US-listed ticker, e.g. AAPL, MSFT, TSLA.
   additionalProperties: true
   description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
+
+intent_mapping:
+  STOCK_PRICE_US_EQUITY:
+    endpoint: /api/miner/stock
+    input:
+      ticker:
+        from: ticker
+        how: The ticker symbol, upper case, for example AAPL.
+      symbol:
+        from: ticker
+        how: The ticker symbol, upper case.
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      price_usd:
+        path: price_usd

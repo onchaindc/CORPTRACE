@@ -142,3 +142,19 @@ cache_ttl_sec: 3600
 rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+
+intent_mapping:
+  APP_REVIEW_SIGNAL_CHECK:
+    endpoint: /api/miner/review
+    input:
+      app:
+        from: app
+        how: The app name.
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      verdict:
+        path: verdict
+      answer:
+        path: answer
