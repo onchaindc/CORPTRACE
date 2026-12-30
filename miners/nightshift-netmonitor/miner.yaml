@@ -147,3 +147,21 @@ cache_ttl_sec: 45
 rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+
+intent_mapping:
+  SERVER_UPTIME_MONITOR_GENERAL:
+    endpoint: /api/miner/netmonitor
+    input:
+      url:
+        from: url
+        how: The host or URL to check.
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      verdict:
+        path: verdict
+      http_status:
+        path: http_status
+      answer:
+        path: answer

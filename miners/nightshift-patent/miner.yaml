@@ -127,3 +127,19 @@ cache_ttl_sec: 3600
 rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+
+intent_mapping:
+  PATENT_STATUS_VERIFY:
+    endpoint: /api/miner/patent
+    input:
+      patent:
+        from: patent
+        how: The patent or application number.
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      verdict:
+        path: verdict
+      answer:
+        path: answer

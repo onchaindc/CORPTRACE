@@ -143,3 +143,22 @@ cache_ttl_sec: 120
 rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+
+intent_mapping:
+  PACKAGE_SUPPLY_RISK_CHECK:
+    endpoint: /api/miner/package
+    input:
+      package:
+        from: package
+        how: The package name.
+      ecosystem:
+        from: ecosystem
+        how: The package ecosystem, for example npm or pypi.
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      verdict:
+        path: verdict
+      answer:
+        path: answer
