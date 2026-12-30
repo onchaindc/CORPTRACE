@@ -4,15 +4,7 @@ id: 914032
 slug: nightshift-vulntriage
 protocol: generic
 name: Nightshift CVE Triage (NVD, cvelistV5, KEV, EPSS)
-description: >-
-  Vulnerability triage for a CVE id, answered from four keyless public sources: NVD's 2.0 API (CVSS
-  score/vector/severity, description, affected CPE products, patch-tagged references, and its mirrored
-  CISA KEV enrichment), the CVE Program's own cvelistV5 records when NVD rate-limits, OSV.dev as the
-  last resolver, CISA's Known Exploited Vulnerabilities feed, and FIRST's EPSS exploitation
-  probability. The scored fields carry the facts (severity, cvss_base_score, cvss_vector, epss_score,
-  kev_listed, affected_products); triage is the verdict tier - actively_exploited when the CVE is on
-  the KEV list (that outranks the score band), else the CVSS band. An id no source publishes is
-  answered unknown_cve, never guessed; a failed read is upstream_error, never a clearance.
+description: 'Vulnerability triage for a CVE id, answered from four keyless public sources: NVD''s 2.0 API (CVSS score/vector/severity, description, affected CPE products, patch-tagged references, and its mirrored CISA KEV enrichment), the CVE Program''s own cvelistV5 records when NVD rate-limits, OSV.dev as the last resolver, CISA''s Known Exploited Vulnerabilities feed, and FIRST''s EPSS exploitation probability. The scored fields carry the facts (severity, cvss_base_score, cvss_vector, epss_score, kev_listed, affected_products); triage is the verdict tier - actively_exploited when the CVE is on the KEV list (that outranks the score band), else the CVSS band. An id no source publishes is answered unknown_cve, never guessed; a failed read is upstream_error, never a clearance.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -21,32 +13,24 @@ endpoints:
 - path: /api/miner/vulntriage
   external_path: /api/miner/vulntriage
   method: GET
-  description: >-
-    VULNERABILITY_TRIAGE_GENERAL: severity, exploitation and scope facts for one CVE id, read live at
-    question time. triage, severity, cvss_base_score, epss_score and kev_listed carry the canonical
-    signals; a KEV listing is stated with its source (feed or NVD's mirrored enrichment).
+  description: 'VULNERABILITY_TRIAGE_GENERAL: severity, exploitation and scope facts for one CVE id, read live at question time. triage, severity, cvss_base_score, epss_score and kev_listed carry the canonical signals; a KEV listing is stated with its source (feed or NVD''s mirrored enrichment).'
   intents:
   - VULNERABILITY_TRIAGE_GENERAL
   params:
     query:
-      required:
-      - name: cve
-        type: string
-        intents:
-        - '*'
-        description: >-
-          The CVE id to triage, e.g. CVE-2021-44228 (an id embedded in a longer question is recovered
-          from it). Read from NVD 2.0, the cvelistV5 record, CISA KEV and FIRST EPSS.
       optional:
       - name: query
         type: string
         intents:
         - '*'
-        description: 'The full question, kept verbatim; a CVE id in it is recovered from it.'
+        description: The full question, kept verbatim; a CVE id in it is recovered from it.
+      - name: cve
+        type: string
+        intents:
+        - '*'
+        description: The CVE id to triage, e.g. CVE-2021-44228 (an id embedded in a longer question is recovered from it). Read from NVD 2.0, the cvelistV5 record, CISA KEV and FIRST EPSS.
 input_schema:
   type: object
-  required:
-  - cve
   properties:
     cve:
       type: string
@@ -57,6 +41,8 @@ input_schema:
     query:
       type: string
       description: The full question, kept verbatim.
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: epss_score

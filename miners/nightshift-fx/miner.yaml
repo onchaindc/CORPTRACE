@@ -4,13 +4,7 @@ id: 914001
 slug: nightshift-fx
 protocol: generic
 name: 'Nightshift FX (live rates: Coinbase, er-api, ECB)'
-description: 'Live mid-market FX rates for the three USD-pair FX_NOW intents (EUR, CAD, SEK), read at
-  question time from keyless live feeds: Coinbase''s exchange-rates feed first (updates continuously),
-  open.er-api.com second, and the ECB-published Frankfurter table last as the dated fallback. The old
-  registration answered "right now" questions from the once-per-business-day ECB table, so weekend and
-  Monday scores slid to 0.71-0.92; this endpoint serves the same wire format — the answer value is the
-  number at rates.<quote>, e.g. 0.93107 means 1 USD = 0.93107 EUR — with the source and its rate date
-  always visible on the record.
+description: 'Live mid-market FX rates for the three USD-pair FX_NOW intents (EUR, CAD, SEK), read at question time from keyless live feeds: Coinbase''s exchange-rates feed first (updates continuously), open.er-api.com second, and the ECB-published Frankfurter table last as the dated fallback. The old registration answered "right now" questions from the once-per-business-day ECB table, so weekend and Monday scores slid to 0.71-0.92; this endpoint serves the same wire format — the answer value is the number at rates.<quote>, e.g. 0.93107 means 1 USD = 0.93107 EUR — with the source and its rate date always visible on the record.
 
   '
 base_url: https://nightshift-telegraph.vercel.app
@@ -22,36 +16,29 @@ endpoints:
 - path: /api/miner/fx
   external_path: /api/miner/fx
   method: GET
-  description: 'Live FX rate for a USD pair: for FX_NOW_EUR questions send base=USD and symbols=EUR; for
-    FX_NOW_CAD send base=USD symbols=CAD; for FX_NOW_SEK send base=USD symbols=SEK. The answer value is
-    the number at rates.<quote>, e.g. 0.93107 means 1 USD = 0.93107 EUR, read live from Coinbase''s FX
-    feed with open.er-api.com and the ECB Frankfurter table as fallbacks. The record carries source,
-    rate_date and live:true/false so staleness is always visible.'
+  description: 'Live FX rate for a USD pair: for FX_NOW_EUR questions send base=USD and symbols=EUR; for FX_NOW_CAD send base=USD symbols=CAD; for FX_NOW_SEK send base=USD symbols=SEK. The answer value is the number at rates.<quote>, e.g. 0.93107 means 1 USD = 0.93107 EUR, read live from Coinbase''s FX feed with open.er-api.com and the ECB Frankfurter table as fallbacks. The record carries source, rate_date and live:true/false so staleness is always visible.'
   intents:
   - FX_NOW_EUR
   - FX_NOW_CAD
   - FX_NOW_SEK
   params:
     query:
-      required:
-      - name: base
-        type: string
-        intents:
-        - '*'
-        description: Base currency, exactly 3 uppercase ISO 4217 letters, e.g. USD. This is the currency
-          being converted FROM. Defaults to USD when absent.
-      - name: symbols
-        type: string
-        intents:
-        - '*'
-        description: Quote currency, exactly 3 uppercase ISO 4217 letters, e.g. EUR, CAD, SEK. Defaults
-          to EUR,CAD,SEK when absent.
       optional:
       - name: query
         type: string
         intents:
         - '*'
         description: The verbatim question when available; the first quoted currency is answered first.
+      - name: base
+        type: string
+        intents:
+        - '*'
+        description: Base currency, exactly 3 uppercase ISO 4217 letters, e.g. USD. This is the currency being converted FROM. Defaults to USD when absent.
+      - name: symbols
+        type: string
+        intents:
+        - '*'
+        description: Quote currency, exactly 3 uppercase ISO 4217 letters, e.g. EUR, CAD, SEK. Defaults to EUR,CAD,SEK when absent.
   param_map:
     base: base
     symbols: symbols
@@ -80,12 +67,10 @@ output_schema:
       description: Rate date, ISO YYYY-MM-DD (the feed's rate date).
     rates:
       type: object
-      description: Map of quote currency code to numeric rate (quote units per 1 base unit) — the scored
-        value is rates.<quote>.
+      description: Map of quote currency code to numeric rate (quote units per 1 base unit) — the scored value is rates.<quote>.
     live:
       type: boolean
-      description: True when the rate came from a continuously-updated feed (Coinbase), false from a dated
-        fallback.
+      description: True when the rate came from a continuously-updated feed (Coinbase), false from a dated fallback.
     source:
       type: string
       description: Which feed supplied the rate (Coinbase live → open.er-api.com → Frankfurter ECB).
@@ -137,3 +122,5 @@ input_schema:
     query:
       type: string
       description: The verbatim question when available.
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'

@@ -4,12 +4,7 @@ id: 914029
 slug: nightshift-hashprice
 protocol: generic
 name: Nightshift Hashprice (mempool.space)
-description: 'Bitcoin hashprice — expected daily revenue of one PH/s — computed from the chain itself via
-  mempool.space, keyless: the network hashrate and difficulty come from the 1-month mining window, the
-  per-block reward (subsidy + fees averaged over real recent blocks) from the block list, and the BTC/USD
-  price mirrors it into dollars. The scored field is hashprice_sats_per_ph_day, mirrored as
-  hashprice_sats_per_th_day and hashprice_usd_per_ph_day, with tip height and difficulty attached. Every
-  number is measured or derived; a failed chain read is upstream_error, never a stale feed quote.'
+description: 'Bitcoin hashprice — expected daily revenue of one PH/s — computed from the chain itself via mempool.space, keyless: the network hashrate and difficulty come from the 1-month mining window, the per-block reward (subsidy + fees averaged over real recent blocks) from the block list, and the BTC/USD price mirrors it into dollars. The scored field is hashprice_sats_per_ph_day, mirrored as hashprice_sats_per_th_day and hashprice_usd_per_ph_day, with tip height and difficulty attached. Every number is measured or derived; a failed chain read is upstream_error, never a stale feed quote.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -18,42 +13,33 @@ endpoints:
 - path: /api/miner/hashprice
   external_path: /api/miner/hashprice
   method: GET
-  description: 'MINING_HASHPRICE_VERIFY_GENERAL: what one PH/s of Bitcoin hashrate currently earns per day,
-    in sats and USD, at current difficulty and fee levels. The answer number in sats per PH/s per day is at
-    hashprice_sats_per_ph_day (hashprice_sats_per_th_day and hashprice_usd_per_ph_day carry the converted
-    values), with hashrate_eh_s, network_difficulty, block_height, avg_block_reward_sats and btc_price_usd
-    attached. verdict distinguishes ok and upstream_error.'
+  description: 'MINING_HASHPRICE_VERIFY_GENERAL: what one PH/s of Bitcoin hashrate currently earns per day, in sats and USD, at current difficulty and fee levels. The answer number in sats per PH/s per day is at hashprice_sats_per_ph_day (hashprice_sats_per_th_day and hashprice_usd_per_ph_day carry the converted values), with hashrate_eh_s, network_difficulty, block_height, avg_block_reward_sats and btc_price_usd attached. verdict distinguishes ok and upstream_error.'
   intents:
   - MINING_HASHPRICE_VERIFY_GENERAL
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The full question in plain language, kept verbatim. MINING_HASHPRICE_VERIFY_GENERAL:
-          hashprice per PH/s per day. The scored number is at hashprice_sats_per_ph_day; USD and TH/s mirrors
-          alongside. verdict distinguishes ok and upstream_error.'
       optional:
       - name: block_height
         type: string
         intents:
         - '*'
-        description: A block height the caller wants echoed as asked_block_height; the answer itself is
-          always computed at the current tip.
+        description: A block height the caller wants echoed as asked_block_height; the answer itself is always computed at the current tip.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. MINING_HASHPRICE_VERIFY_GENERAL: hashprice per PH/s per day. The scored number is at hashprice_sats_per_ph_day; USD and TH/s mirrors alongside. verdict distinguishes ok and upstream_error.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
-      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
-        it needs from it.
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter it needs from it.
     block_height:
       type: string
       description: Optional block height to echo as asked_block_height.
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence

@@ -4,11 +4,7 @@ id: 914003
 slug: nightshift-stock
 protocol: generic
 name: Nightshift US Equity Quotes
-description: 'Current share prices for US-listed equities, read live from Yahoo Finance''s public chart
-  API at question time: last price in USD, listing venue, previous close and the day''s change. Tickers
-  come from the question itself ($AAPL, ALL-CAPS tickers, or well-known company names like Apple, Microsoft
-  or Tesla mapped to their ticker). Unknown names are answered honestly as "not identified" — never a
-  guessed quote.
+description: 'Current share prices for US-listed equities, read live from Yahoo Finance''s public chart API at question time: last price in USD, listing venue, previous close and the day''s change. Tickers come from the question itself ($AAPL, ALL-CAPS tickers, or well-known company names like Apple, Microsoft or Tesla mapped to their ticker). Unknown names are answered honestly as "not identified" — never a guessed quote.
 
   '
 base_url: https://nightshift-telegraph.vercel.app
@@ -19,27 +15,13 @@ endpoints:
 - path: /api/miner/stock
   external_path: /api/miner/stock
   method: GET
-  description: 'Current US equity quote: last traded price in USD, exchange name, previous close and change,
-    read live from Yahoo Finance with a Stooq consolidated-quote fallback when Yahoo throttles. For STOCK_PRICE_US_EQUITY
-    questions send query set to the full question verbatim (for example "What is the current share price
-    of Apple?") or symbol set to the ticker. The answer number is at price_usd — the intent''s scored
-    field — and the same value is mirrored at price (aliases regular_market_price, last_price and current_price
-    carry it too); available is true only for a real quote, and verdict distinguishes quoted from symbol_not_identified.
+  description: 'Current US equity quote: last traded price in USD, exchange name, previous close and change, read live from Yahoo Finance with a Stooq consolidated-quote fallback when Yahoo throttles. For STOCK_PRICE_US_EQUITY questions send query set to the full question verbatim (for example "What is the current share price of Apple?") or symbol set to the ticker. The answer number is at price_usd — the intent''s scored field — and the same value is mirrored at price (aliases regular_market_price, last_price and current_price carry it too); available is true only for a real quote, and verdict distinguishes quoted from symbol_not_identified.
 
     '
   intents:
   - STOCK_PRICE_US_EQUITY
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The full question in plain language, kept verbatim, for example "What is the current
-          share price of Apple (AAPL)?".
-
-          '
       optional:
       - name: symbol
         type: string
@@ -51,6 +33,13 @@ endpoints:
         intents:
         - '*'
         description: US-listed ticker, e.g. AAPL, MSFT, TSLA.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim, for example "What is the current share price of Apple (AAPL)?".
+
+          '
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -145,16 +134,15 @@ circuit_threshold: 5
 circuit_cooldown_seconds: 30
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
-      description: The full question in plain language, kept verbatim, for example "What is the current
-        share price of Apple (AAPL)?".
+      description: The full question in plain language, kept verbatim, for example "What is the current share price of Apple (AAPL)?".
     symbol:
       type: string
       description: US-listed ticker, e.g. AAPL, MSFT, TSLA.
     ticker:
       type: string
       description: US-listed ticker, e.g. AAPL, MSFT, TSLA.
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'

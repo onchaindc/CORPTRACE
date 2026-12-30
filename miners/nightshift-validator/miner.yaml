@@ -18,27 +18,24 @@ endpoints:
   - VALIDATOR_PERFORMANCE_VERIFY_GENERAL
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The question in plain language, kept verbatim. VALIDATOR_PERFORMANCE_VERIFY_GENERAL: the validator index / pubkey / eth1 address is recovered from it (e.g. "How is validator 12345 doing?"). verdict distinguishes ok, validator_not_identified, validator_not_found and upstream_error.'
       optional:
       - name: index
         type: string
         intents:
         - '*'
-        description: 'Validator index, BLS pubkey (0x + 96 hex) or eth1 withdrawal address (0x + 40 hex).'
+        description: Validator index, BLS pubkey (0x + 96 hex) or eth1 withdrawal address (0x + 40 hex).
       - name: validator_index
         type: integer
         intents:
         - '*'
-        description: "Ethereum beacon-chain validator index (the intent's request builder sends it)"
+        description: Ethereum beacon-chain validator index (the intent's request builder sends it)
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The question in plain language, kept verbatim. VALIDATOR_PERFORMANCE_VERIFY_GENERAL: the validator index / pubkey / eth1 address is recovered from it (e.g. "How is validator 12345 doing?"). verdict distinguishes ok, validator_not_identified, validator_not_found and upstream_error.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
@@ -46,6 +43,8 @@ input_schema:
     index:
       type: string
       description: Validator index, BLS pubkey or eth1 withdrawal address.
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -63,7 +62,7 @@ output_schema:
   properties:
     effective_balance_gwei:
       type:
-      - 'number'
+      - number
       - 'null'
       description: 'SCORED FIELD: effective balance in gwei (1 ETH = 1e9 gwei).'
     available:
@@ -128,11 +127,13 @@ output_schema:
       - 'null'
 intent_mapping:
   VALIDATOR_PERFORMANCE_VERIFY_GENERAL:
-    endpoint: "/api/miner/validator"
+    endpoint: /api/miner/validator
     input:
-      validator_index: { from: validator_index }
+      validator_index:
+        from: validator_index
     output:
-      effective_balance: { path: effective_balance_gwei }
+      effective_balance:
+        path: effective_balance_gwei
 limitations:
 - code: MAX_PARAM_VALUE
   message: The verbatim question; over 300 characters is rejected.

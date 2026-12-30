@@ -4,13 +4,7 @@ id: 914020
 slug: nightshift-domain
 protocol: generic
 name: Nightshift Domain Watch (RDAP + OpenPhish + URLhaus)
-description: >-
-  Whether a URL or domain is listed as malicious, plus the registration facts behind it, from keyless public
-  infrastructure: RDAP (rdap.org) returns registration date, registrar and lifecycle status; the OpenPhish
-  public feed and URLhaus return current phishing/malware blocklist presence. Canonical input param is url
-  (a full URL or a bare host); canonical output fields detections, sources, safe, host, url, checked_at and
-  summary carry the verdict with its evidence. Impersonation is a judgment; this miner returns the facts a
-  judgment needs and never labels a domain malicious without a blocklist hit.
+description: 'Whether a URL or domain is listed as malicious, plus the registration facts behind it, from keyless public infrastructure: RDAP (rdap.org) returns registration date, registrar and lifecycle status; the OpenPhish public feed and URLhaus return current phishing/malware blocklist presence. Canonical input param is url (a full URL or a bare host); canonical output fields detections, sources, safe, host, url, checked_at and summary carry the verdict with its evidence. Impersonation is a judgment; this miner returns the facts a judgment needs and never labels a domain malicious without a blocklist hit.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -19,56 +13,49 @@ endpoints:
 - path: /api/miner/domain
   external_path: /api/miner/domain
   method: GET
-  description: >-
-    URL_SAFE_GENERAL: blocklist presence for a URL or domain, with the registration facts a judgment needs.
-    verdict, detections, sources, safe, host, url, checked_at and summary carry the canonical answer;
-    registered_at, registrar, age_days, openphish_listed and urlhaus_urls keep the RDAP and feed facts.
-    A bare host works; path and query are ignored beyond host extraction.
+  description: 'URL_SAFE_GENERAL: blocklist presence for a URL or domain, with the registration facts a judgment needs. verdict, detections, sources, safe, host, url, checked_at and summary carry the canonical answer; registered_at, registrar, age_days, openphish_listed and urlhaus_urls keep the RDAP and feed facts. A bare host works; path and query are ignored beyond host extraction.'
   intents:
   - URL_SAFE_GENERAL
   params:
     query:
-      required:
-      - name: url
-        type: string
-        intents:
-        - '*'
-        description: >-
-          Absolute http(s) URL or bare host to check, for example https://login-secure-update.example.com or
-          lookalike-shop.net. Only the host is assessed.
       optional:
       - name: domain
         type: string
         intents:
         - '*'
-        description: 'Registrable domain stated explicitly (alias for url).'
+        description: Registrable domain stated explicitly (alias for url).
       - name: host
         type: string
         intents:
         - '*'
-        description: 'Host stated explicitly (alias for url).'
+        description: Host stated explicitly (alias for url).
       - name: query
         type: string
         intents:
         - '*'
-        description: 'The full question, kept verbatim; the domain is recovered from it.'
+        description: The full question, kept verbatim; the domain is recovered from it.
+      - name: url
+        type: string
+        intents:
+        - '*'
+        description: Absolute http(s) URL or bare host to check, for example https://login-secure-update.example.com or lookalike-shop.net. Only the host is assessed.
 input_schema:
   type: object
-  required:
-  - url
   properties:
     url:
       type: string
-      description: 'Absolute http(s) URL or bare host to check. Only the host is assessed.'
+      description: Absolute http(s) URL or bare host to check. Only the host is assessed.
     domain:
       type: string
-      description: 'Registrable domain stated explicitly (alias for url).'
+      description: Registrable domain stated explicitly (alias for url).
     host:
       type: string
-      description: 'Host stated explicitly (alias for url).'
+      description: Host stated explicitly (alias for url).
     query:
       type: string
-      description: 'The full question, kept verbatim; the domain is recovered from it.'
+      description: The full question, kept verbatim; the domain is recovered from it.
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -96,7 +83,7 @@ output_schema:
       - boolean
       - 'null'
     verdict:
-      description: 'blocklisted when a feed lists the host; ok when registered and unlisted; unregistered when RDAP has no record.'
+      description: blocklisted when a feed lists the host; ok when registered and unlisted; unregistered when RDAP has no record.
       type:
       - string
       - 'null'
@@ -115,61 +102,61 @@ output_schema:
       type:
       - array
     host:
-      description: 'Lower-case host that was checked.'
+      description: Lower-case host that was checked.
       type:
       - string
       - 'null'
     url:
-      description: 'The URL or domain as received.'
+      description: The URL or domain as received.
       type:
       - string
       - 'null'
     checked_at:
-      description: 'ISO timestamp of the answer.'
+      description: ISO timestamp of the answer.
       type:
       - string
       - 'null'
     domain:
-      description: 'Normalized registrable domain.'
+      description: Normalized registrable domain.
       type:
       - string
       - 'null'
     registered:
-      description: 'True when RDAP returned a registration record.'
+      description: True when RDAP returned a registration record.
       type:
       - boolean
       - 'null'
     registered_at:
-      description: 'RDAP registration event date.'
+      description: RDAP registration event date.
       type:
       - string
       - 'null'
     age_days:
-      description: 'Days since registration.'
+      description: Days since registration.
       type:
       - number
       - 'null'
     registrar:
-      description: 'Registrar name from RDAP.'
+      description: Registrar name from RDAP.
       type:
       - string
       - 'null'
     lifecycle_status:
-      description: 'RDAP status flags.'
+      description: RDAP status flags.
       type:
       - array
     openphish_listed:
-      description: 'True when the OpenPhish public feed lists the host.'
+      description: True when the OpenPhish public feed lists the host.
       type:
       - boolean
       - 'null'
     urlhaus_urls:
-      description: 'URLhaus URL count for the host; null when the feed was unavailable.'
+      description: URLhaus URL count for the host; null when the feed was unavailable.
       type:
       - number
       - 'null'
     blocklist_hits:
-      description: 'Feeds that currently list the domain (same entries as sources).'
+      description: Feeds that currently list the domain (same entries as sources).
       type:
       - array
     summary:
@@ -178,22 +165,22 @@ output_schema:
       - string
       - 'null'
     answer:
-      description: 'One-sentence natural-language answer (same text as summary).'
+      description: One-sentence natural-language answer (same text as summary).
       type:
       - string
       - 'null'
     as_of:
-      description: 'ISO timestamp of the answer.'
+      description: ISO timestamp of the answer.
       type:
       - string
       - 'null'
     confidence:
-      description: 'Fleet-side confidence in the read, 0-1.'
+      description: Fleet-side confidence in the read, 0-1.
       type:
       - number
       - 'null'
     reason:
-      description: 'Factual explanation citing RDAP and the feed reads.'
+      description: Factual explanation citing RDAP and the feed reads.
       type:
       - string
       - 'null'

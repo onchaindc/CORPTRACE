@@ -4,12 +4,7 @@ id: 914022
 slug: nightshift-site
 protocol: generic
 name: Nightshift Site Watch (OpenStreetMap / Nominatim)
-description: >-
-  Whether the shared map of the built world carries a feature for a site, answered from OpenStreetMap via a
-  Nominatim-first geocoder ladder, keyless: the scored fields are the mapped-object facts (osm_type, osm_id,
-  osm_class and type label) with coordinates. Satellite imagery needs credentials, so built presence is
-  answered as mapped presence — and every response states that absence from the map is not proof of absence on
-  the ground.
+description: 'Whether the shared map of the built world carries a feature for a site, answered from OpenStreetMap via a Nominatim-first geocoder ladder, keyless: the scored fields are the mapped-object facts (osm_type, osm_id, osm_class and type label) with coordinates. Satellite imagery needs credentials, so built presence is answered as mapped presence — and every response states that absence from the map is not proof of absence on the ground.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -18,38 +13,33 @@ endpoints:
 - path: /api/miner/site
   external_path: /api/miner/site
   method: GET
-  description: >-
-    SITE_STRUCTURE_VERIFY: mapped-object facts for a site or address. found is true only when Nominatim returned
-    a feature with its osm facts; osm_class/osm_type_label/osm_type/osm_id carry the feature identity;
-    latitude/longitude carry the resolved coordinates.
+  description: 'SITE_STRUCTURE_VERIFY: mapped-object facts for a site or address. found is true only when Nominatim returned a feature with its osm facts; osm_class/osm_type_label/osm_type/osm_id carry the feature identity; latitude/longitude carry the resolved coordinates.'
   intents:
   - SITE_STRUCTURE_VERIFY
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: >-
-          The full question or site description, kept verbatim. SITE_STRUCTURE_VERIFY: mapped-object facts for the
-          site.
       optional:
       - name: site
         type: string
         intents:
         - '*'
-        description: 'Site, address or place stated explicitly.'
+        description: Site, address or place stated explicitly.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question or site description, kept verbatim. SITE_STRUCTURE_VERIFY: mapped-object facts for the site.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     site:
       type: string
-      description: >-
-        The full question or site description, kept verbatim. SITE_STRUCTURE_VERIFY: mapped-object facts for the
-        site.
+      description: 'The full question or site description, kept verbatim. SITE_STRUCTURE_VERIFY: mapped-object facts for the site.'
+    query:
+      type: string
+      description: The full question, verbatim. Accepted by every endpoint; anything the named parameters miss is recovered from it.
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -71,12 +61,12 @@ output_schema:
       - boolean
       - 'null'
     verdict:
-      description: 'mapped_feature_found | no_mapped_feature | site_not_identified | upstream_error'
+      description: mapped_feature_found | no_mapped_feature | site_not_identified | upstream_error
       type:
       - string
       - 'null'
     site:
-      description: 'The requested site text.'
+      description: The requested site text.
       type:
       - string
       - 'null'
@@ -86,7 +76,7 @@ output_schema:
       - boolean
       - 'null'
     display_name:
-      description: 'Resolved place as name, region, country.'
+      description: Resolved place as name, region, country.
       type:
       - string
       - 'null'
@@ -101,32 +91,32 @@ output_schema:
       - string
       - 'null'
     osm_type:
-      description: 'OSM element type (node, way, relation).'
+      description: OSM element type (node, way, relation).
       type:
       - string
       - 'null'
     osm_id:
-      description: 'OSM element id.'
+      description: OSM element id.
       type:
       - number
       - 'null'
     latitude:
-      description: 'Resolved latitude.'
+      description: Resolved latitude.
       type:
       - number
       - 'null'
     longitude:
-      description: 'Resolved longitude.'
+      description: Resolved longitude.
       type:
       - number
       - 'null'
     note:
-      description: 'Honesty statement about mapped presence vs ground truth.'
+      description: Honesty statement about mapped presence vs ground truth.
       type:
       - string
       - 'null'
     answer:
-      description: 'One-sentence natural-language answer.'
+      description: One-sentence natural-language answer.
       type:
       - string
       - 'null'

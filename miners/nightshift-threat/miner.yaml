@@ -4,10 +4,7 @@ id: 914008
 slug: nightshift-threat
 protocol: generic
 name: Nightshift Threat Intelligence (GreyNoise + DNS/RDAP)
-description: 'Threat assessment for an IP address or domain, read live: IPv4/IPv6 indicators go to GreyNoise''s
-  keyless community API (internet-scanning history, known-benign RIOT list, classification and tags);
-  domains get factual live reads — DNS resolution plus RDAP registration age, the classic phishing-window
-  signal. Every claim names its source; an unobserved IP is reported as not observed, never declared clean.'
+description: 'Threat assessment for an IP address or domain, read live: IPv4/IPv6 indicators go to GreyNoise''s keyless community API (internet-scanning history, known-benign RIOT list, classification and tags); domains get factual live reads — DNS resolution plus RDAP registration age, the classic phishing-window signal. Every claim names its source; an unobserved IP is reported as not observed, never declared clean.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -16,24 +13,11 @@ endpoints:
 - path: /api/miner/threat
   external_path: /api/miner/threat
   method: GET
-  description: 'THREAT_INTELLIGENCE_INDICATOR: is this IP or domain a threat, for example "Is 1.2.3.4
-    a threat?" or "check github.com". For IPs the scored fields are noise, riot, classification and tags
-    (GreyNoise); for domains resolved_ips, domain_created_at and domain_age_days (live DNS + RDAP). verdict
-    distinguishes reported_malicious, known_benign, not_observed, active_domain, unresolvable and indicator_not_identified.'
+  description: 'THREAT_INTELLIGENCE_INDICATOR: is this IP or domain a threat, for example "Is 1.2.3.4 a threat?" or "check github.com". For IPs the scored fields are noise, riot, classification and tags (GreyNoise); for domains resolved_ips, domain_created_at and domain_age_days (live DNS + RDAP). verdict distinguishes reported_malicious, known_benign, not_observed, active_domain, unresolvable and indicator_not_identified.'
   intents:
   - THREAT_INTELLIGENCE_INDICATOR
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The full question in plain language, kept verbatim. THREAT_INTELLIGENCE_INDICATOR:
-          is this IP or domain a threat, for example "Is 1.2.3.4 a threat?" or "check github.com". For
-          IPs the scored fields are noise, riot, classification and tags (GreyNoise); for domains resolved_ips,
-          domain_created_at and domain_age_days (live DNS + RDAP). verdict distinguishes reported_malicious,
-          known_benign, not_observed, active_domain, unresolvable and indicator_not_identified.'
       optional:
       - name: indicator
         type: string
@@ -50,15 +34,17 @@ endpoints:
         intents:
         - '*'
         description: Domain name, for example "github.com".
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. THREAT_INTELLIGENCE_INDICATOR: is this IP or domain a threat, for example "Is 1.2.3.4 a threat?" or "check github.com". For IPs the scored fields are noise, riot, classification and tags (GreyNoise); for domains resolved_ips, domain_created_at and domain_age_days (live DNS + RDAP). verdict distinguishes reported_malicious, known_benign, not_observed, active_domain, unresolvable and indicator_not_identified.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
-      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
-        it needs from it.
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter it needs from it.
     indicator:
       type: string
       description: The indicator, for example "1.2.3.4" or "github.com".
@@ -68,6 +54,8 @@ input_schema:
     domain:
       type: string
       description: Domain name, for example "github.com".
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -89,8 +77,7 @@ output_schema:
       - boolean
       - 'null'
     verdict:
-      description: reported_malicious | known_benign | not_observed | active_domain | unresolvable | indicator_not_identified
-        | upstream_error
+      description: reported_malicious | known_benign | not_observed | active_domain | unresolvable | indicator_not_identified | upstream_error
       type:
       - string
       - 'null'

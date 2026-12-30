@@ -4,10 +4,7 @@ id: 914010
 slug: nightshift-ipgeo
 protocol: generic
 name: Nightshift IP Geolocation (ipwho.is / geojs / ip-api)
-description: Geolocation for any IP address or resolvable domain name, read live with three keyless sources tried in order (ipwho.is,
-  geojs.io, ip-api.com) so a single source outage never blanks the answer. The scored fields are country,
-  city, latitude and longitude (lat/lon mirrors), plus region, ASN and org. A question with no IP is answered
-  ip_not_identified — the caller's own location would answer a different question and is never returned.
+description: Geolocation for any IP address or resolvable domain name, read live with three keyless sources tried in order (ipwho.is, geojs.io, ip-api.com) so a single source outage never blanks the answer. The scored fields are country, city, latitude and longitude (lat/lon mirrors), plus region, ASN and org. A question with no IP is answered ip_not_identified — the caller's own location would answer a different question and is never returned.
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -16,42 +13,33 @@ endpoints:
 - path: /api/miner/ipgeo
   external_path: /api/miner/ipgeo
   method: GET
-  description: 'IP_GEOLOCATION_GENERAL: where is this IP located, for example "Where is 8.8.8.8 located?".
-    country/country_code, region, city, latitude/longitude (lat/lon carry the same values), asn and org/isp
-    are the scored fields; source names the geolocation service that answered. verdict distinguishes ok,
-    ip_not_identified and upstream_error.'
+  description: 'IP_GEOLOCATION_GENERAL: where is this IP located, for example "Where is 8.8.8.8 located?". country/country_code, region, city, latitude/longitude (lat/lon carry the same values), asn and org/isp are the scored fields; source names the geolocation service that answered. verdict distinguishes ok, ip_not_identified and upstream_error.'
   intents:
   - IP_GEOLOCATION_GENERAL
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The full question in plain language, kept verbatim. IP_GEOLOCATION_GENERAL: where
-          is this IP located, for example "Where is 8.8.8.8 located?". country/country_code, region, city,
-          latitude/longitude (lat/lon carry the same values), asn and org/isp are the scored fields; source
-          names the geolocation service that answered. verdict distinguishes ok, ip_not_identified and
-          upstream_error.'
       optional:
       - name: ip
         type: string
         intents:
         - '*'
         description: IPv4/IPv6 address, for example "8.8.8.8".
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. IP_GEOLOCATION_GENERAL: where is this IP located, for example "Where is 8.8.8.8 located?". country/country_code, region, city, latitude/longitude (lat/lon carry the same values), asn and org/isp are the scored fields; source names the geolocation service that answered. verdict distinguishes ok, ip_not_identified and upstream_error.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
-      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
-        it needs from it.
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter it needs from it.
     ip:
       type: string
       description: IPv4/IPv6 address, for example "8.8.8.8".
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -149,16 +137,23 @@ output_schema:
       - 'null'
 intent_mapping:
   IP_GEOLOCATION_GENERAL:
-    endpoint: "/api/miner/ipgeo"
+    endpoint: /api/miner/ipgeo
     input:
-      ip: { from: ip }
+      ip:
+        from: ip
     output:
-      ip: { path: ip }
-      country: { path: country }
-      city: { path: city }
-      latitude: { path: latitude }
-      longitude: { path: longitude }
-      isp: { path: isp }
+      ip:
+        path: ip
+      country:
+        path: country
+      city:
+        path: city
+      latitude:
+        path: latitude
+      longitude:
+        path: longitude
+      isp:
+        path: isp
 limitations:
 - code: MAX_PARAM_VALUE
   message: The verbatim question; over 300 characters is rejected.

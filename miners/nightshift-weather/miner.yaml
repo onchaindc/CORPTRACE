@@ -4,11 +4,7 @@ id: 914006
 slug: nightshift-weather
 protocol: generic
 name: Nightshift Weather (Open-Meteo)
-description: 'Current observed temperature for any named place, read live from Open-Meteo''s keyless APIs:
-  geocoding resolves the place (Open-Meteo geocoder with Nominatim and Photon fallbacks), then the forecast
-  API returns the station-observed temperature. The scored field is temperature_c, mirrored under current_temperature_c,
-  temp_c and temperature, with the Fahrenheit conversion alongside. Unknown places are location_not_found,
-  never a guessed temperature.'
+description: 'Current observed temperature for any named place, read live from Open-Meteo''s keyless APIs: geocoding resolves the place (Open-Meteo geocoder with Nominatim and Photon fallbacks), then the forecast API returns the station-observed temperature. The scored field is temperature_c, mirrored under current_temperature_c, temp_c and temperature, with the Fahrenheit conversion alongside. Unknown places are location_not_found, never a guessed temperature.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -17,42 +13,33 @@ endpoints:
 - path: /api/miner/weather
   external_path: /api/miner/weather
   method: GET
-  description: 'WEATHER_CHECK_TEMPERATURE: current temperature at a place, for example "What is the current
-    temperature in Tokyo?". The answer number in Celsius is at temperature_c (current_temperature_c/temp_c/temperature
-    carry the same value) and temperature_f holds the Fahrenheit conversion; observed_at is the observation
-    time. verdict distinguishes ok, location_not_identified, location_not_found and upstream_error.'
+  description: 'WEATHER_CHECK_TEMPERATURE: current temperature at a place, for example "What is the current temperature in Tokyo?". The answer number in Celsius is at temperature_c (current_temperature_c/temp_c/temperature carry the same value) and temperature_f holds the Fahrenheit conversion; observed_at is the observation time. verdict distinguishes ok, location_not_identified, location_not_found and upstream_error.'
   intents:
   - WEATHER_CHECK_TEMPERATURE
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The full question in plain language, kept verbatim. WEATHER_CHECK_TEMPERATURE: current
-          temperature at a place, for example "What is the current temperature in Tokyo?". The answer
-          number in Celsius is at temperature_c (current_temperature_c/temp_c/temperature carry the same
-          value) and temperature_f holds the Fahrenheit conversion; observed_at is the observation time.
-          verdict distinguishes ok, location_not_identified, location_not_found and upstream_error.'
       optional:
       - name: location
         type: string
         intents:
         - '*'
         description: Place or city name, for example "Tokyo".
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question in plain language, kept verbatim. WEATHER_CHECK_TEMPERATURE: current temperature at a place, for example "What is the current temperature in Tokyo?". The answer number in Celsius is at temperature_c (current_temperature_c/temp_c/temperature carry the same value) and temperature_f holds the Fahrenheit conversion; observed_at is the observation time. verdict distinguishes ok, location_not_identified, location_not_found and upstream_error.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
-      description: The full question in plain language, kept verbatim; the resolver recovers every parameter
-        it needs from it.
+      description: The full question in plain language, kept verbatim; the resolver recovers every parameter it needs from it.
     location:
       type: string
       description: Place or city name, for example "Tokyo".
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence

@@ -4,12 +4,7 @@ id: 914024
 slug: nightshift-fleet
 protocol: generic
 name: Nightshift Fleet Trace (adsb.lol community ADS-B)
-description: >-
-  Last observed ADS-B position for an aircraft, answered from the adsb.lol community receiver network,
-  keyless: an ICAO 24-bit hex or callsign resolves to live position, altitude, ground speed, heading, squawk
-  and last-seen recency. The scored fields are latitude, longitude and altitude_ft. Aircraft-only by honest
-  design — no keyless AIS source exists for vessels; not-currently-observed is scoped to this network's
-  reception and is never evidence an aircraft is not flying.
+description: 'Last observed ADS-B position for an aircraft, answered from the adsb.lol community receiver network, keyless: an ICAO 24-bit hex or callsign resolves to live position, altitude, ground speed, heading, squawk and last-seen recency. The scored fields are latitude, longitude and altitude_ft. Aircraft-only by honest design — no keyless AIS source exists for vessels; not-currently-observed is scoped to this network''s reception and is never evidence an aircraft is not flying.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -18,38 +13,33 @@ endpoints:
 - path: /api/miner/fleet
   external_path: /api/miner/fleet
   method: GET
-  description: >-
-    AIRCRAFT_MOVEMENT_CHECK: last observed position for an aircraft identifier. latitude, longitude and
-    altitude_ft carry the scored observation; ground_speed_kt, heading_deg and squawk carry the live telemetry;
-    last_seen states the observation recency.
+  description: 'AIRCRAFT_MOVEMENT_CHECK: last observed position for an aircraft identifier. latitude, longitude and altitude_ft carry the scored observation; ground_speed_kt, heading_deg and squawk carry the live telemetry; last_seen states the observation recency.'
   intents:
   - AIRCRAFT_MOVEMENT_CHECK
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: >-
-          The full question or aircraft identifier, kept verbatim. AIRCRAFT_MOVEMENT_CHECK: last observed ADS-B
-          position for the aircraft.
       optional:
       - name: icao
         type: string
         intents:
         - '*'
-        description: 'ICAO 24-bit hex or callsign stated explicitly.'
+        description: ICAO 24-bit hex or callsign stated explicitly.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question or aircraft identifier, kept verbatim. AIRCRAFT_MOVEMENT_CHECK: last observed ADS-B position for the aircraft.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     icao:
       type: string
-      description: >-
-        The full question or aircraft identifier, kept verbatim. AIRCRAFT_MOVEMENT_CHECK: last observed ADS-B
-        position for the aircraft.
+      description: 'The full question or aircraft identifier, kept verbatim. AIRCRAFT_MOVEMENT_CHECK: last observed ADS-B position for the aircraft.'
+    query:
+      type: string
+      description: The full question, verbatim. Accepted by every endpoint; anything the named parameters miss is recovered from it.
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -71,22 +61,22 @@ output_schema:
       - boolean
       - 'null'
     verdict:
-      description: 'observed | not_currently_observed | identifier_not_identified | upstream_error'
+      description: observed | not_currently_observed | identifier_not_identified | upstream_error
       type:
       - string
       - 'null'
     icao_hex:
-      description: 'ICAO 24-bit hex of the observed aircraft.'
+      description: ICAO 24-bit hex of the observed aircraft.
       type:
       - string
       - 'null'
     callsign:
-      description: 'Broadcast callsign.'
+      description: Broadcast callsign.
       type:
       - string
       - 'null'
     registration:
-      description: 'Registration mark when the network carries it.'
+      description: Registration mark when the network carries it.
       type:
       - string
       - 'null'
@@ -106,27 +96,27 @@ output_schema:
       - number
       - 'null'
     ground_speed_kt:
-      description: 'Ground speed in knots.'
+      description: Ground speed in knots.
       type:
       - number
       - 'null'
     heading_deg:
-      description: 'Track angle in degrees.'
+      description: Track angle in degrees.
       type:
       - number
       - 'null'
     squawk:
-      description: 'Transponder code.'
+      description: Transponder code.
       type:
       - string
       - 'null'
     last_seen:
-      description: 'Observation recency from the network.'
+      description: Observation recency from the network.
       type:
       - string
       - 'null'
     answer:
-      description: 'One-sentence natural-language answer.'
+      description: One-sentence natural-language answer.
       type:
       - string
       - 'null'

@@ -4,12 +4,7 @@ id: 914027
 slug: nightshift-review
 protocol: generic
 name: Nightshift Review Forensics (iTunes Search API)
-description: >-
-  Platform-published rating facts for an app, answered from Apple's public iTunes API, keyless: average
-  rating, rating count, current-version rating, price and content rating, with the average framed in its
-  honest band. Full fake-review forensics needs data the storefront does not publish (the distribution beyond
-  the average, review velocity, reviewer histories) — this miner returns exactly what is verifiable and names
-  the rest as unavailable rather than inferring it.
+description: 'Platform-published rating facts for an app, answered from Apple''s public iTunes API, keyless: average rating, rating count, current-version rating, price and content rating, with the average framed in its honest band. Full fake-review forensics needs data the storefront does not publish (the distribution beyond the average, review velocity, reviewer histories) — this miner returns exactly what is verifiable and names the rest as unavailable rather than inferring it.'
 base_url: https://nightshift-telegraph.vercel.app
 docs:
   website: https://nightshift-telegraph.vercel.app
@@ -18,38 +13,33 @@ endpoints:
 - path: /api/miner/review
   external_path: /api/miner/review
   method: GET
-  description: >-
-    APP_REVIEW_SIGNAL_CHECK: published rating aggregates for an app. average_user_rating and rating_count are
-    the scored fields; rating_count_current_version, rating_band, price and content_rating carry the rest of the
-    published facts.
+  description: 'APP_REVIEW_SIGNAL_CHECK: published rating aggregates for an app. average_user_rating and rating_count are the scored fields; rating_count_current_version, rating_band, price and content_rating carry the rest of the published facts.'
   intents:
   - APP_REVIEW_SIGNAL_CHECK
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: >-
-          The full question or app name/id, kept verbatim. APP_REVIEW_SIGNAL_CHECK: published rating aggregates for
-          the app.
       optional:
       - name: app
         type: string
         intents:
         - '*'
-        description: 'App name or store id stated explicitly.'
+        description: App name or store id stated explicitly.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The full question or app name/id, kept verbatim. APP_REVIEW_SIGNAL_CHECK: published rating aggregates for the app.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     app:
       type: string
-      description: >-
-        The full question or app name/id, kept verbatim. APP_REVIEW_SIGNAL_CHECK: published rating aggregates for
-        the app.
+      description: 'The full question or app name/id, kept verbatim. APP_REVIEW_SIGNAL_CHECK: published rating aggregates for the app.'
+    query:
+      type: string
+      description: The full question, verbatim. Accepted by every endpoint; anything the named parameters miss is recovered from it.
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -71,22 +61,22 @@ output_schema:
       - boolean
       - 'null'
     verdict:
-      description: 'ok | app_not_found | app_not_identified | upstream_error'
+      description: ok | app_not_found | app_not_identified | upstream_error
       type:
       - string
       - 'null'
     app_name:
-      description: 'App Store track name.'
+      description: App Store track name.
       type:
       - string
       - 'null'
     app_id:
-      description: 'Numeric store id.'
+      description: Numeric store id.
       type:
       - string
       - 'null'
     developer:
-      description: 'Seller name.'
+      description: Seller name.
       type:
       - string
       - 'null'
@@ -101,37 +91,37 @@ output_schema:
       - number
       - 'null'
     rating_count_current_version:
-      description: 'Rating count for the current version.'
+      description: Rating count for the current version.
       type:
       - number
       - 'null'
     rating_band:
-      description: 'The average framed in its band.'
+      description: The average framed in its band.
       type:
       - string
       - 'null'
     price:
-      description: 'Formatted price.'
+      description: Formatted price.
       type:
       - string
       - 'null'
     content_rating:
-      description: 'Content advisory rating.'
+      description: Content advisory rating.
       type:
       - string
       - 'null'
     store_url:
-      description: 'Store listing URL.'
+      description: Store listing URL.
       type:
       - string
       - 'null'
     note:
-      description: 'Scope statement of published-only data.'
+      description: Scope statement of published-only data.
       type:
       - string
       - 'null'
     answer:
-      description: 'One-sentence natural-language answer.'
+      description: One-sentence natural-language answer.
       type:
       - string
       - 'null'

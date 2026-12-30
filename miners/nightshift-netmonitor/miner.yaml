@@ -18,22 +18,19 @@ endpoints:
   - SERVER_UPTIME_MONITOR_GENERAL
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The question in plain language, kept verbatim. SERVER_UPTIME_MONITOR_GENERAL: the host is recovered from it (e.g. "Is api.example.com up right now?"). verdict distinguishes ok, degraded, down, certificate_invalid, unresolvable, host_not_identified and upstream_error.'
       optional:
       - name: url
         type: string
         intents:
         - '*'
-        description: 'Hostname or URL to probe, for example "api.example.com".'
+        description: Hostname or URL to probe, for example "api.example.com".
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The question in plain language, kept verbatim. SERVER_UPTIME_MONITOR_GENERAL: the host is recovered from it (e.g. "Is api.example.com up right now?"). verdict distinguishes ok, degraded, down, certificate_invalid, unresolvable, host_not_identified and upstream_error.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
@@ -41,6 +38,8 @@ input_schema:
     url:
       type: string
       description: Hostname or URL to probe, for example "api.example.com".
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence

@@ -19,26 +19,25 @@ endpoints:
   - RESEARCH_SYNTHESIS_GENERAL
   params:
     query:
-      required:
-      - name: query
-        type: string
-        intents:
-        - '*'
-        description: 'The research question in plain language, kept verbatim. RESEARCH_QUERY_GENERAL: a researched, citation-backed answer from Tencent Hunyuan with every cited URL fetched live; citations[] lists url/domain/claim/verified/http_status and coverage_ratio says how many check out. verdict distinguishes ok, query_not_identified, model_unavailable and upstream_error.'
       optional:
       - name: question
         type: string
         intents:
         - '*'
-        description: "The research question (alias of query; the intent's request builder sends question)"
+        description: The research question (alias of query; the intent's request builder sends question)
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'The research question in plain language, kept verbatim. RESEARCH_QUERY_GENERAL: a researched, citation-backed answer from Tencent Hunyuan with every cited URL fetched live; citations[] lists url/domain/claim/verified/http_status and coverage_ratio says how many check out. verdict distinguishes ok, query_not_identified, model_unavailable and upstream_error.'
 input_schema:
   type: object
-  required:
-  - query
   properties:
     query:
       type: string
       description: The research question in plain language, kept verbatim.
+  additionalProperties: true
+  description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
 semantics:
   signal_mapping:
     confidence_field: confidence
@@ -57,16 +56,16 @@ output_schema:
   properties:
     source_count:
       type:
-      - 'number'
+      - number
       - 'null'
       description: 'SCORED FIELD: number of cited sources.'
     sources:
       type:
-      - 'array'
+      - array
       description: 'SCORED FIELD: the cited source URLs.'
     brief:
       type:
-      - 'string'
+      - string
       - 'null'
       description: 'SCORED FIELD: one-line summary of the answer.'
     available:
@@ -125,23 +124,33 @@ output_schema:
       - 'null'
 intent_mapping:
   RESEARCH_QUERY_GENERAL:
-    endpoint: "/api/miner/research"
+    endpoint: /api/miner/research
     input:
-      question: { from: question }
+      question:
+        from: question
     output:
-      answer: { path: answer }
-      source_count: { path: source_count }
-      sources: { path: sources }
-      brief: { path: brief }
+      answer:
+        path: answer
+      source_count:
+        path: source_count
+      sources:
+        path: sources
+      brief:
+        path: brief
   RESEARCH_SYNTHESIS_GENERAL:
-    endpoint: "/api/miner/research"
+    endpoint: /api/miner/research
     input:
-      question: { from: question }
+      question:
+        from: question
     output:
-      answer: { path: answer }
-      source_count: { path: source_count }
-      sources: { path: sources }
-      brief: { path: brief }
+      answer:
+        path: answer
+      source_count:
+        path: source_count
+      sources:
+        path: sources
+      brief:
+        path: brief
 limitations:
 - code: RATE_LIMIT
   message: Keep under the stated requests per second per client; each answer runs a model call plus citation fetches.
