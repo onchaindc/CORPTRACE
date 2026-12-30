@@ -199,3 +199,28 @@ cache_ttl_sec: 600
 rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+
+intent_mapping:
+  WEATHER_FORECAST_VERIFY_GENERAL:
+    endpoint: /api/miner/forecast
+    input:
+      location:
+        from: location
+      date:
+        from: date
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      location:
+        path: location
+      date:
+        path: date
+      temp_max_c:
+        path: temp_max_c
+      temp_min_c:
+        path: temp_min_c
+      precipitation_mm:
+        path: precipitation_mm
+      condition:
+        path: condition

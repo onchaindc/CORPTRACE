@@ -137,3 +137,19 @@ cache_ttl_sec: 15
 rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+
+intent_mapping:
+  AIRCRAFT_MOVEMENT_CHECK:
+    endpoint: /api/miner/fleet
+    input:
+      icao:
+        from: icao
+        how: The ICAO hex code named in the request.
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      verdict:
+        path: verdict
+      answer:
+        path: answer

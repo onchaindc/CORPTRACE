@@ -127,3 +127,17 @@ cache_ttl_sec: 15
 rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+
+intent_mapping:
+  CRYPTO_PRICE_USD:
+    endpoint: /api/miner/crypto
+    input:
+      symbol:
+        from: symbol
+        how: Token symbol, upper case, for example BTC.
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      price_usd:
+        path: price_usd

@@ -124,3 +124,50 @@ input_schema:
       description: The verbatim question when available.
   additionalProperties: true
   description: 'Parameters are matched tolerantly: the miner recovers what it needs from the named parameters or from a free-text question. No field is required; a body that carries nothing answerable is answered with an explicit not-identified verdict, never a rejection.'
+
+intent_mapping:
+  FX_NOW_EUR:
+    endpoint: /api/miner/fx
+    input:
+      base:
+        from: const
+        value: USD
+      symbols:
+        from: currency
+        how: ISO 4217 code, upper case.
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      rate:
+        path: rate
+  FX_NOW_CAD:
+    endpoint: /api/miner/fx
+    input:
+      base:
+        from: const
+        value: USD
+      symbols:
+        from: currency
+        how: ISO 4217 code, upper case.
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      rate:
+        path: rate
+  FX_NOW_SEK:
+    endpoint: /api/miner/fx
+    input:
+      base:
+        from: const
+        value: USD
+      symbols:
+        from: currency
+        how: ISO 4217 code, upper case.
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      rate:
+        path: rate

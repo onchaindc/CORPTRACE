@@ -120,3 +120,25 @@ cache_ttl_sec: 600
 rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+
+intent_mapping:
+  ACADEMIC_SEARCH_GENERAL:
+    endpoint: /api/miner/academic
+    input:
+      search:
+        from: query
+        how: Topic, title or citation to search for.
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      answer:
+        path: answer
+      paper_titles:
+        path: paper_titles
+      dois:
+        path: dois
+      total_matches:
+        path: total_matches
+      brief:
+        path: brief

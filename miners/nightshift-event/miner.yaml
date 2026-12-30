@@ -149,3 +149,22 @@ cache_ttl_sec: 3600
 rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+
+intent_mapping:
+  EVENT_HAZARD_VERIFY:
+    endpoint: /api/miner/event
+    input:
+      place:
+        from: place
+        how: The place named in the request.
+      date:
+        from: date
+        how: The date named in the request, YYYY-MM-DD.
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      verdict:
+        path: verdict
+      answer:
+        path: answer

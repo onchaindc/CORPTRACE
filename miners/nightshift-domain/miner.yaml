@@ -201,3 +201,29 @@ cache_ttl_sec: 120
 rate_limit_per_sec: 8
 circuit_threshold: 5
 circuit_cooldown_seconds: 30
+
+intent_mapping:
+  URL_SAFE_GENERAL:
+    endpoint: /api/miner/domain
+    input:
+      url:
+        from: url
+        how: The URL to check.
+      domain:
+        from: url
+        how: The hostname, without scheme or path.
+      host:
+        from: url
+        how: The hostname, without scheme or path.
+      query:
+        from: query
+        how: The complete request, kept verbatim.
+    output:
+      url:
+        path: url
+      verdict:
+        path: verdict
+      detections:
+        path: detections
+      summary:
+        path: summary
